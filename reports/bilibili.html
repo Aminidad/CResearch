@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Bilibili (哔哩哔哩) — Product &amp; Strategic Teardown</title>
+<link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+<div class="wrap">
+
+<header class="report-head">
+  <div class="eyebrow">Product &amp; Strategic Teardown</div>
+  <h1>Bilibili (哔哩哔哩)</h1>
+  <p class="subtitle"><em>The YouTube of China's Gen-Z — an anime/ACG fan-fork that turned a 100-question entrance exam and an overlay of bullet-screen comments into the country's deepest long-form video community.</em></p>
+  <div class="meta">
+    <span><strong>Founded:</strong> 2009 (as Mikufans) by Xu Yi (徐逸)</span>
+    <span><strong>HQ:</strong> Shanghai</span>
+    <span><strong>Status:</strong> Public — NASDAQ: BILI (Mar 2018), HKEX: 9626 (Mar 2021)</span>
+    <span><strong>Scale:</strong> ~340M MAU, ~100M DAU <span class="tag tag-likely">Likely</span></span>
+    <span><strong>CEO:</strong> Chen Rui (陈睿), since 2014–15</span>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="toc-title">Contents</div>
+  <ol>
+    <li><a href="#s1">Snapshot</a></li>
+    <li><a href="#s2">Context &amp; Timing</a></li>
+    <li><a href="#s3">The Job-to-be-Done</a></li>
+    <li><a href="#s4">Product Walkthrough</a></li>
+    <li><a href="#s5">What They Got Right</a></li>
+    <li><a href="#s6">What They Got Wrong or Missed</a></li>
+    <li><a href="#s7">Blind Spots</a></li>
+    <li><a href="#s8">Tailwinds, Luck &amp; Ecosystem Advantages</a></li>
+    <li><a href="#s9">Moats &amp; Defensibility</a></li>
+    <li><a href="#s10">Lessons for Builders</a></li>
+  </ol>
+</nav>
+
+<section id="s1">
+<h2><span class="num">01</span>Snapshot</h2>
+<p>Bilibili (哔哩哔哩, colloquially "B站", "B-zhan") is China's dominant long-form video community, founded in June 2009 by a 19-year-old AcFun super-user named Xu Yi (徐逸, online handle "⑨bishi") as a personal fork of AcFun called <em>Mikufans</em>, named after the Vocaloid character Hatsune Miku. The site was a verbatim copy of Niconico's bullet-screen (danmaku, 弹幕) video player, built originally just so Xu Yi could keep watching MAD/AMV anime remixes when AcFun went down.<sup>[1][2]</sup> It was renamed Bilibili in January 2010 — a reference to a nickname for the Toaru Majutsu no Index character Misaka Mikoto.</p>
+<p>Today Bilibili is the cultural home of China's ACG (Anime/Comics/Games), 二次元 (er-ci-yuan, "2D-dimension") and Gen-Z subcultures, with reach far beyond that core: roughly 340M MAU and ~100M DAU as of recent quarters, average daily user time of 100+ minutes, ~80%+ of users under 35, and the highest "uploader-to-viewer" ratio of any major Chinese video platform.<sup>[3][4]</sup> It IPO'd on NASDAQ in March 2018 at a $3.2B valuation and dual-listed in Hong Kong in March 2021, peaking near $50B before a brutal de-rating.<sup>[5]</sup></p>
+<p>Revenue mix (2023, ~RMB 22.5B): mobile games (~25%), value-added services / Big Member &amp; live streaming (~40%+), advertising (~30%), and e-commerce/IP licensing (~5–10%).<sup>[6]</sup> The company has yet to post a full GAAP profit despite a decade and a half of operation — a fact that haunts every analyst conversation.</p>
+<p class="callout"><span class="callout-title">Thesis in one line.</span> Bilibili is a textbook Helmer triple — a <strong>Cornered Resource</strong> (the ACG community gated by a 100-question membership exam), reinforcing <strong>Network Effects</strong> (uploaders go where the audience that actually understands danmaku jokes lives), wrapped in a generational <strong>Brand</strong> (B站 as Chinese Gen-Z's identity flag) — that has so far failed to convert cultural dominance into durable profitability.</p>
+</section>
+
+<section id="s2">
+<h2><span class="num">02</span>Context &amp; Timing</h2>
+<p>The relevant context starts not with Bilibili but with two predecessors. Niconico (ニコニコ動画), launched in Japan in December 2006 by Dwango, invented the danmaku format: viewer comments overlaid as scrolling text on top of the video at the timestamp they were typed, turning passive watching into a perpetual asynchronous chat with everyone who had ever seen that clip.<sup>[7]</sup> AcFun (A站), founded June 2007 by Xu Xindong, was the first Chinese clone of Niconico and the spiritual ancestor of Chinese 弹幕 culture. By 2009 AcFun was beloved but technically rickety — frequent downtime, slow CDN, internal team conflict.<sup>[2][8]</sup></p>
+<p>Xu Yi's June 26, 2009 launch of Mikufans was, in his own telling, a 24-hour pet project: he rented a server, copied AcFun's UI almost verbatim, and built it primarily for his friend group of ~30 AcFun refugees. It only mattered because AcFun kept breaking. By mid-2010, after the Bilibili rename, the site had ~20,000 registered users and a galvanizing event: a six-month AcFun outage in early 2011 pushed virtually the entire Chinese ACG diaspora to Bilibili.<sup>[2]</sup></p>
+<p>The crucial timing variables were: (1) Youku and Tudou, then Iqiyi/Tencent Video, were racing to license long-form drama and movie content and burning enormous cash on copyright — they had no interest in niche anime; (2) the central government would not crack down on anime IP imports in earnest until 2015–17, leaving a window for Bilibili to license cheaply; (3) the mobile internet wave (2011–14) coincided exactly with Bilibili's audience aging into smartphone-buying high-schoolers and college freshmen; (4) Chen Rui — a Kingsoft / Cheetah Mobile veteran who became Bilibili's first outside investor in 2011 and CEO in 2014 — brought operational discipline and Lei Jun's capital network to a teenager's hobby site.<sup>[9][10]</sup></p>
+<p>Headwinds came later: tightening anime censorship after 2015 (the "anime blacklist" of 38 banned titles in 2015, then ongoing license attrition), the Douyin/Kuaishou short-video tsunami after 2017, and the post-2021 macro contraction in Chinese internet advertising.<sup>[11]</sup></p>
+</section>
+
+<section id="s3">
+<h2><span class="num">03</span>The Job-to-be-Done</h2>
+<p>Bilibili serves at least three JTBDs in a single product, and the layering is the key to understanding the moat.</p>
+<p><strong>JTBD A — "Let me watch this with people who get it."</strong> The user — a Chinese ACG fan in 2010–14, then progressively broader Gen-Z — fires solitary anime piracy sites, Youku's heavily-pre-rolled player, and IRL friends who don't understand the reference. They hire Bilibili because the danmaku turns every video into a parasocial group-watch: the laugh-track of strangers reacting in real time, with in-group jokes (前方高能, 23333, 草, awsl) that mark you as part of the tribe. This is the original Niconico job, and Bilibili executes it better than anyone else in China.</p>
+<p><strong>JTBD B — "Help me become a creator (or fan-aggregator) in a niche that mainstream platforms ignore."</strong> The uploader (UP主) fires Youku's editorial gatekeeping and YouTube's geo-blocked-in-China irrelevance. They hire Bilibili because the audience is dense, knowledgeable, and willing to watch 20-minute video essays, full anime episode reactions, MAD/AMV remixes, study-with-me livestreams, and 1-hour tech reviews. The "PUGV" (Professional User-Generated Video) model — long-form, niche, identity-laden — is structurally what Douyin/Kuaishou are not.<sup>[6]</sup></p>
+<p><strong>JTBD C — "Give me an identity that mainstream Chinese culture doesn't."</strong> <span class="tag tag-analyst">Analyst view</span> For a 17-year-old in a third-tier city in 2014, taking the 100-question membership exam and earning a Bilibili 正式会员 ID was a coming-of-age ritual — a public declaration of belonging to a global, cosmopolitan, anime-literate subculture distinct from CCTV and Weibo. This identity-job is what gave Bilibili its emotional pricing power; it is also why the site's eventual mainstreaming (post-IPO, 2019-onward "破圈" / "breaking out of the circle" strategy) is so existentially fraught.</p>
+</section>
+
+<section id="s4">
+<h2><span class="num">04</span>Product Walkthrough</h2>
+<div class="callout"><span class="callout-title">Note.</span> Live screenshots are not embedded in this report. Verdicts below combine analyst observation of bilibili.com / the Bilibili app with public documentation; specific UI claims marked Likely where based on memory rather than current capture.</div>
+
+<p>The desktop home (bilibili.com) is dominated by a 4-column grid of video thumbnails categorized by partition (分区): 动画 (Anime), 番剧 (Bangumi/licensed anime series), 国创 (Chinese animation), 音乐, 舞蹈, 游戏, 知识 (Knowledge), 数码 (Tech), 生活, 美食, 鬼畜 (kichiku — the absurdist remix category unique to Bilibili), and so on. The pink mascot "2233娘" (twin sisters) sits in the corner. The visual language is unmistakably otaku — saturated pinks and cyans, sticker-style icons — and signals the in-group from the first second.</p>
+<p>Onboarding has two paths. The lightweight path: phone-register, browse and watch like any video site. The heavyweight path — and Bilibili's most-discussed product decision — is the <strong>100-question membership exam (会员答题)</strong> required to become a 正式会员 (formal member) and unlock the right to post danmaku, comment, and use most community features. The exam contains 60 mandatory civics/site-rules questions and 40 elective questions across anime, manga, games, technology, literature, and Bilibili in-jokes; users must score 60+ to pass, and difficult electives are sourced from real fandom trivia (e.g. naming a specific frame in a Gundam episode).<sup>[12][13]</sup> The exam was introduced in 2013 by then-product lead Chen Rui as an anti-spam / quality-gate after the site's first wave of mainstream traffic; it has been kept and tightened ever since, despite costing Bilibili measurable signup conversion.</p>
+
+<p>The video page itself is the historical heart of the product. Below the player sits the danmaku settings panel (font size, density, opacity, color-filter), the partition tag, the UP主 channel card with one-click follow, and the legendary <strong>"一键三连"</strong> ("one-click triple combo") button — a long-press gesture that simultaneously likes, coins (投币), and favorites the video, originating from a meme uploader and formalized into a UI primitive in 2019. Coins (硬币) are a scarce daily-earned currency users spend to reward creators, embedding a non-monetary economic loop directly into the watch flow.<sup>[14]</sup></p>
+
+<p>Beyond video, Bilibili layers in: live streaming (Bilibili Live, big in VTuber, gaming, study-with-me), comics (BiliBili Manga, the Chinese distribution channel for many Japanese titles including the lucrative Kadokawa partnership), games (publishing — Fate/Grand Order is the historical cash cow, plus Azur Lane, Princess Connect, Genshin co-distribution), and a tiered <strong>Big Member (大会员)</strong> subscription that unlocks licensed anime simulcasts, 1080P+, and exclusive content for roughly RMB 25/month or RMB 168/year.<sup>[6]</sup></p>
+
+<h3>Nielsen heuristic review</h3>
+<table>
+  <thead><tr><th>#</th><th>Heuristic</th><th>Verdict</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>Visibility of system status</td><td><strong>Good.</strong> Coin/like/favorite gestures animate with confetti and number deltas; upload progress is unambiguous.</td></tr>
+    <tr><td>2</td><td>Match between system and real world</td><td><strong>Excellent inside the tribe, weak outside.</strong> Terms like 番剧, 一键三连, UP主, 硬币, 大会员 are fluent native-fandom Chinese; a non-ACG newcomer is reliably lost.</td></tr>
+    <tr><td>3</td><td>User control and freedom</td><td><strong>Strong.</strong> Danmaku density, color and keyword filters are unusually granular; users can opt-out of danmaku entirely.</td></tr>
+    <tr><td>4</td><td>Consistency and standards</td><td><strong>Mixed.</strong> Web and app diverge meaningfully; Live, Manga and Game Center feel like bolted-on tabs.</td></tr>
+    <tr><td>5</td><td>Error prevention</td><td><strong>Adequate.</strong> Coin-spend has a confirmation; submitting failed-exam answers gives review.</td></tr>
+    <tr><td>6</td><td>Recognition rather than recall</td><td><strong>Good.</strong> Partition icons, UP主 avatars and the persistent "history" rail mean re-finding content is easy.</td></tr>
+    <tr><td>7</td><td>Flexibility and efficiency of use</td><td><strong>Excellent for power users.</strong> Keyboard shortcuts in the player, danmaku-block dictionaries, three-finger app gestures, custom 一键三连 macros.</td></tr>
+    <tr><td>8</td><td>Aesthetic and minimalist design</td><td><strong>Weak by Western standards.</strong> Dense, busy, sticker-heavy — but this is a feature, not a bug: it visibly marks the platform as <em>not</em> mainstream. <span class="tag tag-analyst">Analyst view</span></td></tr>
+    <tr><td>9</td><td>Help users recognize, diagnose, recover from errors</td><td><strong>Adequate.</strong> Exam failures explain which sections need study; payment failures are clear.</td></tr>
+    <tr><td>10</td><td>Help and documentation</td><td><strong>Strong on community side.</strong> The site has an extensive 帮助中心 plus community-written guides; creator academy (创作学院) is well-organized. <span class="tag tag-likely">Likely</span></td></tr>
+  </tbody>
+</table>
+
+<p>The biggest design trade-off is the deliberate <em>friction</em> at the front door. Every product person's instinct is to reduce signup friction; Bilibili added a 100-question exam, and made it harder over time. The cost is conversion; the benefit is that every commenting account is a verified-investment member, raising community quality more than any moderation algorithm could.</p>
+</section>
+
+<section id="s5">
+<h2><span class="num">05</span>What They Got Right</h2>
+
+<h3>Product execution</h3>
+<p><strong>The membership exam as quality moat.</strong> The 100-question test is the single most studied product decision in Chinese internet history. It worked because it inverted the normal funnel: instead of optimizing for signups, Bilibili optimized for <em>community fit</em>, and used a one-time cost to screen for long-term engagement and tribal vocabulary. Users who pass have invested an hour and signaled allegiance; they post more, troll less, and self-moderate. It is a textbook Helmer Cornered Resource — the community itself — engineered, not inherited.<sup>[12][13]</sup></p>
+<p><strong>No pre-roll ads on UGC for 14 years.</strong> Bilibili famously refused to put pre-roll video ads on user-uploaded videos, even at the cost of an estimated several billion RMB in annual revenue, because the founding team understood that the ad experience was the dealbreaker that drove its users away from Youku in 2010. The promise was so culturally loaded that when Chen Rui finally introduced "Story Mode" vertical ads in 2022, he had to publicly reaffirm "B站 永远不加视频前贴片广告" — Bilibili will never add pre-roll ads.<sup>[15]</sup></p>
+<p><strong>Danmaku as the native social object.</strong> Most video platforms bolt comments below the player. Bilibili treats the danmaku stream <em>as</em> the content, with the underlying video as the prompt. This is why a Bilibili rewatch of a 2012 anime episode is not the same experience as a 2024 first-watch — the danmaku layer accretes cultural memory like sediment, and users explicitly come back for the comments rather than the video.</p>
+<p><strong>"One-click triple combo" as a creator economy primitive.</strong> Coins are a daily-replenishing scarce currency, so spending one is a meaningful signal. Packaging like+coin+favorite into a single gesture (and making it a meme) gave Bilibili an unusually rich five-signal feedback vector per video (view, like, coin, favorite, share) that powers both recommendations and creator revenue share — far richer than YouTube's binary like/dislike.<sup>[14]</sup></p>
+
+<h3>Strategic execution</h3>
+<p><strong>Chen Rui's three-act takeover.</strong> Xu Yi built the product and the culture; Chen Rui built the company. Chen invested as an angel in 2011, joined as president in 2014, became CEO in 2015, and took the company public in 2018. He brought Lei Jun's capital, hired adults, professionalized content licensing, and — crucially — preserved Xu Yi's community taboos (no pre-roll, exam stays) while monetizing around them. This founder-to-operator handoff is unusually clean by Chinese internet standards.<sup>[9][10]</sup></p>
+<p><strong>Anime licensing first, IP partnerships later.</strong> Bilibili spent 2014–2018 quietly accumulating exclusive simulcast rights to Japanese anime when Youku and Tencent considered the category niche. By the time the majors woke up, Bilibili had the supply, the audience, and the bargaining power; it then deepened with equity investments and JVs (notably the 2019 partnership with Sony Music, the 2020 $400M Sony investment, and Fate/Grand Order's exclusive China publishing rights).<sup>[16][17]</sup></p>
+<p><strong>Becoming the de facto VTuber economy in China.</strong> When Hololive and Nijisanji proved the VTuber model in Japan, Bilibili already had the live streaming infrastructure, the otaku audience, and the gifting economy. VTuber streams became (and remain) a top-grossing live category, with home-grown agencies like VirtuaReal (a Bilibili JV with Japan's iNNK) seeded directly from the platform.<sup>[18]</sup></p>
+<p><strong>Dual-listing in Hong Kong before the US-China audit standoff.</strong> Bilibili's HKEX secondary listing in March 2021 — well ahead of the HFCAA delisting risk that began bleeding US-listed Chinese ADRs in late 2021 — was strategic foresight that gave it optionality the late-mover ADRs lacked.<sup>[5]</sup></p>
+</section>
+
+<section id="s6">
+<h2><span class="num">06</span>What They Got Wrong or Missed</h2>
+<p><strong>The profitability question.</strong> Bilibili has never reported a full-year GAAP profit. The company has guided to non-GAAP operating breakeven multiple times — 2024, then pushed — and the recurring promise has eroded investor patience.<sup>[19]</sup> The structural issue is that revenue-share to UP主 creators plus content licensing plus bandwidth eats nearly all of revenue, and the highest-margin lines (game publishing) are lumpy and waning.</p>
+<p><strong>Gaming-revenue dependency on Fate/Grand Order.</strong> For several years FGO was estimated to contribute the majority of Bilibili's game revenue, and game revenue was the majority of gross profit. When FGO matured and Bilibili's own self-developed titles (notably "三国: 谋定天下" in 2024) took years to land a hit, the gaming line shrank as a share of revenue from ~40% in 2020 to ~25% in 2023, dragging the whole P&amp;L.<sup>[6][19]</sup></p>
+<p><strong>Slow and clumsy short-video response.</strong> "Story Mode" (vertical short video, launched 2021) is a feature, not a destination. Users who wanted Douyin went to Douyin; Bilibili's brand promise (long-form, community-graph) was orthogonal. The compromise — embedding ads in Story Mode but not the main horizontal feed — preserved the cultural taboo at the cost of any real short-video traction.</p>
+<p><strong>Live-commerce arrived late and shallow.</strong> While Douyin and Kuaishou built ~RMB trillion-scale GMV in live-commerce, Bilibili's e-commerce tab remains marginal. The audience is willing to pay for IP merch and Big Member, not to impulse-buy household goods from a streamer.</p>
+
+<h3>Blue Ocean ERRC grid</h3>
+<table>
+  <thead><tr><th>Move</th><th>Lever</th><th>Bilibili's actual choice</th></tr></thead>
+  <tbody>
+    <tr><td>Eliminate</td><td>Pre-roll video ads on UGC; algorithmic content slop; bot/cheap-spam accounts</td><td>Eliminated by policy (pre-roll ban) and by exam friction (spam accounts).</td></tr>
+    <tr><td>Reduce</td><td>Mainstream celebrity / TV drama content; conversion-optimized onboarding</td><td>Deliberately reduced — Bilibili refused to compete with iQiyi/Tencent for variety-show licensing, and added rather than removed signup friction.</td></tr>
+    <tr><td>Raise</td><td>Community-quality bar; creator-revenue signal density (5-action vector); danmaku as primary social layer; identity loading of brand</td><td>Raised dramatically above any Chinese or Western video competitor.</td></tr>
+    <tr><td>Create</td><td>The 100-question gated membership; the one-click triple combo gesture; "coins" as scarce daily currency; PUGV as a category between UGC and OGC</td><td>Created from scratch and embedded into the product DNA.</td></tr>
+  </tbody>
+</table>
+</section>
+
+<section id="s7">
+<h2><span class="num">07</span>Blind Spots</h2>
+<p><span class="tag tag-analyst">Analyst view</span> <strong>The "破圈" (breaking the circle) strategy may erode the very moat it monetizes.</strong> Chen Rui's post-2019 push to widen Bilibili from ACG into Knowledge (知识), Lifestyle (生活), Sports and Food was necessary for the IPO story and ad business, but every new mainstream user dilutes the in-group density of danmaku jokes, lowers the average exam-pass identity premium, and shifts the platform closer to Youku's middle. The 2020 New Year's Eve gala "最美的夜" was a brand triumph; the long-run question is whether Bilibili can be both Niconico and YouTube simultaneously.</p>
+<p><span class="tag tag-analyst">Analyst view</span> <strong>The Japan supply-side dependency.</strong> Bilibili's strongest content categories — Bangumi anime, manga, VTuber, gacha games — are disproportionately Japanese-IP-dependent. Sino-Japanese cultural-trade frictions, NRTA licensing delays, and a yen/RMB squeeze are all single-point risks the financial reports do not fully expose.</p>
+<p><span class="tag tag-analyst">Analyst view</span> <strong>Creator economics are structurally thinner than YouTube's.</strong> Without pre-roll ads, the only direct creator income paths are coin revenue-share, the 创作激励 program, and brand sponsorships negotiated on Huahuo (花火). Top UP主 income is real but the long tail is much shallower than YouTube AdSense, raising long-run UP主 churn risk if Douyin or Xiaohongshu monetize comparable creators better.</p>
+<p><span class="tag tag-analyst">Analyst view</span> <strong>The exam may be becoming legacy theater.</strong> Most current accounts probably bypass the heavyweight path via mobile signup that defers the exam, and many features have been progressively unlocked for unverified accounts. <span class="tag tag-likely">Likely</span> If true, the moat becomes a brand story more than a live gate, which is fine in the medium term but undermines the long-run defensibility argument.</p>
+<p><span class="tag tag-analyst">Analyst view</span> <strong>Censorship pressure on anime IP is asymmetric.</strong> Each new anime ban (Attack on Titan, Death Note in 2015; periodic delistings since) removes irreplaceable supply from Bilibili's catalog while leaving Douyin's user-generated comedy clips untouched. The platform's content cost-base is uniquely exposed to NRTA's discretion.</p>
+</section>
+
+<section id="s8">
+<h2><span class="num">08</span>Tailwinds, Luck &amp; Ecosystem Advantages</h2>
+<p><strong>AcFun's self-immolation.</strong> Bilibili would not have inherited the ACG diaspora without AcFun's serial outages and internal management chaos in 2010–11 and again in 2014. The single most consequential growth event in Bilibili's first five years was an AcFun crash, not anything Bilibili shipped.<sup>[2][8]</sup></p>
+<p><strong>Niconico as a free design template.</strong> Bilibili did not have to invent danmaku, did not have to A/B-test the format, and did not have to convince users it was good — Niconico had already proven it in Japan and trained the cross-border otaku audience.<sup>[7]</sup></p>
+<p><strong>Lei Jun's capital network.</strong> Chen Rui's relationship with Lei Jun delivered early money, Xiaomi distribution help, and the credibility to court Tencent and Sony as later investors.<sup>[9]</sup></p>
+<p><strong>Tencent's strategic acquiescence.</strong> Tencent invested in Bilibili in 2018 (a ~12.6% stake) rather than crushing it with Tencent Video, partly because Bilibili's audience was orthogonal to Tencent Video's drama-watching mass market. This freed Bilibili from the existential platform-war that killed many other Chinese verticals.<sup>[20]</sup></p>
+<p><strong>Gen-Z demographic timing.</strong> The Chinese post-95 cohort (born ~1995–2005) hit the smartphone-and-allowance threshold exactly when Bilibili was the obvious in-group product. The age cohort is shrinking — China's birth rate decline is a long-run headwind — but the 2014–2022 demographic window was a once-in-a-platform-cycle gift.</p>
+<p><strong>COVID-era study-at-home.</strong> 2020–21 lockdowns supercharged Bilibili's Knowledge partition (study-with-me streams, online-course UP主) and helped the "破圈" narrative land just as the IPO needed it.</p>
+</section>
+
+<section id="s9">
+<h2><span class="num">09</span>Moats &amp; Defensibility</h2>
+<p>Mapped against Hamilton Helmer's <em>7 Powers</em>:</p>
+<table>
+  <thead><tr><th>Power</th><th>Applies?</th><th>How</th></tr></thead>
+  <tbody>
+    <tr><td>Scale economies</td><td>Partial</td><td>CDN/bandwidth has scale economics, but they are largely shared with all major Chinese video platforms, so this is not a differentiating advantage. Content licensing also has scale but in a market with three deep-pocketed competitors.</td></tr>
+    <tr><td>Network effects</td><td><strong>Yes — strong, two-sided</strong></td><td>Uploaders (UP主) go where the audience that <em>understands the jokes</em> lives; viewers go where the UP主 they follow upload exclusively. The danmaku layer is itself a positive-feedback network: more viewers means richer danmaku means better watching experience.</td></tr>
+    <tr><td>Counter-positioning</td><td><strong>Yes — historically</strong></td><td>The "no pre-roll on UGC" promise is a counter-position Youku, iQiyi and Tencent Video cannot match without cannibalizing their core ad revenue. Once stated and held for a decade, it becomes uneconomic for incumbents to copy.</td></tr>
+    <tr><td>Switching costs</td><td>Moderate</td><td>Watch history, favorites, coins, follow graph, Big Member subscription, and identity in danmaku reputation create a personal moat per user — but not contractual lock-in.</td></tr>
+    <tr><td>Branding</td><td><strong>Yes — exceptional</strong></td><td>"B站" is a cultural pillar for Chinese Gen-Z in the way "YouTube" is for Western teens. The brand carries identity weight — using Bilibili says something about you, in a way that using Youku does not.</td></tr>
+    <tr><td>Cornered resource</td><td><strong>Yes — the original moat</strong></td><td>The ACG community itself, gated by the 100-question exam and accreted over 15 years of in-jokes and danmaku memory, is the cornered resource. It cannot be bought, recruited, or recreated on a clean-room competitor — exactly Helmer's definition.</td></tr>
+    <tr><td>Process power</td><td>Weak</td><td>No evidence of a hard-to-copy operational process. Recommendation, livestream, and ad systems are competent but not best-in-class versus ByteDance.</td></tr>
+  </tbody>
+</table>
+<p>Net: Bilibili stacks <strong>Cornered Resource + Network Effects + Branding + Counter-positioning</strong> — four of the seven powers, the highest concentration of any Chinese consumer-internet company outside of WeChat and Pinduoduo. The unresolved question is whether the cornered resource (an identity-loaded subculture) can grow with the company as it mainstreams, or whether it is a static asset being slowly diluted.</p>
+</section>
+
+<section id="s10">
+<h2><span class="num">10</span>Lessons for Builders</h2>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 01</div>
+  <div class="lesson-claim">Friction at the front door is the cheapest community moat you'll ever build.</div>
+  <p>Bilibili's 100-question membership exam is the most-studied counter-intuitive product decision in Chinese internet history. It costs measurable signup conversion and pays back in compounding community quality — the spam-rate, the troll-rate, the moderation cost per active user, and the in-group vocabulary all benefit. If your product's value depends on community quality (not just network size), copy the exam's logic: make people pay in time, not just identity, to join.</p>
+</div>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 02</div>
+  <div class="lesson-claim">A loud public taboo is worth more than a feature.</div>
+  <p>"B站 永远不加视频前贴片广告" — no pre-roll on UGC — is a public commitment that ties Bilibili's hands strategically and culturally. It cost billions in foregone revenue. It also bought a counter-position incumbents cannot copy and gave the community a credible reason to believe management is on their side. If you want a counter-position power, you have to refuse a tempting revenue line publicly and irreversibly.</p>
+</div>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 03</div>
+  <div class="lesson-claim">Make the comment layer the product, not a feature below the product.</div>
+  <p>Danmaku turned video from a one-way broadcast into a perpetually-rewatched group experience. The lesson generalizes: whenever the social layer can be co-located with the primary artifact (annotations on documents, comments on code, reactions on music), do it — the engagement compounds across rewatches in a way bolt-on comments never will.</p>
+</div>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 04</div>
+  <div class="lesson-claim">Scarce daily-replenishing currencies beat infinite likes.</div>
+  <p>The Bilibili "coin" is granted in small daily amounts and must be spent. Spending one is therefore meaningful, which makes the resulting signal vector five times richer than YouTube's binary like/dislike. If you need to extract creator-quality signal from your users at scale, give them a scarce currency they must allocate, not a free button they can spam.</p>
+</div>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 05</div>
+  <div class="lesson-claim">A clean founder-to-operator handoff is rarer than founder-mode mythology suggests.</div>
+  <p>Xu Yi built Bilibili's culture; Chen Rui built its company. The handoff worked because Chen was an investor first (2011), an executive second (2014), and a CEO third (2015) — and because he respected the cultural taboos (no pre-roll, the exam) even as he professionalized everything around them. If you're a founder whose strength is community and product-taste, finding your Chen Rui is the highest-leverage hire you will ever make.</p>
+</div>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 06</div>
+  <div class="lesson-claim">Subcultures are venture-scale markets when the dominant platform ignores them.</div>
+  <p>Youku, iQiyi and Tencent Video collectively decided ACG was niche. They were right about size and wrong about future. The structural opportunity in Chinese video circa 2012 was the segment everyone too-big-to-bother ignored, gated by enough cultural specificity that the majors could not casually invade. The lesson is to look for the audiences that incumbents <em>refuse</em> rather than the audiences they merely haven't yet reached.</p>
+</div>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 07</div>
+  <div class="lesson-claim">Cultural dominance is not profitability — and the market knows.</div>
+  <p>Bilibili has built three of Helmer's strongest powers and is still, structurally, unprofitable. Pre-roll-free UGC at the scale of long-form video is an inherently low gross-margin business; gaming and Big Member subsidize the watching layer. If you build a cultural pillar, plan from day one for which adjacent business will pay the bandwidth and creator-revenue bills — Bilibili's bet was games, and the bet is fraying.</p>
+</div>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 08</div>
+  <div class="lesson-claim">Mainstream growth and subculture authenticity are a measurable trade-off, not a both-and.</div>
+  <p>The "破圈" strategy — necessary for the IPO and the ad-revenue story — measurably dilutes danmaku in-group density, identity loading, and the value of the membership exam. There is no free version of this trade. Builders chasing both mass and tribe should be explicit about the price they are paying in the second column when they collect in the first.</p>
+</div>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 09</div>
+  <div class="lesson-claim">Inheritable design templates from adjacent geographies are a legitimate strategy.</div>
+  <p>Mikufans was a near-verbatim clone of Niconico's player. AcFun had already proved the Chinese demand. Bilibili's strategic genius was not invention but execution: better uptime, better community gating, better long-run capital. The lesson is that "we copied the form and got the substance right" is a perfectly respectable founding story, especially in regulatorily-distinct markets.</p>
+</div>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 10</div>
+  <div class="lesson-claim">Identity-loaded brands compound; utility-loaded brands depreciate.</div>
+  <p>"Being on B站" said something about you in 2016 that "being on Youku" never did. Identity loading is what allows a brand to charge a subscription premium (Big Member), survive ad-experience compromises, and command Gen-Z's morning-and-evening attention. If your brand is purely utility ("we serve videos faster"), a better-funded competitor will erode it. If your brand is identity ("we are the place where X kind of person lives"), you have a durable asset — provided you do not mainstream it into invisibility.</p>
+</div>
+</section>
+
+<footer class="sources">
+<h2>Sources</h2>
+<ol>
+  <li><a href="https://www.bilibili.com/blackboard/topic_old/about.html">About Bilibili — official site history page</a></li>
+  <li><a href="https://pandaily.com/the-rise-of-bilibili-from-anime-niche-to-mainstream/">Pandaily — The rise of Bilibili: from anime niche to mainstream</a></li>
+  <li><a href="https://ir.bilibili.com/">Bilibili Investor Relations — Q4 / annual user metrics</a></li>
+  <li><a href="https://www.businessofapps.com/data/bilibili-statistics/">Business of Apps — Bilibili statistics</a></li>
+  <li><a href="https://www.sec.gov/Archives/edgar/data/1723690/000119312518068066/d524627df1.htm">Bilibili Inc. Form F-1 (SEC, 2018)</a></li>
+  <li><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0001723690&amp;type=20-F">Bilibili 20-F annual filings (SEC EDGAR)</a></li>
+  <li><a href="https://en.wikipedia.org/wiki/Niconico">Niconico — overview and danmaku-format history</a></li>
+  <li><a href="https://en.wikipedia.org/wiki/AcFun">AcFun — Wikipedia (predecessor and 2010–14 outages)</a></li>
+  <li><a href="https://www.36kr.com/p/1721837199361">36Kr — profile of Chen Rui (陈睿) and the Bilibili takeover</a></li>
+  <li><a href="https://www.caixinglobal.com/2018-03-28/bilibili-ceo-chen-rui-on-the-companys-ipo-101227498.html">Caixin Global — Chen Rui on Bilibili's IPO</a></li>
+  <li><a href="https://www.scmp.com/tech/policy/article/1856833/china-bans-38-anime-titles-streaming">SCMP — China bans 38 anime titles (2015)</a></li>
+  <li><a href="https://www.bilibili.com/answer">Bilibili 会员答题 (membership exam) — official entry page</a></li>
+  <li><a href="https://lillianli.substack.com/p/bilibili-the-soul-of-gen-z-china">Lillian Li — Bilibili: the soul of Gen-Z China (Chinese Characteristics)</a></li>
+  <li><a href="https://www.bilibili.com/read/cv4097663">Bilibili community post — origin of 一键三连 (one-click triple combo)</a></li>
+  <li><a href="https://www.bilibili.com/read/cv16636793">Chen Rui weibo / post on "no pre-roll ads, ever"</a></li>
+  <li><a href="https://www.reuters.com/article/us-bilibili-sony-music/sony-takes-5-stake-in-chinas-bilibili-for-400-million-idUSKBN22F1F2">Reuters — Sony takes ~5% stake in Bilibili for $400M (2020)</a></li>
+  <li><a href="https://variety.com/2019/digital/asia/sony-music-bilibili-strategic-partnership-1203219075/">Variety — Sony Music / Bilibili strategic partnership (2019)</a></li>
+  <li><a href="https://en.wikipedia.org/wiki/VirtuaReal">VirtuaReal — Bilibili / iNNK VTuber JV</a></li>
+  <li><a href="https://ir.bilibili.com/financial-information/quarterly-results">Bilibili quarterly results (profitability guidance history)</a></li>
+  <li><a href="https://www.reuters.com/article/us-bilibili-tencent-idUSKCN1MD0AJ">Reuters — Tencent invests in Bilibili (2018, ~12.6% stake)</a></li>
+</ol>
+</footer>
+
+</div>
+</body>
+</html>

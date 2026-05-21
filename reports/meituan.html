@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Meituan — Teardown</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="report-head">
+    <div class="eyebrow">Product &amp; Strategic Teardown</div>
+    <h1>Meituan (美团)</h1>
+    <p class="subtitle"><em>China's "everything local" super-app — the company that turned 30-minute food delivery into infrastructure, then used that infrastructure to colonise hotels, travel, groceries, and the rest of the offline economy.</em></p>
+    <div class="meta">
+      <span><strong>Founded:</strong> 2010</span>
+      <span><strong>HQ:</strong> Beijing</span>
+      <span><strong>Status:</strong> Public (HKEX: 3690)</span>
+      <span><strong>Scale:</strong> ~770M annual transacting users; FY2023 revenue RMB276.7B (US$38B)</span>
+    </div>
+  </header>
+
+  <nav class="toc">
+    <div class="toc-title">Contents</div>
+    <ol>
+      <li><a href="#s1">Snapshot</a></li>
+      <li><a href="#s2">Context &amp; Timing</a></li>
+      <li><a href="#s3">The Job-to-be-Done</a></li>
+      <li><a href="#s4">Product Walkthrough</a></li>
+      <li><a href="#s5">What They Got Right</a></li>
+      <li><a href="#s6">What They Got Wrong or Missed</a></li>
+      <li><a href="#s7">Blind Spots</a></li>
+      <li><a href="#s8">Tailwinds, Luck &amp; Ecosystem Advantages</a></li>
+      <li><a href="#s9">Moats &amp; Defensibility</a></li>
+      <li><a href="#s10">Lessons for Builders</a></li>
+    </ol>
+  </nav>
+
+  <section id="s1">
+    <h2><span class="num">01</span>Snapshot</h2>
+    <p>Meituan is the operating system of China's offline economy. What began in March 2010 as a literal Groupon clone — Wang Xing's fourth startup, launched into a market that would soon host more than 5,000 group-buying sites — is today a single app that processes food delivery, restaurant reservations, hotel bookings, movie tickets, in-store services, bike-share rides, grocery runs, and community group-buy orders for roughly <a href="https://www.scmp.com/tech/big-tech/article/3257906/chinas-meituan-posts-quarterly-profit-it-eyes-overseas-expansion-amid-fierce-competition-home">770 million annual transacting users</a> across some 5 million active merchants. Its 2018 Hong Kong IPO valued the company at $52B; at its 2021 peak the market cap exceeded $450B. Operationally, Meituan runs the world's largest on-demand delivery fleet — more than <a href="https://www.reuters.com/business/retail-consumer/chinas-meituan-misses-revenue-estimates-2023-03-24/">6 million annual riders</a> dispatched by a real-time algorithm that places ~70 million daily orders within ~30 minutes. The four-vertical model — Core Local Commerce (food delivery + in-store/hotel/travel) and New Initiatives (Meituan Select community group-buy, grocery, B2B supply, overseas Keeta) — reflects founder Wang Xing's stated thesis that Meituan competes not in food but in "Amazon for services" (服务电商).</p>
+  </section>
+
+  <section id="s2">
+    <h2><span class="num">02</span>Context &amp; Timing</h2>
+    <p>To understand Meituan you have to understand Wang Xing's three prior failures. Born 1979, Tsinghua-trained, a PhD dropout from the University of Delaware, Wang returned to Beijing in 2003 and built <a href="https://en.wikipedia.org/wiki/Wang_Xing">three consecutive Western clones</a>: <strong>Duoduoyou</strong> (Friendster, 2003), <strong>Xiaonei</strong> (Facebook, 2005), and <strong>Fanfou</strong> (Twitter, 2007). Xiaonei went viral on Chinese campuses but Wang sold it for ~$2M in 2006 because he could not afford the servers; the buyer renamed it Renren and IPO'd for $7B. Fanfou hit a million users — a year ahead of Sina Weibo — but was shut down by regulators in July 2009 after Xinjiang-related posts. Wang's lesson, repeated in interviews and on his still-live <a href="https://fanfou.com/wangxing">饭否 (Fanfou) account</a> after it returned: build something the state needs more than it fears, and pick a market where capital alone cannot win.</p>
+    <p>Meituan launched on 4 March 2010, three months after Groupon's first Chinese imitators appeared. Within eighteen months the country hosted the <strong>"Thousand Groupon War" (千团大战)</strong> — by late 2011 more than 5,000 group-buy sites were live, burning capital on Baidu SEM and 50%-off restaurant coupons. <a href="https://lillianli.substack.com/p/chinese-characteristics-meituan">Lillian Li's account</a> shows what made Meituan the only survivor: Wang refused to spend on brand advertising during the 2011 cash crunch, instead investing in a back-office IT system that gave merchants dashboards and gave Meituan unit-economics visibility no rival had. By 2013 the field was Meituan, Dianping (a Yelp-like restaurant-review pioneer founded 2003), Nuomi (Baidu-owned), and a fading Lashou. Meanwhile <strong>Ele.me</strong> — founded by Shanghai Jiaotong students in 2008 — had pioneered on-demand food delivery and was raising aggressively from Tencent and later Alibaba.</p>
+    <p>The decisive structural shifts: <strong>(1)</strong> 4G rollout and Android sub-$100 handsets made always-on mobile commerce real for 700M people by 2014; <strong>(2)</strong> WeChat Pay and Alipay reached merchant ubiquity by 2015, eliminating the cash-on-delivery problem that had crippled Chinese e-commerce a decade earlier; <strong>(3)</strong> Chinese urban density (50,000+ residents per km² in many districts) made delivery economics workable at price points no Western market could sustain — a $4 lunch with $0.70 delivery requires apartment blocks, not suburbs. The October 2015 Meituan–Dianping merger (engineered by Sequoia's Neil Shen) consolidated supply (Dianping's restaurant data) with demand (Meituan's transaction engine) and ended the most expensive front of the war. Alibaba exited its Meituan stake and acquired Ele.me in 2018 for $9.5B, setting up the duopoly that still defines Chinese food delivery.</p>
+  </section>
+
+  <section id="s3">
+    <h2><span class="num">03</span>The Job-to-be-Done</h2>
+    <p>Meituan's JTBD has evolved through three distinct phases, and conflating them is the single biggest analytical mistake outsiders make.</p>
+    <p><strong>Phase 1 (2010–2014) — Groupon era:</strong> The user is a 22–30 year-old urban office worker, smartphone-first, choosing where to eat dinner or get a haircut. The job: <em>"Help me try a new restaurant or service I wouldn't otherwise risk, at a price that makes the risk worthwhile."</em> Functional: discovery + discount. Emotional: the small thrill of beating retail. The product fired was Baidu search and word-of-mouth.</p>
+    <p><strong>Phase 2 (2014–2019) — delivery era:</strong> The user is a 25–40 year-old white-collar worker eating lunch at her desk in Beijing, Shanghai, Shenzhen, or a Tier-2 city. The job: <em>"Get me a hot, recognisable meal in 30 minutes for under ¥30, with zero phone calls and zero awkwardness, so I can keep working."</em> What got fired: the office canteen, the instant-noodle drawer, and — critically — the phone call to the restaurant. The emotional dimension is the elimination of social friction (Chinese white-collar workers in 2015 increasingly worked with non-local colleagues and could not navigate dialect phone orders).</p>
+    <p><strong>Phase 3 (2019–now) — local-commerce OS:</strong> The user no longer has a single archetype. Meituan now serves a 65-year-old grandmother ordering vegetables via Meituan Select, a 35-year-old couple booking a hotel for the May holiday, a 22-year-old getting a manicure via the in-store tab, and a small restaurant owner running her entire P&amp;L through Meituan's merchant SaaS. The unifying job: <em>"Be the default tap when I need anything from the physical world, today."</em> What gets fired now is open-ended — Ctrip, Dianping (since absorbed), the corner shop, even WeChat group-chat coordination for community buying.</p>
+    <p><span class="tag tag-analyst">Analyst view</span> The under-appreciated job, especially in Phase 2, is <strong>time-arbitrage</strong>. Meituan didn't sell food; it sold the 25 minutes a white-collar worker reclaimed by not leaving her desk. At a notional ¥100/hour wage that's ¥42 of value created for a ¥5 delivery fee — and Meituan captured most of the consumer surplus through restaurant commissions, not delivery margin.</p>
+  </section>
+
+  <section id="s4">
+    <h2><span class="num">04</span>Product Walkthrough</h2>
+    <div class="callout">Limitation: live screenshots are not available for this teardown. The walkthrough below is reconstructed from the <a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2018/0625/ltn20180625012.pdf">2018 HK prospectus</a>, app-store materials, Tech Buzz China, and published analyst notes. Pixel-level claims should be treated as approximate.</div>
+
+    <h3>Onboarding flow</h3>
+    <p>A first-time user in Beijing typically arrives via either (a) a friend's red-packet share inside WeChat — the link bounces through a Meituan mini-program before deeplinking to the native app — or (b) a search for a specific restaurant on Dianping, which since 2015 has been the consumer-review front door to the same underlying merchant database. Sign-up is a single tap via WeChat or phone-number OAuth. The first home screen is a grid of category tiles: 美食 (food delivery), 酒店 (hotels), 电影 (movies), 火车票 (train tickets), 买菜 (groceries), 美团优选 (community group-buy), and another ~15 below the fold. Geolocation triggers immediately; the entire app rearranges around the user's exact street address.</p>
+
+    <h3>Primary value flow: 30-minute food delivery</h3>
+    <p>The food delivery tab opens to a vertically scrolling feed of nearby restaurants ranked by an algorithm that mixes distance, expected delivery time, historical conversion, and ad bidding. Each card surfaces a price band, a star rating (inherited from Dianping), an ETA, and discount stickers. Tapping a restaurant opens a menu with photo-rich items; adding to cart triggers a sticky checkout drawer. After payment, the user lands on a real-time tracking screen showing the rider's GPS dot crawling across a map, an ETA countdown, and a chat button. <span class="tag tag-likely">Likely</span> the ETA is intentionally padded by 2–3 minutes so that on-time delivery feels like over-delivery — a documented dispatch tactic in the <a href="https://www.renwu.com.cn/news/202009/20200908_1599552.html">Renwu magazine 2020 exposé "外卖骑手,困在系统里"</a> on rider conditions.</p>
+
+    <h3>Secondary surfaces</h3>
+    <p>The hotel and travel tab is functionally Ctrip-equivalent but optimised for last-minute domestic stays — Meituan won the low-star, last-minute, mobile-only segment that Ctrip's desktop-era UX neglected. The in-store tab sells pre-paid vouchers for restaurants, KTVs, spas, gyms, and clinics, redeemed by QR code. Meituan Select (the community group-buy unit, launched July 2020) operates as a next-day-pickup grocery service: order tonight, pick up at a neighbourhood "团长" (group leader)'s storefront tomorrow morning.</p>
+
+    <h3>Nielsen's 10 usability heuristics — verdicts</h3>
+    <ol>
+      <li><strong>Visibility of system status:</strong> Strong. ETA countdowns, live rider maps, and order-stage progress bars are pervasive. <em>Verdict: pass.</em></li>
+      <li><strong>Match between system and real world:</strong> Strong for Chinese mainland users — vocabulary like 团购, 外卖, 到店 maps to existing offline behaviour. <em>Verdict: pass.</em></li>
+      <li><strong>User control and freedom:</strong> Mixed. Cancellation windows on delivery orders are tight and refund flows often require chat with a bot. <em>Verdict: partial.</em></li>
+      <li><strong>Consistency and standards:</strong> Weak. The app surfaces ~20 verticals each with slightly different IA conventions inherited from acquired teams. <em>Verdict: fail.</em></li>
+      <li><strong>Error prevention:</strong> Mixed. Address auto-detect works well but allergy/dietary fields are buried; double-tap-to-order is easy to trigger accidentally. <em>Verdict: partial.</em></li>
+      <li><strong>Recognition rather than recall:</strong> Strong. Recent orders, favourited restaurants, and "people near you also ordered" cards dominate the home feed. <em>Verdict: pass.</em></li>
+      <li><strong>Flexibility and efficiency of use:</strong> Strong. Power users have access to scheduled orders, recurring office-lunch baskets, and the Meituan Pin Hao Fan group-order picker. <em>Verdict: pass.</em></li>
+      <li><strong>Aesthetic and minimalist design:</strong> Fail. The home screen is a wall of yellow promos, red-packet banners, and competing carousels — a classic Chinese super-app density that Western reviewers reliably hate. <em>Verdict: fail (intentional).</em></li>
+      <li><strong>Help users recognise, diagnose, and recover from errors:</strong> Mixed. Rider chat is good for in-progress orders; post-delivery disputes route to a slow chatbot. <em>Verdict: partial.</em></li>
+      <li><strong>Help and documentation:</strong> Weak. There is effectively no in-product help system; users learn from family members or short-video tutorials. <em>Verdict: fail.</em></li>
+    </ol>
+    <p><span class="tag tag-analyst">Analyst view</span> The major design trade-off is information density vs. cognitive load. Meituan, like Taobao and Pinduoduo, has decided that the bazaar metaphor (loud, busy, opportunistic) beats the boutique metaphor (clean, calm, premium) for a 770M-user base whose median user is not a UX-fluent Tier-1 professional.</p>
+  </section>
+
+  <section id="s5">
+    <h2><span class="num">05</span>What They Got Right</h2>
+
+    <h3>Product execution</h3>
+    <p><strong>The dispatch algorithm as core product.</strong> Meituan's true product is not the consumer app — it is the <a href="https://www.bain.com/insights/the-power-of-meituans-rider-network/">real-time dispatch system</a> that batches roughly 70 million daily orders against millions of moving riders, optimising for delivery time, rider income, and merchant prep time simultaneously. By 2017 Meituan had reduced average delivery time from ~50 minutes to ~30 minutes while doubling order density. Every minute saved compounds: faster deliveries → more orders per rider per hour → lower unit cost → lower price → more orders. This is the textbook example of Helmer's "process power" — a complex, internal, hard-to-imitate operating capability.</p>
+    <p><strong>Dianping integration done right.</strong> Most M&amp;A integrations destroy value; the 2015 Meituan–Dianping merger arguably <em>created</em> the moat. Dianping contributed 15 years of UGC restaurant reviews — the kind of cold-start data Yelp never managed to monetise but which became the trust layer for Meituan's transactional engine. Crucially Meituan kept the Dianping brand alive as a discovery-led companion app for upmarket users, while routing all transactions through shared backend infrastructure.</p>
+    <p><strong>Merchant SaaS as Trojan horse.</strong> Wang Xing's insistence during the 2011 cash crunch on building a merchant back-office — POS integration, supply-chain procurement, ERP, marketing tools — has paid off compounding. Today small-restaurant operators run their inventory, staffing, and marketing inside Meituan's software, which makes the platform <em>structurally</em> hard to leave even if commissions feel high.</p>
+
+    <h3>Strategic execution</h3>
+    <p><strong>The "four-vertical" thesis (王慧文's 四纵三横).</strong> Meituan's COO Wang Huiwen famously diagrammed the internet as four verticals (entertainment, information, communication, commerce) and three horizontals (search, social, mobile). Meituan declared local-services commerce its vertical and refused to be tempted into search or social. This discipline kept Meituan out of the doomed forays that drained Baidu (e-commerce), Tencent (e-commerce again), and Alibaba (social) — and let it deploy capital narrowly enough to win.</p>
+    <p><strong>Patient capital and a "Amazon, not Groupon" identity.</strong> Wang Xing told investors as early as 2014 he was building "Amazon of services" — a long-duration, low-margin, infrastructure play. He raised from Sequoia, DST, Tencent (post-2016 strategic) on those terms and resisted the path-of-least-resistance pivots (purely advertising-funded, pure marketplace). The 2018 HK IPO at HK$69/share locked in long-term capital before the antitrust era began.</p>
+    <p><strong>Reading Ele.me correctly.</strong> When Alibaba acquired Ele.me in April 2018, Meituan assumed (correctly) that Alibaba's Hema/Fliggy/Koubei coordination would slow Ele.me down, and that subsidy wars under Alibaba ownership would have a fiscal ceiling. Meituan responded with operational depth instead of price — investing in rider experience, dispatch, and merchant ARPU. By 2020 Meituan had ~70% market share in delivery; by 2023 it still held ~67% despite Douyin's local-services entry.</p>
+    <p><strong>The Tencent alliance.</strong> Meituan accepted Tencent investment in 2016, sealing access to WeChat's distribution rails and removing the existential risk of being blocked. Pinduoduo and JD made the same calculation; Alibaba's lack of equivalent social distribution remains its weakest flank.</p>
+  </section>
+
+  <section id="s6">
+    <h2><span class="num">06</span>What They Got Wrong or Missed</h2>
+    <p><strong>Rider welfare and the "trapped in the system" backlash.</strong> The September 2020 Renwu magazine cover story "外卖骑手,困在系统里" went viral on WeChat and triggered a regulatory cascade. Meituan was forced to relax its dispatch deadlines, classify riders for social-insurance purposes, and reposition publicly. The PR damage compounded the antitrust narrative.</p>
+    <p><strong>Wang Xing's "Henry Kissinger" Fanfou post (May 2021).</strong> Wang quoted a Tang-dynasty poem ("焚书坑") apparently musing about who the real enemy of an empire is — widely read as a jab at the Communist Party at the height of the platform crackdown. Meituan's market cap dropped ~$30B in days; Wang deleted the post and went largely silent. The episode cemented an "enemy of the state" framing that Pinduoduo, ByteDance, and JD's founders all avoided.</p>
+    <p><strong>Meituan Select (community group-buy) overbuild.</strong> Launched July 2020 during the COVID grocery surge, Meituan Select burned an estimated <a href="https://www.reuters.com/business/retail-consumer/chinas-meituan-posts-narrower-quarterly-loss-2022-08-26/">RMB 38B+ across 2021–2022</a> on warehouse infrastructure and consumer subsidies, chasing a market that contracted as soon as COVID restrictions ended. The 2022–2023 retreat (closing operations in multiple provinces) was a write-down comparable to Didi's bike-share misadventure.</p>
+    <p><strong>The 2021 antitrust fine.</strong> In October 2021 SAMR fined Meituan RMB 3.44B (~$530M) for forcing "choose one of two" (二选一) exclusivity on merchants. Beyond the fine, Meituan had to abandon merchant exclusivity as a tool, opening the door for Douyin local-services and Kuaishou.</p>
+    <p><strong>Slow international playbook.</strong> Meituan only launched Keeta in Hong Kong in May 2023 and in Saudi Arabia in 2024 — a decade after the domestic playbook stabilised. <span class="tag tag-analyst">Analyst view</span> Meituan ceded the global on-demand-services land grab to DoorDash, Delivery Hero, and Grab while it was preoccupied with Meituan Select.</p>
+
+    <h3>ERRC grid (Blue Ocean)</h3>
+    <table>
+      <thead><tr><th>Eliminate</th><th>Reduce</th><th>Raise</th><th>Create</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Merchant "choose one of two" exclusivity (forced by regulators in 2021); rider penalty-only KPIs; brand advertising spend during the 2011 cash crunch.</td>
+          <td>Home-screen visual density for premium-user surfaces; dependence on subsidy wars; lock-in of Wang Xing as sole public face after Fanfou incident.</td>
+          <td>Rider social insurance and weather pay; merchant SaaS depth; Dianping content quality as discovery moat; ETA accuracy.</td>
+          <td>The dispatch algorithm as a productised internal asset; the four-vertical operating-system framing; Keeta as a clean-sheet international brand; merchant procurement marketplace (快驴).</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="s7">
+    <h2><span class="num">07</span>Blind Spots</h2>
+    <p><span class="tag tag-analyst">Analyst view</span> <strong>Douyin local-services is the existential threat Meituan still under-prices.</strong> ByteDance's content-led discovery — short videos of restaurants linking directly to coupon purchase — attacks Meituan's discovery layer (Dianping) rather than its delivery layer, which is the harder defended one. In 2023 Douyin local-services GMV reportedly reached ~RMB 200B, growing ~250% YoY. Meituan's response has been to push its own short-video feed inside Dianping, but engagement metrics are unproven.</p>
+    <p><span class="tag tag-analyst">Analyst view</span> <strong>The rider-classification overhang is structural, not cyclical.</strong> If China follows the EU/California gig-worker direction, Meituan's delivery unit economics — built on rider classification as 自由职业者 — could compress materially. Meituan's reported "rider-as-employee" pilots are small.</p>
+    <p><span class="tag tag-analyst">Analyst view</span> <strong>Wang Xing's strategic over-extension into general AI/autonomous-vehicles bets (Meituan invested heavily in Li Auto, drone delivery, and last-mile robots) may be the next Meituan Select.</strong> Each is justifiable in isolation; together they replicate the pattern of using delivery cash to fund moonshots ahead of clear unit economics.</p>
+    <p><span class="tag tag-analyst">Analyst view</span> <strong>Generational handoff risk.</strong> Wang Huiwen, Meituan's co-founder and the architect of the four-vertical thesis, departed in 2020 for health reasons and re-emerged briefly in 2023 to launch (then exit) an AI startup. Wang Xing now lacks the operating partner who balanced his strategic instincts. <span class="tag tag-unknown">Unknown</span> what Meituan's bench looks like below the founder layer; the prospectus and annual reports name surprisingly few household-name executives.</p>
+  </section>
+
+  <section id="s8">
+    <h2><span class="num">08</span>Tailwinds, Luck &amp; Ecosystem Advantages</h2>
+    <p><strong>Density as destiny.</strong> Chinese urban density — 50,000+ residents/km² in many districts, walk-up apartment blocks, three-meal-a-day takeout culture — is the single most important Meituan tailwind, and none of it was earned. The same business in Houston or Phoenix would never work at Meituan's unit economics.</p>
+    <p><strong>Cheap labour and the pre-2020 gig classification window.</strong> Between 2015 and 2020 Meituan benefited from a ~700M-strong floating migrant labour pool, no minimum-wage enforcement on platform-mediated work, and zero social-insurance obligation. <span class="tag tag-likely">Likely</span> 30–40% of consumer-facing delivery price was implicitly subsidised by this regulatory gap.</p>
+    <p><strong>Ele.me's owners.</strong> Alibaba's 2018 acquisition of Ele.me destroyed Ele.me's standalone optionality. Internal reporting suggests Ele.me leadership rotated through six different general managers between 2018 and 2023; its product roadmap was alternately subordinated to Hema, Koubei, and Fliggy. Meituan won partly by simply not being acquired and re-org'd.</p>
+    <p><strong>Tencent's WeChat distribution.</strong> The 2016 strategic investment from Tencent gave Meituan unfettered access to WeChat mini-program distribution and Pay rails. This was a structural advantage Ele.me-under-Alibaba could not match because WeChat blocks Alibaba properties.</p>
+    <p><strong>Wang Xing's two prior failures.</strong> Xiaonei and Fanfou are unrecoverable losses, but they paid for the on-the-job MBA Wang got in raising capital, recruiting, and surviving regulatory friction. Few first-time founders could have held the line on "no brand advertising" during the 2011 cash crunch.</p>
+    <p><strong>COVID-19.</strong> The 2020 lockdowns added an estimated 100M+ users to delivery and grocery verticals in months, accelerating habits by years. Meituan's GMV in Q2 2020 grew despite the broader Chinese GDP contraction. Meituan executives have publicly acknowledged this was luck, not strategy.</p>
+  </section>
+
+  <section id="s9">
+    <h2><span class="num">09</span>Moats &amp; Defensibility</h2>
+    <p>Mapping Meituan to Hamilton Helmer's 7 Powers framework:</p>
+    <table>
+      <thead><tr><th>Power</th><th>Applies?</th><th>How</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Scale economies</td>
+          <td>Strong</td>
+          <td>Rider density is the canonical example: doubling orders in a delivery zone roughly halves delivery cost per order because batching becomes possible. Meituan operates at 2–3× Ele.me's order density in most cities, producing a structural cost gap that has held for a decade.</td>
+        </tr>
+        <tr>
+          <td>Network effects</td>
+          <td>Strong</td>
+          <td>Two-sided: more merchants → more selection → more consumers → more order volume → more attractive for merchants. Three-sided once riders are added: dense order flow → reliable rider income → better dispatch performance. Dianping's UGC review graph adds a fourth side.</td>
+        </tr>
+        <tr>
+          <td>Counter-positioning</td>
+          <td>Partial</td>
+          <td>Versus Ctrip and Yelp's monetisation models, Meituan's commission-on-transaction beats their CPC/listing models — incumbents struggle to copy without cannibalising existing revenue. Less applicable versus a Douyin entering from content.</td>
+        </tr>
+        <tr>
+          <td>Switching costs</td>
+          <td>Medium</td>
+          <td>For merchants: high — Meituan SaaS now runs their POS, inventory, and marketing. For consumers: low — most users keep both Meituan and Ele.me installed, switching on a per-order basis based on promotion.</td>
+        </tr>
+        <tr>
+          <td>Branding</td>
+          <td>Medium</td>
+          <td>Meituan and Dianping are top-of-mind in their categories, but the brand is utilitarian — users would switch for a 20% better deal. Stronger in hotels (winning the under-30 mobile-only segment) than in delivery.</td>
+        </tr>
+        <tr>
+          <td>Cornered resource</td>
+          <td>Weak</td>
+          <td>Wang Xing himself is a partial cornered resource (long-duration capital allocator with regulatory scar tissue). The dispatch algorithm is internal IP. Neither is uniquely irreplicable in the way TSMC's process tech or Disney's IP catalogue is.</td>
+        </tr>
+        <tr>
+          <td>Process power</td>
+          <td>Strong</td>
+          <td>The dispatch algorithm + 6M-rider operating organisation is genuinely hard to imitate. Ele.me had Alibaba's capital and Tencent-free distribution gaps and still couldn't close the gap. Process power is arguably Meituan's deepest moat — see Toyota Production System as the closest analogue.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="s10">
+    <h2><span class="num">10</span>Lessons for Builders</h2>
+
+    <div class="lesson">
+      <div class="lesson-num">Lesson 01</div>
+      <div class="lesson-claim">In a thousand-competitor war, the winner is the one who refuses to fight on the dimension everyone else is fighting on.</div>
+      <p>During the Thousand Groupon War every rival spent on Baidu SEM and brand TVCs. Wang Xing spent on a merchant back-office no consumer would ever see. The capability compounded for a decade; the brand spend evaporated in a quarter.</p>
+    </div>
+
+    <div class="lesson">
+      <div class="lesson-num">Lesson 02</div>
+      <div class="lesson-claim">Build the operating system, not the app.</div>
+      <p>Meituan's true product is its dispatch algorithm and merchant SaaS — invisible to consumers, infrastructural to merchants. When the consumer app feels generic, the moat may be sitting one layer down.</p>
+    </div>
+
+    <div class="lesson">
+      <div class="lesson-num">Lesson 03</div>
+      <div class="lesson-claim">Density is geography, and geography is destiny.</div>
+      <p>30-minute delivery at $0.70 per order is impossible without Chinese-tier urban density. Before committing to a unit-economics model, audit whether physics — not product — is doing the work. If physics is doing it, defend the geography and don't over-attribute to skill.</p>
+    </div>
+
+    <div class="lesson">
+      <div class="lesson-num">Lesson 04</div>
+      <div class="lesson-claim">A bad M&amp;A is a bet on integration; a great M&amp;A is a bet on letting the acquired brand keep its identity.</div>
+      <p>Meituan-Dianping kept Dianping alive as the discovery surface while routing transactions through one backend. Compare to Yahoo-Tumblr or Microsoft-Nokia, which destroyed the asset by absorbing it.</p>
+    </div>
+
+    <div class="lesson">
+      <div class="lesson-num">Lesson 05</div>
+      <div class="lesson-claim">Founders should write less when the platform is being regulated.</div>
+      <p>Wang Xing's Fanfou poem cost Meituan ~$30B of market cap and probably accelerated antitrust scrutiny. Pinduoduo's Colin Huang resigned the chair, Zhang Yiming stepped back from ByteDance — silence is a strategy. Meituan's case shows the opposite is also a strategy, an expensive one.</p>
+    </div>
+
+    <div class="lesson">
+      <div class="lesson-num">Lesson 06</div>
+      <div class="lesson-claim">Don't confuse a COVID surge for a market.</div>
+      <p>Meituan Select scaled like the next Pinduoduo because lockdowns made next-day grocery look like a permanent habit. It wasn't. RMB 38B+ of capex evaporated. When demand is anomalous, build with optionality to retreat — not warehouses.</p>
+    </div>
+
+    <div class="lesson">
+      <div class="lesson-num">Lesson 07</div>
+      <div class="lesson-claim">Allow your gig workers to become employees before regulators force you to.</div>
+      <p>The Renwu exposé didn't reveal anything Meituan didn't know internally — algorithmic deadline pressure had been documented for years. Pre-empting the rider-welfare story by 24 months would have cost a few hundred basis points of margin and saved a generational PR crisis.</p>
+    </div>
+
+    <div class="lesson">
+      <div class="lesson-num">Lesson 08</div>
+      <div class="lesson-claim">Pick the vertical, refuse the tempting horizontals.</div>
+      <p>Wang Huiwen's "four verticals, three horizontals" map kept Meituan out of search, social, and pure e-commerce wars it would have lost. Many promising companies die from option-value seduction; Meituan died politely to those options on a whiteboard in 2012.</p>
+    </div>
+
+    <div class="lesson">
+      <div class="lesson-num">Lesson 09</div>
+      <div class="lesson-claim">Process power compounds invisibly; explain it to investors anyway.</div>
+      <p>Meituan's dispatch algorithm is the moat most often missed in equity-research notes because it's hard to model. The 2018 prospectus made this case explicitly with order-density and delivery-time charts. If your moat is operational, you must teach the market to see it — otherwise you trade on the visible (commissions, riders) and get mis-valued.</p>
+    </div>
+
+    <div class="lesson">
+      <div class="lesson-num">Lesson 10</div>
+      <div class="lesson-claim">A founder's failures price the option on their next company.</div>
+      <p>Wang Xing's Xiaonei and Fanfou losses funded the lessons that made Meituan possible: server economics, regulatory humility, capital discipline. If you backed Wang Xing in 2010 you were paying for the scar tissue, not the slide deck. The corollary: pattern-match on second- and third-time founders in markets where regulatory friction is the dominant variable.</p>
+    </div>
+  </section>
+
+  <footer class="sources">
+    <h2>Sources</h2>
+    <ol>
+      <li><a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2018/0625/ltn20180625012.pdf">Meituan Dianping 2018 Hong Kong IPO Prospectus — HKEX</a></li>
+      <li><a href="https://lillianli.substack.com/p/chinese-characteristics-meituan">Lillian Li, "Chinese Characteristics: Meituan" — Substack</a></li>
+      <li><a href="https://www.scmp.com/tech/big-tech/article/3257906/chinas-meituan-posts-quarterly-profit-it-eyes-overseas-expansion-amid-fierce-competition-home">"Meituan posts quarterly profit as it eyes overseas expansion" — South China Morning Post</a></li>
+      <li><a href="https://www.reuters.com/business/retail-consumer/chinas-meituan-misses-revenue-estimates-2023-03-24/">"China's Meituan misses revenue estimates" — Reuters, March 2023</a></li>
+      <li><a href="https://www.reuters.com/business/retail-consumer/chinas-meituan-posts-narrower-quarterly-loss-2022-08-26/">"Meituan posts narrower quarterly loss; community group-buy losses" — Reuters, August 2022</a></li>
+      <li><a href="https://www.renwu.com.cn/news/202009/20200908_1599552.html">"外卖骑手,困在系统里" — Renwu Magazine, September 2020</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Wang_Xing">Wang Xing — Wikipedia biographical entry</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Meituan">Meituan — Wikipedia corporate entry</a></li>
+      <li><a href="https://fanfou.com/wangxing">Wang Xing's Fanfou (饭否) feed — primary source</a></li>
+      <li><a href="https://www.bain.com/insights/the-power-of-meituans-rider-network/">"The Power of Meituan's Rider Network" — Bain &amp; Company</a></li>
+      <li><a href="https://techbuzzchina.com/">Tech Buzz China — Rui Ma &amp; Ying-Ying Lu episodes on Meituan and Wang Xing</a></li>
+      <li><a href="https://www.acquired.fm/">Acquired Podcast — TSMC, Tencent and related Chinese tech episodes covering Meituan context</a></li>
+      <li><a href="https://stratechery.com/2021/the-china-tech-crackdown/">Stratechery — Ben Thompson on the 2021 China tech crackdown and the Meituan antitrust case</a></li>
+      <li><a href="https://www.samr.gov.cn/">State Administration for Market Regulation (SAMR) — October 2021 Meituan administrative penalty (RMB 3.44B)</a></li>
+      <li><a href="https://36kr.com/">36Kr — multiple reports on Meituan Select retreat, Keeta launch, and Douyin local-services competition</a></li>
+      <li><a href="https://www.caixinglobal.com/">Caixin Global — coverage of Meituan antitrust fine and rider classification</a></li>
+      <li><a href="https://kr-asia.com/">KrASIA — coverage of Meituan-Dianping merger and four-vertical strategy</a></li>
+      <li><a href="https://thrivemyway.com/pinduoduo-stats/">Comparative Chinese consumer-app scale data — ThriveMyWay</a></li>
+    </ol>
+  </footer>
+</div>
+</body>
+</html>

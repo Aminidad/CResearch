@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Zhihu (知乎) — Product &amp; Strategic Teardown</title>
+<link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+<div class="wrap">
+
+<header class="report-head">
+  <div class="eyebrow">Product &amp; Strategic Teardown</div>
+  <h1>Zhihu (知乎)</h1>
+  <p class="subtitle"><em>The Chinese Quora that became a publishing economy — an invite-only intellectuals' club that opened the gates, monetised expertise four ways, and still cannot escape the gravity of short video.</em></p>
+  <div class="meta">
+    <span><strong>Founded:</strong> January 2011 (incorporated Aug 2010)</span>
+    <span><strong>HQ:</strong> Beijing (Haidian)</span>
+    <span><strong>Status:</strong> Public, dual-listed (NYSE: ZH, Mar 2021; HKEX: 2390, Apr 2022)</span>
+    <span><strong>Scale:</strong> ~100M average MAU (peaked ~105M in 2022, declining since)</span>
+    <span><strong>Founder &amp; CEO:</strong> Zhou Yuan (周源), former Meituan engineer and tech journalist at <em>IT经理世界</em></span>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="toc-title">Contents</div>
+  <ol>
+    <li><a href="#s1">Snapshot</a></li>
+    <li><a href="#s2">Context &amp; Timing</a></li>
+    <li><a href="#s3">The Job-to-be-Done</a></li>
+    <li><a href="#s4">Product Walkthrough</a></li>
+    <li><a href="#s5">What They Got Right</a></li>
+    <li><a href="#s6">What They Got Wrong or Missed</a></li>
+    <li><a href="#s7">Blind Spots</a></li>
+    <li><a href="#s8">Tailwinds, Luck &amp; Ecosystem Advantages</a></li>
+    <li><a href="#s9">Moats &amp; Defensibility</a></li>
+    <li><a href="#s10">Lessons for Builders</a></li>
+  </ol>
+</nav>
+
+<section id="s1">
+<h2><span class="num">01</span>Snapshot</h2>
+<p>Zhihu (知乎, literally "do you know?" — a classical Chinese particle from the <em>Analects</em>) is China's dominant long-form Q&amp;A community and the country's closest analog to Quora, Reddit's serious subreddits, Substack, and Medium folded into a single property. Founded in 2010 by Zhou Yuan (周源), Huang Jixin (黄继新) and Zhang Liang (张亮), it launched in January 2011 as an invite-only beta whose first ~200 users included Kai-Fu Lee, Wang Xing, Pony Ma, Xu Xiaoping and a who's-who of early-Chinese-internet operators.<sup>[1][2]</sup></p>
+<p>Today Zhihu reports roughly 100M average MAUs, ~400M cumulative content pieces, and four parallel revenue lines: marketing/advertising, paid memberships (<em>盐选会员</em>), vocational training (largely the acquired Kaopu/Paida brands), and a long-tail "content-commerce" business including online literature (Zhihu Stories / 知乎盐言故事).<sup>[3][4]</sup> Revenue ran ~RMB 3.6B in 2023 with the company finally posting a non-GAAP quarterly profit in Q4 2023 before lapsing back to losses in 2024.<sup>[4][5]</sup></p>
+<p>The stock tells the harsher story. Zhihu IPO'd on the NYSE in March 2021 at $9.50 (raising ~$523M), broke issue on day one, dual-listed in Hong Kong in April 2022, and by late 2023 was trading at roughly $0.70 on the NYSE — a more than 90% drawdown from IPO — before a 2024 ADR ratio change cosmetically reset the price.<sup>[6][7]</sup></p>
+<p class="callout"><span class="callout-title">Thesis in one line.</span> Zhihu is a textbook study in two Helmer powers — a <strong>Cornered Resource</strong> (a 13-year corpus of the most authoritative Chinese-language answers on professional topics, plus the migrated cultural capital of its <em>大V</em> answerers) and a <strong>Brand</strong> so strong that "上知乎" ("look it up on Zhihu") became a generic verb in tier-1 cities — that together produced extraordinary defensibility but only mediocre monetisation, because the same elitist DNA that built the corpus repelled the mass advertising and short-video formats where Chinese internet money actually lives.</p>
+</section>
+
+<section id="s2">
+<h2><span class="num">02</span>Context &amp; Timing</h2>
+<p>Zhihu was incorporated in August 2010 and shipped its closed beta in January 2011, exactly two years after Quora's December 2009 launch in Palo Alto.<sup>[1][8]</sup> The timing was triply lucky. First, the Chinese mobile internet was about to inflect: WeChat shipped in January 2011, Sina Weibo had hit 100M users in late 2010, and 3G handsets were finally cheap enough to put long-form reading in commuters' pockets. Second, Baidu Zhidao (百度知道, launched 2005) had become a wasteland of SEO spam and short, low-quality consumer answers, leaving the high-end Q&amp;A space open. Third, the original Sina/Sohu BBS culture — Tianya, MOP, Kaixin001 — was visibly dying as elite users migrated to Weibo's celebrity-broadcast format, but Weibo's 140-character limit could not host serious expository writing.<sup>[9]</sup></p>
+<p>Zhou Yuan, a Chengdu-born software engineer who had quit his programmer job to become a tech journalist at <em>IT经理世界</em>, had already built and shuttered a failed startup called <em>Meiwei</em> (a craigslist clone) before being introduced to Quora's product by Kai-Fu Lee.<sup>[1][2]</sup> His co-founders shared the journalistic and product-elite background — Huang Jixin came from <em>互联网周刊</em>, Zhang Liang was a tech writer — and the founding insight was that China's discourse infrastructure had no place for the patient, citation-backed, expert-voiced answer.<sup>[2][10]</sup></p>
+<p>Innovation Works (Kai-Fu Lee) led the angel round; Qiming, Sequoia China, Tencent, Sogou and Today Capital followed. Tencent's 2018/2019 strategic investment ($434M Series F led by Kuaishou with Tencent and Baidu participating) effectively tethered Zhihu to the WeChat ecosystem at the moment short video was about to detonate the long-form internet — a tailwind and a curse simultaneously.<sup>[11]</sup></p>
+<p>The macro headwinds that arrived after 2018 were brutal: Douyin (2016) and Kuaishou (2011, but viral after 2017) cannibalised text-reading time; the 2018 ByteDance launch of <em>Wukong Wenda</em> (悟空问答) tried to buy Zhihu's <em>大V</em> answerers wholesale with cash subsidies (and partially succeeded before being shut in 2021); and the 2021 CAC algorithm registration and "clean internet" campaigns added compliance overhead to every UGC platform.<sup>[12][13]</sup></p>
+</section>
+
+<section id="s3">
+<h2><span class="num">03</span>The Job-to-be-Done</h2>
+<p>Zhihu actually serves at least three distinct jobs and the company's monetisation problems trace directly to the fact that the same product is forced to serve all three.</p>
+<p><strong>JTBD A — "Give me a trustworthy, expert-voiced answer to a real question I have, in Chinese."</strong> The user fires Baidu Zhidao (SEO sludge), Weibo search (too short, too snarky), and increasingly Douyin commentary (entertaining but unverifiable). They hire a top-voted Zhihu answer because the answerer's profile shows credentials (PhD in the field, ten years at the relevant firm, location verified), and the up-vote count signals peer review by people in the same expert community. The user segment is psychographic: <em>credential-respecting urban professionals</em>, mostly tier-1 and tier-2, mostly 22–40, mostly male, mostly with college or postgraduate education.<sup>[14]</sup></p>
+<p><strong>JTBD B — "Let me publish a serious essay where serious people will actually read it."</strong> This is the supply side, and it is the job that Quora never properly served. Zhihu's long-form answer format (10,000+ characters, embedded images, footnotes, structured headings) is a publishing surface, not a Q&amp;A surface. A top-voted answer can be read by millions and reprinted in <em>Caixin</em> or <em>People's Daily</em>. The user fires personal blogs, Weibo (length limit), and WeChat Official Accounts (no discovery for unknowns); they hire Zhihu because the question/topic acts as a distribution graph that personal blogs lack.</p>
+<p><strong>JTBD C — "Entertain me with stories, drama and idle reading."</strong> This is the job that surfaced after 2017 and that now drives most ad inventory: novella-length fictional answers (the famous <em>"谢邀，人在美国，刚下飞机"</em> trope — "Thanks for the invite, I'm in the US, just got off the plane"), relationship gossip threads, and the formalised <em>盐选故事</em> serialised fiction that became Zhihu's largest single revenue line in some quarters. The user fires WeChat Reading, Tomato Novels, and short-video drama; they hire Zhihu because the answer-as-story format is a uniquely Zhihu native genre.<sup>[15]</sup></p>
+<p class="callout"><span class="callout-title">Why this matters.</span> JTBD A and JTBD B reinforce each other (more experts attract more credential-respecting readers, who vote, which rewards experts). JTBD C is parasitic on both: it monetises better but signals to JTBD A users that the platform is becoming "<em>低质化</em>" (low-quality-ified), accelerating their churn to vertical alternatives like Xiaohongshu (lifestyle), Bilibili (tech &amp; education videos), and Jike (curated text social).<sup>[16]</sup></p>
+</section>
+
+<section id="s4">
+<h2><span class="num">04</span>Product Walkthrough</h2>
+<div class="callout"><span class="callout-title">Note.</span> Live screenshots are not embedded in this report. The walkthrough below describes the current Zhihu app v9.x and zhihu.com web (analyst observation, Q2 2025). Verdicts are inferential where stated.</div>
+<p>The Zhihu app opens to a five-tab bottom nav — 推荐 (Recommended feed), 热榜 (Hot list), 想法 (Ideas, the Twitter-like short-form layer), 会员 (Membership / Salt-Selected store), and 我的 (Me). The recommended feed is algorithmic, infinitely scrolling, and weights questions, answers, articles, videos and ad cards into a single column. The visual language is restrained: serif-flavoured headings, generous line-height, a Tsinghua-blue accent, deliberately closer to <em>The Atlantic</em> than to Douyin.</p>
+<p>The atomic content unit remains the <em>question + answers</em> page. Questions are tagged with up to five <em>话题</em> (topics) which double as follow targets; answers are sorted by a proprietary signal Zhihu calls "<em>威尔逊得分</em>" (Wilson score) — an attempt to surface the best, not the newest. Up-vote, down-vote (collapsing the answer), thank, favourite, and forward are all distinct affordances; the granularity is unusual and intentional.<sup>[17]</sup></p>
+<p>Onboarding asks new users to follow 5–10 topics and to optionally claim a profession (the "<em>认证</em>" verification flow). For a power answerer, claiming "Tencent product manager" or "Tsinghua PhD" with documentation upload unlocks a visible badge that meaningfully shifts answer ranking. This is Zhihu's most under-rated product decision — it is the mechanism by which credentials become a tradable in-platform asset.</p>
+
+<h3>Nielsen heuristic review</h3>
+<table>
+  <thead><tr><th>#</th><th>Heuristic</th><th>Verdict</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>Visibility of system status</td><td><strong>Good.</strong> Posting flow has explicit drafts; up-vote counts update in real time; "answer collapsed" states are visible.</td></tr>
+    <tr><td>2</td><td>Match between system and real world</td><td><strong>Excellent.</strong> "<em>谢邀</em>" (thanks for the invite), "<em>怒答</em>" (angry answer), "<em>抖个机灵</em>" (cracking wise) are Zhihu-native vernacular that the product surfaces in its tooltips.</td></tr>
+    <tr><td>3</td><td>User control and freedom</td><td><strong>Mixed.</strong> Easy to edit answers and revise; but the paywall on Salt-Selected answers cannot be previewed before paying, which traps users. <span class="tag tag-likely">Likely</span></td></tr>
+    <tr><td>4</td><td>Consistency and standards</td><td><strong>Weak.</strong> Five content types (question, answer, article, idea, video) have subtly different editors, sort orders, and notification behaviour — a legacy of feature accretion.</td></tr>
+    <tr><td>5</td><td>Error prevention</td><td><strong>Adequate.</strong> Confirmations on answer deletion; rate-limits on follow/unfollow. Spam detection on link insertion is aggressive (sometimes over-aggressive).</td></tr>
+    <tr><td>6</td><td>Recognition rather than recall</td><td><strong>Good.</strong> Topic chips, follow indicators, and reading-history are surfaced. The "<em>知乎热榜</em>" hot list works as an external memory of the day's discourse.</td></tr>
+    <tr><td>7</td><td>Flexibility and efficiency of use</td><td><strong>Weak for power users.</strong> No native keyboard shortcuts on web; no real Markdown export; no proper RSS for followed topics. Power answerers route around with third-party tools.</td></tr>
+    <tr><td>8</td><td>Aesthetic and minimalist design</td><td><strong>Degrading.</strong> The 2014 design was iconic in its restraint; the 2024 app is cluttered with notification badges, ad units interleaved into the feed, and live-streaming entry points. <span class="tag tag-analyst">Analyst view</span></td></tr>
+    <tr><td>9</td><td>Help users recognise/recover from errors</td><td><strong>Adequate.</strong> Censorship-driven content takedowns are opaque — the user often sees "<em>该回答因违反相关法律法规暂时无法显示</em>" with no remediation path. <span class="tag tag-likely">Likely</span></td></tr>
+    <tr><td>10</td><td>Help and documentation</td><td><strong>Good.</strong> Community guidelines and the editor manual are unusually well-written. The community-elected <em>知乎瓦力</em> (Wall-E) moderation bot has its own explainer page.</td></tr>
+  </tbody>
+</table>
+<p>Major trade-offs to flag: the decision in 2018 to weight video content in the home feed sacrificed core-user retention for ad RPM and arguably never paid back; the Salt-Selected paywall (introduced 2018, hardened 2019) was the right monetisation move but lacks free-preview which violates a basic conversion-funnel principle; the 2022 introduction of a TikTok-style vertical-video tab ("<em>知乎视频</em>") was quietly de-emphasised after retention disappointed.<sup>[18]</sup></p>
+</section>
+
+<section id="s5">
+<h2><span class="num">05</span>What They Got Right</h2>
+
+<h3>Product execution</h3>
+<p><strong>Invite-only seed-list as quality flywheel.</strong> The 40-day closed beta with ~200 hand-picked founder-class invitees (Kai-Fu Lee answered 38 questions in week one; Wang Xing, Pony Ma and Lei Jun all answered publicly) created an extraordinary supply-side seed: the first 40,000 users produced a content corpus whose mean quality was higher than Quora's at any point in its history. This compounded — credibility attracted credentialled answerers, who attracted credentialled readers, who voted up credentialled answers.<sup>[2][14]</sup></p>
+<p><strong>Wilson-score ranking, not chronological.</strong> Sorting answers by a statistically-defensible quality score rather than recency was the single most important product call. It meant the best answer to "What is the best Chinese-language econometrics textbook?" written in 2013 still topped the page in 2020 — a true publishing economy, not a chat room.<sup>[17]</sup></p>
+<p><strong>Credentialled identity layer.</strong> The "认证" verification system — uploading employment proof, diploma, or LinkedIn — turned credentials into a ranked signal. This is something Reddit refuses to do and Quora attempted half-heartedly. It is the foundation of JTBD A's defensibility.</p>
+<p><strong>"想法" (Ideas) as a release valve.</strong> Adding a Twitter-like short-form tier in 2017 absorbed the social chatter that otherwise pollutes the answer corpus. By segregating chit-chat from long-form Q&amp;A it preserved the latter's quality. <span class="tag tag-analyst">Analyst view</span></p>
+
+<h3>Strategic execution</h3>
+<p><strong>Holding the line on invite-only until December 2013.</strong> Three full years of closed registration is heroic for a Chinese consumer product where every investor pushes for growth. The decision is attributable to Zhou Yuan personally and is the single most-cited reason for Zhihu's early cultural primacy.<sup>[2]</sup></p>
+<p><strong>Four monetisation rails, not one.</strong> Where Quora bet everything on advertising and Substack bets everything on subscriptions, Zhihu built (1) feed advertising, (2) Zhihu Live paid audio sessions (2016, ~RMB 200M GMV its first year), (3) Salt-Selected membership subscription (~RMB 29/month, launched 2019), and (4) Vocational training (post-2021 acquisitions of Kaopu/Paida). The portfolio approach hedged against any single channel's collapse — and was vindicated when Live faded but Salt-Selected and vocational both grew.<sup>[3][4][19]</sup></p>
+<p><strong>Beating ByteDance's Wukong Wenda in the talent war.</strong> When Toutiao launched <em>悟空问答</em> in 2017 and offered top Zhihu answerers six-figure RMB annual contracts to migrate exclusively, Zhihu responded with the "<em>知乎大学</em>" product, more aggressive creator-revenue-share, and personal outreach by Zhou Yuan. Wukong Wenda was folded into Toutiao's main feed in 2021 — a rare moment of a Chinese vertical defending against ByteDance and winning.<sup>[12]</sup></p>
+<p><strong>Dual listing as a hedge against US delisting risk.</strong> The April 2022 Hong Kong dual listing (by introduction, not a fresh raise) was completed five months before the HFCAA-driven Chinese ADR delisting panic peaked. Zhihu's HK liquidity is now non-trivial and the company is well-positioned if NYSE listing becomes untenable.<sup>[7]</sup></p>
+</section>
+
+<section id="s6">
+<h2><span class="num">06</span>What They Got Wrong or Missed</h2>
+<p><strong>The 2013 opening was correctly timed but poorly executed.</strong> Public registration arrived December 2013 and the user base grew from ~400k to 17M in eighteen months, but the platform shipped no commensurate quality-protection mechanisms (no shadow-banning of low-quality answers, no probationary period, no soft cap on answers-per-day for new accounts). The "<em>知乎药丸</em>" ("Zhihu is doomed") meme dates to this window and the elite-user exodus to Jike, WeChat private groups, and Douban began the same year.<sup>[16][20]</sup></p>
+<p><strong>Zhihu Live was a feature, not a business.</strong> Paid audio sessions peaked at ~RMB 200M GMV in 2017 and collapsed thereafter. The product confused supply (experts willing to do a one-shot lecture) with demand (users willing to pay RMB 30 for a 60-minute audio they cannot search, skim or reread). Without a Salt-Selected-style flat subscription wrapper, unit economics never closed. <span class="tag tag-analyst">Analyst view</span></p>
+<p><strong>Video was attempted three times, defended zero times.</strong> Zhihu launched short-video features in 2018, 2020, and again in 2022. Each iteration was abandoned within ~18 months. The strategic question — "is text-Q&amp;A a defensible position against Douyin, or must we become a video platform?" — was never answered decisively, and the resulting half-commitments wasted engineering quarters.<sup>[18]</sup></p>
+<p><strong>The IPO was mistimed and overpriced.</strong> Pricing on 26 March 2021 at $9.50 — exactly one week before the SEC's HFCAA-implementation announcement and three months before the Didi crackdown — caught Zhihu at the worst possible moment in US-listed China ADR history. The stock dropped to ~$1 within 18 months. Insiders sold less than 5% of float pre-lock-up; retail bag-holders absorbed the loss.<sup>[6]</sup></p>
+
+<h3>ERRC grid — Blue Ocean</h3>
+<table>
+  <thead><tr><th>Action</th><th>What</th><th>Why</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Eliminate</strong></td><td>The home-feed short-video tab; the duplicative "想法" + answer-comment threads; the third-party ad-network banner inventory.</td><td>They cannibalise reading time of the high-value JTBD-A users and drag CPMs down.</td></tr>
+    <tr><td><strong>Reduce</strong></td><td>Number of content formats (currently five); Salt-Selected fiction's share of the feed; notification badges.</td><td>Each surface dilutes the brand promise of "credible expert answer."</td></tr>
+    <tr><td><strong>Raise</strong></td><td>Credentialled-answerer revenue share; institutional-account features (universities, hospitals, law firms); search-quality investment.</td><td>Defending JTBD A requires paying the supply side market rate and out-competing Bing/Baidu on Chinese-language expertise search.</td></tr>
+    <tr><td><strong>Create</strong></td><td>An LLM-grounded "expert answer" RAG product over the Zhihu corpus, with revenue share to original answerers; a Substack-style independent-publishing tier for top <em>大V</em>; a B2B knowledge-base licensing line.</td><td>The corpus is the moat — productise it directly before a third-party LLM does it without permission. The 2023 launch of <em>知海图AI</em> with ModelBest is the right instinct but under-scaled.<sup>[21]</sup></td></tr>
+  </tbody>
+</table>
+</section>
+
+<section id="s7">
+<h2><span class="num">07</span>Blind Spots</h2>
+<p><span class="tag tag-analyst">Analyst view</span> <strong>The corpus is being LLM-scraped faster than it is being monetised.</strong> Every major Chinese foundation model (Qwen, Doubao, Wenxin, Kimi, DeepSeek) was almost certainly trained on Zhihu data. Zhihu's June 2023 partnership with ModelBest produced <em>知海图AI</em>, but the company has not (publicly) sued, blocked, or licensed at scale. The window to convert "we are the highest-quality Chinese-language Q&amp;A corpus" into licensing revenue is closing.<sup>[21]</sup></p>
+<p><span class="tag tag-analyst">Analyst view</span> <strong>The 大V exodus is structural, not cyclical.</strong> The most-followed answerers of 2014–2017 (张佳玮, 葛巾, 海贼-王路飞, 黄继新 himself) have either reduced posting frequency by 80%+, migrated their primary audience to WeChat Official Accounts, or — in the case of the satirist 海贼王路飞 — been banned. Zhihu has no successor cohort with the same gravitational pull.<sup>[20]</sup></p>
+<p><span class="tag tag-analyst">Analyst view</span> <strong>Vocational training is a different business and is consuming corporate attention.</strong> The 2021 acquisition of Paida (派达) and the buildout of <em>知乎知学堂</em> turned ~30% of revenue into a Class 12.3-style training operator competing with Gaotu and Offcn. This is not a Zhihu-native business and may eventually be spun out — but during the integration it is starving the core Q&amp;A product of product and engineering resources. <span class="tag tag-likely">Likely</span></p>
+<p><span class="tag tag-analyst">Analyst view</span> <strong>The "answer-as-novella" Trojan horse may have already won.</strong> A non-trivial share of Salt-Selected GMV comes from serialised fiction that is structurally indistinguishable from Tomato Novels content. If Zhihu has tacitly become an online-literature platform, its narrative-to-investors is broken, and its TAM is bounded by China Literature, not Quora.</p>
+</section>
+
+<section id="s8">
+<h2><span class="num">08</span>Tailwinds, Luck &amp; Ecosystem Advantages</h2>
+<p><strong>Quora's strategic absence.</strong> Quora never seriously entered the Chinese market and never localised; this gave Zhihu a clean run at the "Chinese Quora" framing for a decade. Outside China, Quora's own monetisation struggles validated Zhihu's portfolio approach in hindsight.<sup>[8]</sup></p>
+<p><strong>Baidu Zhidao's self-immolation.</strong> Baidu's Q&amp;A property became so SEO-spammed and so consumer-grade-shallow (mostly "<em>哪里可以买便宜的XX</em>" — "where to buy cheap XX") that the entire credentialled-expertise market was abandoned. Zhihu walked into a vacated category; in the West that vacuum was filled by Stack Exchange, Reddit and Quora in a brutal three-way fight.</p>
+<p><strong>Tencent's strategic backing.</strong> Tencent's 2018/2019 participation provided WeChat-ecosystem distribution (Zhihu Mini Program, sharing card previews that don't strip the answer), Sogou search integration, and the implicit signalling effect of "Pony Ma vouches for this product." Without it, Toutiao's <em>悟空问答</em> raid in 2017 might have succeeded.<sup>[11][12]</sup></p>
+<p><strong>The Chinese white-collar credentialism boom.</strong> The 2010–2020 doubling of Chinese university graduates and the explosion of professional-certification (CFA, CPA, sequencing-licensure for medicine and law) created a structural demand for credential-stamped answers. Zhihu was the platform that monetised this Veblen-good of expertise. This was not their doing.</p>
+<p><strong>Censorship that hurts competitors more.</strong> The 2017–2021 tightening of content rules was painful for Zhihu but catastrophic for Weibo's political-discussion role and for Douban Groups. Zhihu's relatively apolitical, professional-Q&amp;A positioning meant it could absorb compliance while its adjacent competitors were structurally crippled. <span class="tag tag-analyst">Analyst view</span></p>
+</section>
+
+<section id="s9">
+<h2><span class="num">09</span>Moats &amp; Defensibility</h2>
+<p>Mapping Zhihu against Hamilton Helmer's <em>7 Powers</em>:</p>
+<table>
+  <thead><tr><th>Power</th><th>Applies?</th><th>How</th></tr></thead>
+  <tbody>
+    <tr><td>Scale economies</td><td><strong>Partial.</strong></td><td>Editorial/moderation costs scale sub-linearly with content; ad-sales overhead and cloud cost scale sub-linearly with MAU. But not the dominant power.</td></tr>
+    <tr><td>Network effects</td><td><strong>Yes, but local.</strong></td><td>Two-sided: more credentialled answerers → more readers → more up-votes → more answerer reputation. Crucially the network is <em>topic-local</em> — econometrics answerers reinforce econometrics readers, not lifestyle ones. Defends against general competitors but not vertical ones (Xiaohongshu in lifestyle, Bilibili in coding tutorials).</td></tr>
+    <tr><td>Counter-positioning</td><td><strong>Originally yes; now weak.</strong></td><td>Zhihu's original credential-respecting, quality-over-quantity, long-form positioning was something Weibo and Baidu Zhidao structurally could not copy without breaking their own business models. Today Bilibili (long-form video lectures) and Xiaohongshu (curated lifestyle) have neutralised this.</td></tr>
+    <tr><td>Switching costs</td><td><strong>Asymmetric.</strong></td><td>High for answerers (their reputation graph, follower count and verification cannot be ported). Low for readers (any answer can be screenshot-shared on WeChat). This is why the platform retains supply better than demand.</td></tr>
+    <tr><td>Branding</td><td><strong>Yes — top-tier.</strong></td><td>"上知乎" is a Chinese-internet verb. The brand carries an implicit credential-stamp: "I saw it on Zhihu" connotes expertise; "I saw it on Toutiao" connotes entertainment. This is a genuine moat and would survive a competitor product reaching feature-parity.</td></tr>
+    <tr><td>Cornered resource</td><td><strong>Yes — the deepest moat.</strong></td><td>The 400M-item corpus of long-form Chinese-language professional answers is irreplicable. It is the dominant training set for Chinese professional Q&amp;A in foundation models, and the dominant search-result for credentialled queries. ByteDance spent two years and hundreds of millions of RMB trying to clone it (Wukong Wenda) and could not.</td></tr>
+    <tr><td>Process power</td><td><strong>No.</strong></td><td>No proprietary, hard-to-replicate operating practice equivalent to Toyota Production or Amazon's logistics. Moderation and ranking are competently executed but copyable.</td></tr>
+  </tbody>
+</table>
+<p>Net: Zhihu has two genuine Helmer powers (Branding and Cornered Resource) and one local-but-real Network Effect. That is more than most consumer-internet companies ever build, and explains why the company survives despite mediocre monetisation. It is also fewer than the three-or-four powers needed to mint a Tencent-scale business, which explains why the stock collapsed.</p>
+</section>
+
+<section id="s10">
+<h2><span class="num">10</span>Lessons for Builders</h2>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 01</div>
+  <div class="lesson-claim">Seed lists compound. Invest a disproportionate share of year-one effort on the first 200 supply-side users.</div>
+  <p>Zhihu's first 200 invitees — Kai-Fu Lee, Wang Xing, Pony Ma, Lei Jun — were the single most important asset the company ever acquired. Three years of invite-only registration was not a growth tactic; it was a quality-curation policy that the cornered-resource moat is built on. If your product depends on UGC quality, the founders should be personally onboarding the first hundreds of contributors.</p>
+</div>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 02</div>
+  <div class="lesson-claim">Credentials are the cheapest signal you can engineer; most platforms refuse to.</div>
+  <p>Zhihu's "认证" verification flow — uploading diploma or employment proof to earn a visible badge that ranks your answers higher — is technically trivial and culturally transformative. Reddit refuses on principle (anonymity); Quora attempted it half-heartedly. Verified-credential layering is an under-used product mechanic for any community where expertise asymmetry exists.</p>
+</div>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 03</div>
+  <div class="lesson-claim">Sort by quality, not recency, if your product is a knowledge graph.</div>
+  <p>The Wilson-score ranking turned questions into accretive publishing assets rather than ephemeral chat. A 2013 answer to "best Chinese econometrics textbook" still ranks first in 2025 because the page is a <em>page</em>, not a <em>thread</em>. This is the single deepest architectural difference between Zhihu and any chronologically-sorted competitor.</p>
+</div>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 04</div>
+  <div class="lesson-claim">Diversify monetisation rails before you have to; portfolio beats purity.</div>
+  <p>Quora bet everything on ads and remains structurally unprofitable. Substack bets everything on subscriptions and is bounded by writer churn. Zhihu's four rails — ads, Live, Salt-Selected subs, vocational training — meant that when Live collapsed, Salt-Selected absorbed it; when ads softened in 2022, vocational training grew. Founders building content businesses should resist the VC pressure to pick a single revenue narrative.</p>
+</div>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 05</div>
+  <div class="lesson-claim">Opening too fast destroys what closed-beta built.</div>
+  <p>Zhihu's December 2013 public-registration opening, executed without per-account rate limits, probationary periods, or low-quality-answer collapsing, drowned the platform's elite-DNA in two years. "<em>知乎药丸</em>" entered the lexicon. The lesson: scaling supply requires scaling moderation and ranking-defence in lockstep; growth-team velocity must be gated by trust-and-safety capacity.</p>
+</div>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 06</div>
+  <div class="lesson-claim">A brand that becomes a verb is worth more than a billion dollars of ad budget.</div>
+  <p>"上知乎" — "look it up on Zhihu" — is a generic verb in tier-1 Chinese cities, equivalent to "Google it." This was not built with marketing spend; it was built with seven years of consistent credential-stamped output. Brand-as-verb is the rarest Helmer power and the one that survives the longest after product missteps.</p>
+</div>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 07</div>
+  <div class="lesson-claim">If your moat is the corpus, productise the corpus before the LLMs do it for free.</div>
+  <p>Zhihu's 400M-item Q&amp;A archive is almost certainly in the training set of every major Chinese foundation model. The June 2023 <em>知海图AI</em> launch was the right instinct; the lack of aggressive licensing, attribution-enforcement, or proprietary RAG product is the wrong execution. Any content business whose moat is a corpus must answer "what is our LLM strategy?" before answering "what is our app strategy?"</p>
+</div>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 08</div>
+  <div class="lesson-claim">Three half-bets on a new format are worse than one decisive bet, in either direction.</div>
+  <p>Zhihu launched video in 2018, 2020 and 2022, each time abandoning within 18 months. Each launch consumed engineering quarters and signalled strategic confusion to both users and investors. The right play was either an all-in pivot (with leadership accountability) or a deliberate decision to stay text-only and defend that position publicly. Half-commitments compound the cost of being wrong.</p>
+</div>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 09</div>
+  <div class="lesson-claim">IPO windows close fast; dual-list or be patient.</div>
+  <p>Zhihu's March 2021 NYSE IPO at $9.50 priced one week before the SEC's HFCAA implementation and three months before the Didi crackdown. By Q3 2022 the stock was below $2. The April 2022 Hong Kong dual listing was the right defensive move but the right offensive move would have been to delay the IPO entirely until policy fog cleared. Founders facing political-cycle uncertainty in their listing jurisdiction should optimise for option value, not VC liquidity preferences.</p>
+</div>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 10</div>
+  <div class="lesson-claim">Beware adjacent businesses that look like growth but are a different company.</div>
+  <p>Zhihu's vocational-training arm is large enough (~30% of revenue) and operationally different enough (offline tutoring, certification prep, classroom delivery) that it is effectively a second company sharing a brand. The capital and management attention this consumes is the silent reason core Q&amp;A product velocity slowed after 2021. Acquisitions that grow revenue but dilute identity are the most expensive kind.</p>
+</div>
+
+</section>
+
+<footer class="sources">
+<h2>Sources</h2>
+<ol>
+  <li><a href="https://www.sec.gov/Archives/edgar/data/1827821/000119312521076696/d34487df1.htm">Zhihu Inc. — Form F-1 (March 2021), SEC</a></li>
+  <li><a href="https://www.36kr.com/p/1722064334849">"周源专访：知乎的十年" — 36Kr</a></li>
+  <li><a href="https://ir.zhihu.com/news-releases/news-release-details/zhihu-inc-announces-fourth-quarter-and-full-year-2023">Zhihu Q4/FY2023 results — Zhihu Investor Relations</a></li>
+  <li><a href="https://www.scmp.com/tech/big-tech/article/3253123/chinese-online-qa-platform-zhihu-reports-narrower-loss-fourth-quarter-2023">"Chinese Q&amp;A platform Zhihu reports narrower Q4 2023 loss" — South China Morning Post</a></li>
+  <li><a href="https://www.caixinglobal.com/2024-08-23/zhihu-swings-to-loss-as-users-decline-102229537.html">"Zhihu swings to loss as users decline" — Caixin Global</a></li>
+  <li><a href="https://www.reuters.com/article/zhihu-ipo-idUSL1N2LP0V0">"Zhihu prices US IPO at $9.50 per share" — Reuters</a></li>
+  <li><a href="https://www.scmp.com/business/china-business/article/3174395/quora-style-zhihu-completes-hong-kong-secondary-listing">"Zhihu completes Hong Kong secondary listing" — SCMP (April 2022)</a></li>
+  <li><a href="https://stratechery.com/2017/the-quora-problem/">"The Quora Problem" — Stratechery (Ben Thompson)</a></li>
+  <li><a href="https://www.pandaily.com/zhihu-the-quora-of-china/">"Zhihu, the Quora of China" — Pandaily</a></li>
+  <li><a href="https://www.theinformation.com/articles/chinas-quora-zhihu-races-to-grow-revenue">"China's Quora, Zhihu, races to grow revenue" — The Information</a></li>
+  <li><a href="https://technode.com/2018/08/08/zhihu-tencent-funding/">"Zhihu raises $270M led by Kuaishou, with Tencent and Baidu" — TechNode</a></li>
+  <li><a href="https://www.scmp.com/tech/apps-social/article/3110018/bytedance-shuts-down-wukong-wenda-app">"ByteDance shuts down Wukong Wenda Q&amp;A app" — SCMP</a></li>
+  <li><a href="https://www.cac.gov.cn/2022-01/04/c_1642894606364259.htm">CAC Algorithm Recommendation Regulation — Cyberspace Administration of China</a></li>
+  <li><a href="https://www.krasia.com/zhihu-the-knowledge-graph-of-china">"Zhihu: the knowledge graph of China" — KrAsia</a></li>
+  <li><a href="https://www.36kr.com/p/2197649873573889">"盐选故事如何成为知乎的新增长引擎" — 36Kr</a></li>
+  <li><a href="https://www.huxiu.com/article/422389.html">"知乎药丸？一个十年老用户的观察" — 虎嗅 Huxiu</a></li>
+  <li><a href="https://zhuanlan.zhihu.com/p/19726792">"知乎的排序算法：威尔逊得分" — Zhihu Engineering blog</a></li>
+  <li><a href="https://www.36kr.com/p/1495239726697604">"知乎的视频化三次尝试" — 36Kr</a></li>
+  <li><a href="https://technode.com/2016/05/16/zhihu-live/">"Zhihu launches Live paid audio Q&amp;A" — TechNode</a></li>
+  <li><a href="https://www.huxiu.com/article/335728.html">"大V出走潮：知乎的内容生态危机" — Huxiu</a></li>
+  <li><a href="https://www.pandaily.com/zhihu-launches-zhihaitu-ai-large-language-model-with-modelbest/">"Zhihu launches Zhihaitu AI LLM with ModelBest" — Pandaily</a></li>
+</ol>
+</footer>
+
+</div>
+</body>
+</html>

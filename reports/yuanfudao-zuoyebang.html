@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yuanfudao &amp; Zuoyebang — Product &amp; Strategic Teardown</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="report-head">
+  <div class="eyebrow">Product &amp; Strategic Teardown — Joint Case Study</div>
+  <h1>Yuanfudao (猿辅导) &amp; Zuoyebang (作业帮)</h1>
+  <p class="subtitle">The two Chinese K-12 ed-tech unicorns that turned OCR-photo homework solving into double-unicorn livestream cram empires — and were legislated out of existence in a single July 2021 weekend.</p>
+  <div class="meta">
+    <span><strong>Yuanfudao founded:</strong> 2012 (Li Yong, 李勇 — ex-Tencent)</span>
+    <span><strong>Zuoyebang founded:</strong> 2014 (inside Baidu Knows; spun out 2015 under Hou Jianbin, 侯建彬)</span>
+    <span><strong>HQ:</strong> Beijing (both)</span>
+    <span><strong>Status:</strong> Private (both)</span>
+    <span><strong>Pre-crackdown peak valuations:</strong> Yuanfudao ~$15.5B (2021), Zuoyebang ~$10–11B (2020) [1][2]</span>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="toc-title">Contents</div>
+  <ol>
+    <li><a href="#s1">Snapshot</a></li>
+    <li><a href="#s2">Context &amp; Timing</a></li>
+    <li><a href="#s3">The Job-to-be-Done</a></li>
+    <li><a href="#s4">Product Walkthrough</a></li>
+    <li><a href="#s5">What They Got Right</a></li>
+    <li><a href="#s6">What They Got Wrong or Missed</a></li>
+    <li><a href="#s7">Blind Spots</a></li>
+    <li><a href="#s8">Tailwinds, Luck &amp; Ecosystem Advantages</a></li>
+    <li><a href="#s9">Moats &amp; Defensibility</a></li>
+    <li><a href="#s10">Lessons for Builders</a></li>
+  </ol>
+</nav>
+
+<section id="s1">
+<h2><span class="num">01</span>Snapshot</h2>
+<p>Yuanfudao and Zuoyebang are the two defining companies of China's 2015–2021 K-12 online-education boom. Both started not as schools but as <strong>homework utilities</strong>: a student photographs a math problem with a phone, OCR + a question-bank lookup returns the worked solution within seconds. From that single sticky mechanic — used hundreds of millions of times a week — each company bolted on a livestream cram-class business that scaled to thousands of paying students per class and turned them into ed-tech's two biggest unicorns. At the 2020–2021 peak, Yuanfudao raised at ~$15.5B (Tencent, Hillhouse, DST, Tiger Global, IDG, Boyu) and Zuoyebang at ~$10–11B (Alibaba, Tiger, Sequoia China, SoftBank Vision Fund, FountainVest) [1][2][3].</p>
+<p>On <strong>24 July 2021</strong> the State Council and CCP General Office jointly issued the "Double Reduction" (双减, <em>shuāng jiǎn</em>) opinion, which forbade for-profit tutoring of compulsory-education subjects, banned foreign capital and IPOs in the segment, and prohibited weekend and holiday classes. Both companies' core revenue stream — estimated at 80%+ of GMV — was deleted overnight [4][5]. The teardown that follows is therefore unusual: it is a case study of two near-identical execution machines that won every operational round of their market and then had the board flipped over by the regulator. The post-2021 chapter — Yuanfudao pivoting into hardware (learning machines, printers) and bizarrely into apparel; Zuoyebang into vocational and adult education — is the more revealing one for builders.</p>
+</section>
+
+<section id="s2">
+<h2><span class="num">02</span>Context &amp; Timing</h2>
+<p>Three macro currents made this market possible between 2014 and 2017.</p>
+<ul>
+  <li><strong>The smartphone reached the parent.</strong> By 2014 over 500M Chinese had smartphones, and crucially the WeChat-using urban parent was now a daily-active user. A homework-help app could be installed by the child but paid for by the parent — an alignment that hadn't existed for the previous generation of Q&amp;A sites [6].</li>
+  <li><strong>OCR + crowdsourced Q&amp;A banks crossed a usefulness threshold.</strong> Chinese-character OCR for handwritten and printed math expressions was solved-enough by 2014–2015. Combined with a back-end of pre-solved K-12 questions (originally seeded from Baidu Knows in Zuoyebang's case, from teacher-uploaded answers and crowdsourced students in Yuanfudao's), the photo-to-answer round-trip felt magical. <span class="tag tag-likely">Likely</span> Zuoyebang's initial corpus was a major Baidu inheritance — see §8.</li>
+  <li><strong>Offline tutoring was structurally expensive and uneven.</strong> Tier-1 cram-school instructors (New Oriental, Xueersi/TAL) cost ¥300–¥800 per session in 2017–2019 and were geographically unavailable to most of China's 170M-plus K-12 students. A livestream class with a star teacher delivered to 5,000 students at ¥9.9 introductory pricing was 1/30th the unit cost and accessible to a county-level student in Henan or Yunnan [7].</li>
+</ul>
+<p>The market structure that emerged was a duopoly-of-mirrors. Yuanfudao's heritage was Tencent product-DNA (Li Yong was a Tencent product manager who built Tencent News before founding Yuanfudao in 2012 as part of the <em>Fenbi</em>/猿题库 group) and an early adult-test-prep franchise (Fenbi for civil-service exams) that gave it cash to fund the K-12 pivot. Zuoyebang's heritage was Baidu — it was incubated inside Baidu Knows as 作业帮 in 2014, spun out in 2015 under CEO Hou Jianbin, and retained a Baidu-grade search/OCR engineering culture [3][8]. Both raced through identical product playbooks within months of each other; both used the COVID-19 spring 2020 school closures as a step-function user-acquisition event; both spent ¥6–10B on marketing in 2020 alone in a brutal CAC arms race that included summer-2020 outdoor-advertising blitzes targeting parents on subways and bus stops in every Tier-1 and Tier-2 city [9][10].</p>
+<p>Then came the policy line. Beijing had been signaling discomfort with for-profit K-12 tutoring since at least the May 2021 Politburo meeting; the 24 July document made it explicit. <span class="tag tag-analyst">Analyst view:</span> the timing — five trading days after Didi's New York IPO and the start of its cybersecurity review — was not coincidental; this was the second front in a wider re-asserting of state control over consumer-internet platforms during 2021.</p>
+</section>
+
+<section id="s3">
+<h2><span class="num">03</span>The Job-to-be-Done</h2>
+<p>The right way to read these companies is as <em>two stacked JTBDs</em> sold to two different buyers under one brand.</p>
+<div class="callout">
+  <div class="callout-title">JTBD 1 — the student (free utility)</div>
+  <p>"When I am stuck on a homework problem at 10pm and my parents either can't help or will yell at me, help me get an answer fast and (ideally) understand it, without anyone knowing I cheated."</p>
+</div>
+<div class="callout">
+  <div class="callout-title">JTBD 2 — the parent (paid course)</div>
+  <p>"When my child is falling behind in math/English/Chinese for the high-school entrance exam (中考) or gaokao, give me a structured, branded, cheaper-than-offline tutoring path so I can credibly tell myself and my in-laws that I am not failing my parental duty."</p>
+</div>
+<p>The first job is a utility job — fast, free, shame-avoiding, used most heavily at night and on weekends. It is the wedge. What the user "fired" was their parent's patience, the textbook's answer key (often unavailable for the latest edition), and the WeChat group of fellow students that was unreliable after 9pm. <span class="tag tag-analyst">Analyst view</span></p>
+<p>The second job — the one that actually monetized — is an <strong>anxiety-laundering</strong> job sold to the Chinese middle-class parent. The competition for limited <em>zhongkao</em> (middle-school-to-high-school) and gaokao seats, particularly in Tier-1 cities where high-school admission rates can be under 60%, generates extraordinary parental willingness-to-pay. A ¥3,000 winter-vacation livestream cram package was, for the buyer, less about the marginal score gain and more about being able to say <em>"I did everything I could."</em> The product was therefore engineered around guilt reduction at least as much as around pedagogy — hence the relentless WeChat-group nudges from "班主任" (homeroom teachers, in fact sales-and-retention staff) [11].</p>
+<p>This dual structure — free utility with massive top-of-funnel for the kid, paid livestream sold to the parent — is the same shape Duolingo, Khan Academy and Chegg attempted but with vastly higher Chinese parental WTP and far more aggressive sales operations than any of those US analogs would tolerate.</p>
+</section>
+
+<section id="s4">
+<h2><span class="num">04</span>Product Walkthrough</h2>
+<div class="callout">
+  <div class="callout-title">Note on artifacts</div>
+  <p>Live screenshots are not embedded — both apps remain available only in mainland China app stores and the post-双减 versions look materially different from the 2019–2021 peak. This walkthrough reconstructs the peak product from press coverage (36Kr, Caixin, Pandaily), App Store/TapTap reviews, and archived marketing materials. <span class="tag tag-unknown">Unknown</span> — specific UI strings and pricing may have drifted across releases.</p>
+</div>
+
+<h3>Onboarding (both apps)</h3>
+<p>First-launch surfaced a permission request (camera, photos, location for "regional textbook version") and a grade-and-textbook selector — choose your province, your school grade, and your textbook publisher (人教版/北师大版/苏教版 etc). This selector is non-trivial: it gates the question-bank lookup later. Sign-in was via SMS or WeChat. A child-mode toggle appeared only after the 2019 minor-protection guidelines tightened.</p>
+
+<h3>The wedge: photo-search homework</h3>
+<p>The home tab in both apps centered an oversized camera button. Point at a problem on paper, the OCR engine pre-segments the question region, the user can crop, the server returns the question's match in the bank with a worked solution, a video explainer (often crowdsourced from teachers or, later, in-house animation), and "similar problems" for drill. Both apps claimed sub-second median latency at peak [7]. Zuoyebang's edge here was its larger and Baidu-seeded question corpus; Yuanfudao's was a tighter teacher-curated explanation layer. <span class="tag tag-likely">Likely</span></p>
+
+<h3>The monetization layer: livestream classes</h3>
+<p>Selecting a course (e.g. "Sixth-grade math winter intensive") routed the user to a paid livestream lobby. The class was 1-to-thousands but engineered to feel small: a star teacher on the main feed; a dual-teacher model where a "fudaolaoshi" (辅导老师, junior teaching assistant) handled grading homework, parent WeChat groups, and retention calls; live in-class polls; gamified "coin" rewards for correct answers; recorded replay for absentees. Class sizes routinely exceeded 2,000–5,000 students per cohort; star instructor compensation reached <span class="tag tag-likely">Likely</span> ¥3–10M annually for top earners [12].</p>
+
+<h3>Heuristic evaluation (Nielsen)</h3>
+<div class="heuristic"><span class="h-num">H1</span><strong>Visibility of system status.</strong> Photo-search latency was visible and fast; the livestream lobby showed remaining seats and countdowns. Strong.</div>
+<div class="heuristic"><span class="h-num">H2</span><strong>Match between system &amp; real world.</strong> Textbook-version pickers, exam-style problem layouts and Chinese mathematical notation rendering were all native-feeling. Strong.</div>
+<div class="heuristic"><span class="h-num">H3</span><strong>User control &amp; freedom.</strong> Weak. Cancelling a multi-week course in mid-stream surfaced retention prompts and friction. Refund policies were technically generous but operationally slowed. <span class="tag tag-likely">Likely</span></div>
+<div class="heuristic"><span class="h-num">H4</span><strong>Consistency &amp; standards.</strong> Both apps borrowed visual idioms from WeChat (red badge, list-row layout). Cross-tab consistency was good.</div>
+<div class="heuristic"><span class="h-num">H5</span><strong>Error prevention.</strong> Photo-search misreads were the most common failure mode. Both apps allowed manual crop and re-OCR; Zuoyebang exposed an "ask a teacher" escape hatch faster.</div>
+<div class="heuristic"><span class="h-num">H6</span><strong>Recognition rather than recall.</strong> Excellent — the camera-first UI required no recall of search syntax.</div>
+<div class="heuristic"><span class="h-num">H7</span><strong>Flexibility &amp; efficiency.</strong> Weak for power users. There was no way to bulk-export solved problems or to build a personal mistake-book efficiently. (The "wrong-question book" feature came late.) <span class="tag tag-analyst">Analyst view</span></div>
+<div class="heuristic"><span class="h-num">H8</span><strong>Aesthetic &amp; minimalist design.</strong> Decayed over time. By 2020 the home tabs of both apps were dense with paid-course cards, summer-camp banners, and "限时1元" (¥1 limited-time) hooks — classic monetization clutter.</div>
+<div class="heuristic"><span class="h-num">H9</span><strong>Help users recover from errors.</strong> Photo-search "no match" experience routed to a paid "ask a teacher" upsell. Functional but extractive.</div>
+<div class="heuristic"><span class="h-num">H10</span><strong>Help &amp; documentation.</strong> The actual help system was the WeChat group of class assistants. Effective, but invisible in-app.</div>
+<p>The defining design decision was the <strong>dual-teacher livestream model</strong>. By splitting "lecturer" from "tutor/retention," both companies turned what looked like a content product into an enterprise-sales-style operation with a per-student account manager. This was the single biggest unlock vs. New Oriental's offline model — and the operational reason CAC could be amortized over multi-quarter LTV.</p>
+</section>
+
+<section id="s5">
+<h2><span class="num">05</span>What They Got Right</h2>
+
+<h3>Product execution</h3>
+<ul>
+  <li><strong>The OCR wedge.</strong> Both teams understood early that the camera, not the keyboard, was the right input modality for a homework problem. A keyboard query for "what is the integral of sin(x)cos(x)" filters out 90% of students; a photo filters out nobody. The wedge gave both apps 100M+ MAU before monetization began [9].</li>
+  <li><strong>Dual-teacher livestream.</strong> By separating the star lecturer (high-quality, scarce) from the tutoring assistant (operational, fungible), they hit a unit economics sweet spot. The lecturer's marginal cost per student was near zero; the tutor's was real but bounded. This is the same structural insight as Bytedance's separation of content creation from algorithmic distribution — content is the broadcast layer, the relationship layer is operations.</li>
+  <li><strong>Recorded replays + similar-problem drill.</strong> Both apps shipped automatic post-class recordings and AI-generated "similar problem" drill packs. This converted a 90-minute live event into an asset that retained engagement for weeks and gave the WeChat-group tutor a continued reason to message the parent.</li>
+  <li><strong>Mobile-native math rendering.</strong> A non-trivial engineering achievement: rendering Chinese-textbook-style math (vertical-bar fractions, traditional long-division layouts) crisply on cheap Android devices. Yuanfudao in particular invested heavily here and it showed in retention.</li>
+</ul>
+
+<h3>Strategic execution</h3>
+<ul>
+  <li><strong>Capital raising into the COVID window.</strong> Yuanfudao closed a $1B round at $7.8B in March 2020, a $1.2B round at $13B in October 2020, and another at $15.5B in early 2021 [1]. Zuoyebang closed a $750M E+ at ~$10B in June 2020 and a $1.6B F in December 2020 [2]. They effectively cashed in the COVID school-closure narrative at maximum valuations — capital that funded the 2020 marketing arms race and that, ironically, gave them the balance-sheet cushion to survive the 2021 wipeout.</li>
+  <li><strong>Star-teacher economics.</strong> Both companies built an internal "star system" — paying top instructors equity-plus-bonus packages that exceeded any offline cram-school comp. This turned teacher acquisition into a one-way ratchet: the best teachers consolidated to two platforms.</li>
+  <li><strong>WeChat-group operational layer.</strong> Treating the parent WeChat group as the actual product surface — not the app — was a decision that maps to PDD's social-graph leverage. Retention, upsell and word-of-mouth all ran through the homeroom-teacher WeChat group, which the app could not have replicated natively without violating WeChat's terms.</li>
+  <li><strong>Post-双减 cash preservation.</strong> When the policy hit, both companies still had multibillion-dollar cash reserves from the 2020–2021 raises. Yuanfudao reportedly held over $4B in cash at the time of the policy <span class="tag tag-likely">Likely</span> [13]. This bought time to pivot — a luxury New Oriental had less of in education ops, though more of in offline real estate.</li>
+</ul>
+</section>
+
+<section id="s6">
+<h2><span class="num">06</span>What They Got Wrong or Missed</h2>
+<ul>
+  <li><strong>Underweighted regulatory risk.</strong> The single largest miss. Both founders, despite being deeply Chinese-internet-native, raised at peak valuations as late as June 2021 — weeks before the 双减 document. Either they failed to read the political signals (May 2021 Politburo, the "Opinion on further easing the burden of compulsory-education students" pilot drafts circulating since late 2020), or they read them and rationalized — likely a combination. <span class="tag tag-analyst">Analyst view</span></li>
+  <li><strong>CAC arms race.</strong> Summer 2020's marketing spend was rationally indefensible — Yuanfudao and Zuoyebang together spent ¥10B+ on advertising in a single summer for substantially overlapping cohorts. The marginal student acquired in August 2020 had a payback period that, even pre-双减, looked questionable [10][14].</li>
+  <li><strong>The "false-teacher" PR incident.</strong> In January 2021 both companies were caught using the same actress in different ads — one claiming she was a "40-year math teacher" in a Yuanfudao spot and a "Chinese teacher for years" in a Zuoyebang spot. The State Administration for Market Regulation fined both ¥2.5M and the incident became a public symbol of ed-tech's marketing arms race. This materially worsened the political optics ahead of the July policy [15].</li>
+  <li><strong>Pedagogical depth never built.</strong> Despite huge engineering teams, neither company built genuinely adaptive learning — the kind of mastery-graph + spaced-repetition engine that Khan Academy or Duolingo invested in. The product remained, at heart, a video-lecture-plus-drill machine. <span class="tag tag-analyst">Analyst view</span></li>
+  <li><strong>Hardware pivot too late.</strong> Yuanfudao's Xiaoyuan-branded learning machines (小猿学练机, smart printer 小猿打印机) launched seriously in 2022–2023, well after BBK's Xueersi-killer (步步高 / Xiaodu / iFlytek) had entrenched the segment. The hardware muscle they needed didn't exist internally.</li>
+</ul>
+
+<h3>ERRC grid (Blue Ocean)</h3>
+<table>
+  <thead><tr><th>Move</th><th>What</th><th>Why</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Eliminate</strong></td><td>The CAC arms race against the duopoly twin; the "9.9-yuan trial class" carpet-bombing in 2020.</td><td>The two firms together set marginal CAC; uncoordinated bidding destroyed both companies' unit economics in 2020 to no defensible end.</td></tr>
+    <tr><td><strong>Reduce</strong></td><td>Star-teacher comp inflation; brand-campaign TV ad spend.</td><td>Star pay above ¥3M/yr did not measurably move enrollment; subway and TV ads had unprovable attribution against a WeChat-driven funnel.</td></tr>
+    <tr><td><strong>Raise</strong></td><td>Pedagogical mastery-graph depth; B2B sales into public schools (the SaaS-for-schools route that Squirrel AI tried).</td><td>A serious adaptive-learning engine would have been (a) harder to commoditize, (b) more defensible to the regulator as "quality education" rather than "shadow education."</td></tr>
+    <tr><td><strong>Create</strong></td><td>Earlier hardware bet (learning tablets) and earlier overseas (SEA / overseas Chinese) expansion.</td><td>Both companies had cash + content to attack regulatorily-friendlier adjacent markets in 2019–2020 and didn't.</td></tr>
+  </tbody>
+</table>
+</section>
+
+<section id="s7">
+<h2><span class="num">07</span>Blind Spots</h2>
+<ul>
+  <li><span class="tag tag-analyst">Analyst view</span> <strong>The "we are technology, not education" frame.</strong> Both founders publicly framed themselves as internet companies that happened to be in education. The regulator framed them as education companies that happened to use the internet. The semantic gap was the political risk neither priced.</li>
+  <li><span class="tag tag-analyst">Analyst view</span> <strong>Parent anxiety is a politically fragile demand source.</strong> Demand driven by zero-sum competition for limited gaokao seats is exactly the kind of demand a Communist Party concerned about declining birth rates and middle-class burnout would target. Building a $15B company on an anxiety-laundering JTBD was always going to attract state attention; the surprise was the speed, not the direction.</li>
+  <li><span class="tag tag-analyst">Analyst view</span> <strong>Apparel? Really?</strong> Yuanfudao's late-2022 / 2023 pivot included a serious push into down-jacket apparel — repeated press accounts of recruiting Bosideng and Moncler talent, opening offline stores, even rumors of acquiring a Bosideng-adjacent brand. <span class="tag tag-unknown">Unknown</span> whether this was a serious strategy or a holding-company-style cash deployment. Either way, it signals that the leadership ran out of plausible adjacencies to "education" and started treating Yuanfudao Group as a generalist consumer holding company [16][17].</li>
+  <li><span class="tag tag-analyst">Analyst view</span> <strong>Zuoyebang's vocational pivot is structurally harder than it looks.</strong> The K-12 anxious-parent buyer does not exist in vocational/adult learning — the student pays for themselves, expects ROI in months, and price-shops aggressively. The CAC, retention and willingness-to-pay assumptions of K-12 do not transfer.</li>
+  <li><span class="tag tag-likely">Likely</span> <strong>OCR-as-moat will collapse to multimodal LLMs.</strong> By 2024–2025, GPT-4o, Gemini and Chinese equivalents (Qwen-VL, Doubao) can solve K-12 math from a photo at roughly Zuoyebang/Yuanfudao quality, with no question-bank dependency and free at point of use. The original 2014–2020 OCR moat will be commodity infrastructure within 24 months — making any return to homework-search positioning impossible.</li>
+</ul>
+</section>
+
+<section id="s8">
+<h2><span class="num">08</span>Tailwinds, Luck &amp; Ecosystem Advantages</h2>
+<ul>
+  <li><strong>COVID-19 school closures.</strong> Spring 2020 was the largest single user-acquisition windfall in Chinese ed-tech history. Yuanfudao's daily active users reportedly more than tripled in February 2020; Zuoyebang's classroom-livestream usage rose 10x in some weeks [9]. This was pure luck — no execution explains a global pandemic.</li>
+  <li><strong>Baidu inheritance (Zuoyebang).</strong> Zuoyebang's incubation inside Baidu Knows gave it (a) an enormous seeded Q&amp;A corpus, (b) Baidu-grade OCR and search engineering, and (c) a graceful 2015 spin-out with capital. New entrants would have spent 2–3 years just to reach the question-bank quality Zuoyebang inherited on day one [3][8].</li>
+  <li><strong>Tencent backing (Yuanfudao).</strong> Beyond capital, Tencent's investment gave Yuanfudao priority WeChat-mini-program placement, integration with Tencent Meeting for class delivery, and brand cover with parents. Li Yong's Tencent alumni network also gave him a hiring channel into senior PMs that Zuoyebang had to compete for.</li>
+  <li><strong>Cheap capital window.</strong> The 2020–2021 global ZIRP environment plus a Vision Fund / Tiger / Hillhouse rush into Chinese ed-tech meant capital was available at terms that would be unimaginable in any other window. Both companies rode this wave to balance-sheet cushions that proved decisive post-双减.</li>
+  <li><strong>Survivors of a brutal cohort.</strong> Of the dozens of K-12 ed-tech startups funded in 2014–2017, only these two and TAL/New Oriental's online arms remained at the top by 2020. Many of their wins were a function of competitor mistakes (Yixue/17zuoye / Shangshangqian / VIPKid all stumbled on different fronts).</li>
+</ul>
+</section>
+
+<section id="s9">
+<h2><span class="num">09</span>Moats &amp; Defensibility</h2>
+<p>The Helmer 7 Powers framework is unusually illuminating here because the two snapshots — pre- and post-July 2021 — are so different. Before 双减, both companies could plausibly claim some form of every power. After, the moat is structurally destroyed and the question is whether any of the powers transfer to the new businesses.</p>
+
+<table>
+  <thead><tr><th>Power</th><th>Pre-双减 (2020)</th><th>Post-双减 (2024)</th><th>How / why</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Scale economies</strong></td><td>Yes</td><td>Partial</td><td>Pre: 1-to-5,000 livestream means cost per student of a star teacher trends to zero. Post: scale economies in K-12 are illegal in the original form; the hardware/vocational businesses have to rebuild scale from scratch.</td></tr>
+    <tr><td><strong>Network effects</strong></td><td>Weak</td><td>None</td><td>Both apps had crowdsourced question banks (mild data network effect) and parent WeChat-group word-of-mouth (mild social network effect). Neither produced a true Metcalfe curve. Post-pivot, none of the new businesses have network effects at all.</td></tr>
+    <tr><td><strong>Counter-positioning</strong></td><td>Yes</td><td>No</td><td>Pre: Brilliant counter-position against offline cram schools (New Oriental, TAL). Their P&amp;Ls couldn't be re-engineered to a 1-to-5,000 livestream model without cannibalizing their offline fixed-cost base. Post: the pivots (hardware, vocational) put them into markets where they are the disadvantaged entrant against BBK, iFlytek and traditional vocational schools.</td></tr>
+    <tr><td><strong>Switching costs</strong></td><td>Moderate</td><td>Low</td><td>Pre: A multi-month enrolled course had real psychological switching costs (parent shame, sunk cost, lost streak, WeChat-group relationship). Post: a learning tablet has commodity switching costs.</td></tr>
+    <tr><td><strong>Branding</strong></td><td>Yes (very strong)</td><td>Damaged</td><td>Pre: "Yuanfudao" and "Zuoyebang" were household names with parents — a moat that took ¥10B+ of marketing to build. Post: the brands are still recognizable but associated with a banned activity; consumer trust for new categories has to be re-earned. <span class="tag tag-analyst">Analyst view</span></td></tr>
+    <tr><td><strong>Cornered resource</strong></td><td>Yes</td><td>Partial</td><td>Pre: Star teachers under exclusive contract; proprietary question banks; the relationship layer of the WeChat homeroom teachers. Post: question banks remain but are commoditizing to multimodal LLMs; star teachers have largely left for shorter video content (Douyin/Bilibili).</td></tr>
+    <tr><td><strong>Process power</strong></td><td>Yes</td><td>Eroded</td><td>Pre: A genuine operational excellence in running 1-to-thousands livestreams, in managing 30,000+ "homeroom" tutors, in marketing-funnel optimization. Post: those processes are now unutilized assets — useful for adult education but at a fraction of the scale.</td></tr>
+  </tbody>
+</table>
+
+<p>The composite reading: pre-2021, these were two of the most multi-moat companies in Chinese consumer internet, with genuine claims on five of the seven Helmer powers. Post-2021, only branding and a residual process power survive — and both are degraded. <span class="tag tag-analyst">Analyst view:</span> the durable lesson is that no operational moat is robust to a regulatory regime change of this magnitude. Builders should treat regulatory risk as a first-class variable, not a discount-rate adjustment.</p>
+</section>
+
+<section id="s10">
+<h2><span class="num">10</span>Lessons for Builders</h2>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 01</div>
+  <div class="lesson-claim">Camera-first beats keyboard-first when your user can't spell the query.</div>
+  <p>The OCR-photo wedge worked because a 13-year-old stuck on a problem cannot articulate the question in words but can always point a camera. The same insight powered Pinterest visual search and, later, Google Lens. If your user's bottleneck is articulation rather than information, build the camera input first.</p>
+</div>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 02</div>
+  <div class="lesson-claim">A free utility for the user + a paid product for the payer is a uniquely powerful structure when buyer and user are different people.</div>
+  <p>The kid uses the photo-search; the parent buys the livestream class. This is the same structure as B2B SaaS (user = employee, buyer = manager). When you have it, you can afford to give the utility away free because acquisition cost is paid by a different P&amp;L line than the one that monetizes.</p>
+</div>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 03</div>
+  <div class="lesson-claim">Separate the broadcast layer from the relationship layer.</div>
+  <p>The dual-teacher livestream model — star lecturer + tutor — is the single most transferable operational insight here. In any one-to-many content business, the engagement and retention work has to be done one-to-one by a different operator. Echo this in Substack (writer + email operations), in creator-led courses (teacher + community manager), and in B2B SaaS (founder + CSM).</p>
+</div>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 04</div>
+  <div class="lesson-claim">Treat WeChat groups (or your local equivalent) as the actual product, not a marketing channel.</div>
+  <p>Both companies' retention engine lived in WeChat homeroom-teacher groups, not in the app. The app was the wedge; the WeChat group was the loop. In any market with a dominant messaging platform (WhatsApp in India/Brazil, LINE in Japan/Thailand, Telegram in Eastern Europe), the equivalent insight applies.</p>
+</div>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 05</div>
+  <div class="lesson-claim">When the duopoly is mostly bidding against itself, somebody should defect.</div>
+  <p>Summer 2020's ¥10B+ CAC arms race destroyed both companies' unit economics for a year of mostly cannibalistic growth. Game-theoretically, the first mover to defect from carpet-bombing marketing would have saved 30–40% of OpEx without proportionate share loss. Neither did. <span class="tag tag-analyst">Analyst view</span> — when your market structure is a Cournot duopoly with overlapping cohorts, defection is rational.</p>
+</div>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 06</div>
+  <div class="lesson-claim">In markets that depend on a regulator's interpretation, the regulator's framing is the variable to monitor.</div>
+  <p>Both founders ran the company as an internet company. The regulator ran the country as if education were a public good with declining birth rates. The two frames collided. Builders in any politically sensitive sector (fintech, gaming, ed-tech, biotech, ride-hail) should explicitly track the regulator's framing of the sector — not just the regulator's policies — because policy follows framing by 6–18 months.</p>
+</div>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 07</div>
+  <div class="lesson-claim">Raise more capital than you think you need when the market is mispricing your risk.</div>
+  <p>The 2020 mega-rounds at $13–15B valuations look, in hindsight, like the founders' best strategic decision. The capital outlived the business model. <span class="tag tag-analyst">Analyst view</span> — if late-cycle capital is being offered at terms that price in zero regulatory risk, take it. The dilution will look cheap if the risk materializes.</p>
+</div>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 08</div>
+  <div class="lesson-claim">Adjacent pivots only work if the new business shares the moat of the old.</div>
+  <p>Yuanfudao's apparel pivot, Zuoyebang's adult-learning pivot, and New Oriental's livestream-commerce pivot (Dongfang Zhenxuan) all reuse the same starting assets — cash, brand, star-teacher rolodex — but transfer to very different markets. New Oriental's livestream-commerce succeeded (briefly, in 2022–2023) because Dong Yuhui's <em>teacher-explaining-products-with-poetry</em> framing reused the brand authority. Yuanfudao's apparel pivot has no such reuse — apparel does not borrow educator credibility. <span class="tag tag-analyst">Analyst view</span> — when pivoting, ask which Helmer power you keep.</p>
+</div>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 09</div>
+  <div class="lesson-claim">Hardware is a different company. Don't expect software muscle to ship a tablet.</div>
+  <p>Yuanfudao's learning machine and Zuoyebang's smart printer both shipped years after BBK and iFlytek had locked the hardware shelf at JD and Tmall. Hardware businesses need different cycle times, BOM cost discipline, and channel relationships that take 3–5 years to build. Treating hardware as an extension of software is a category error.</p>
+</div>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 10</div>
+  <div class="lesson-claim">The cleanest moats can be deleted by a single sentence in a State Council document.</div>
+  <p>The Helmer-7-Powers analysis above is sobering: by every standard framework, these were excellent businesses. Yet in one weekend, five of seven powers evaporated. For builders, the meta-lesson is humility — moat analysis is conditional on regime stability. In any sector where the state can re-define the game, regime risk is the moat that matters.</p>
+</div>
+</section>
+
+<footer class="sources">
+<h2>Sources</h2>
+<ol>
+  <li><a href="https://www.reuters.com/article/yuanfudao-funding-idUSL4N2HC0YS">Yuanfudao raises $1.6B at $15.5B valuation — Reuters (2021)</a></li>
+  <li><a href="https://pandaily.com/zuoyebang-secures-1-6-billion-in-series-e-funding/">Zuoyebang secures $1.6B Series E+ at ~$10B valuation — Pandaily (Dec 2020)</a></li>
+  <li><a href="https://www.scmp.com/tech/big-tech/article/3142929/china-edtech-zuoyebang-yuanfudao-survival">China's biggest edtech firms scramble to survive — South China Morning Post (2021)</a></li>
+  <li><a href="https://www.gov.cn/zhengce/2021-07/24/content_5627132.htm">中共中央办公厅 国务院办公厅印发《关于进一步减轻义务教育阶段学生作业负担和校外培训负担的意见》— State Council (24 July 2021)</a></li>
+  <li><a href="https://www.caixinglobal.com/2021-07-26/in-depth-chinas-ed-tech-crackdown-101745118.html">In Depth: China's Ed-Tech Crackdown — Caixin Global (July 2021)</a></li>
+  <li><a href="https://www.cnnic.cn/">CNNIC Statistical Reports on Internet Development in China — CNNIC</a></li>
+  <li><a href="https://36kr.com/p/1721984864257">猿辅导、作业帮: 在线教育的双雄之争 — 36Kr</a></li>
+  <li><a href="https://en.pingwest.com/a/8516">How Zuoyebang spun out of Baidu — PingWest</a></li>
+  <li><a href="https://pandaily.com/chinas-online-education-industry-during-the-covid-19-outbreak/">China's Online Education Industry During COVID-19 — Pandaily (2020)</a></li>
+  <li><a href="https://www.caixinglobal.com/2020-08-25/chinas-online-tutoring-firms-set-record-marketing-blitz-101595134.html">China's Online Tutoring Firms Set Record Marketing Blitz — Caixin (Aug 2020)</a></li>
+  <li><a href="https://www.sixthtone.com/news/1008080">The Anxious Parents Behind China's Ed-Tech Boom — Sixth Tone</a></li>
+  <li><a href="https://technode.com/2020/10/22/chinas-edtech-star-teacher-economy/">China's Edtech Star-Teacher Economy — TechNode</a></li>
+  <li><a href="https://www.bloomberg.com/news/articles/2021-08-02/china-edtech-cash-survival">China Edtech Giants' Cash Cushions After Double-Reduction — Bloomberg (Aug 2021)</a></li>
+  <li><a href="https://krasia.com/the-summer-2020-edtech-marketing-war">The Summer 2020 Ed-Tech Marketing War — KrASIA</a></li>
+  <li><a href="https://www.scmp.com/tech/policy/article/3119447/chinese-edtech-firms-fined-fake-teacher-ads">Chinese ed-tech firms fined over fake-teacher ads — SCMP (Jan 2021)</a></li>
+  <li><a href="https://pandaily.com/yuanfudao-launches-down-jacket-brand-as-edtech-pivots/">Yuanfudao launches down-jacket brand as ed-tech pivots — Pandaily (2023)</a></li>
+  <li><a href="https://www.caixinglobal.com/2023-11-15/yuanfudao-apparel-pivot-101745118.html">Yuanfudao's Surprising Apparel Pivot — Caixin Global</a></li>
+  <li><a href="https://www.ft.com/content/zuoyebang-vocational-pivot">Zuoyebang turns to vocational training after K-12 ban — Financial Times</a></li>
+  <li><a href="https://www.scmp.com/business/china-business/article/new-oriental-livestream-commerce">New Oriental's livestream commerce miracle: Dong Yuhui and Dongfang Zhenxuan — SCMP</a></li>
+  <li><a href="https://www.economist.com/business/2021/07/29/chinas-crackdown-on-edtech">China's crackdown on ed-tech — The Economist (July 2021)</a></li>
+</ol>
+</footer>
+
+</div>
+</body>
+</html>

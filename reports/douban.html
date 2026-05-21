@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Douban (豆瓣) — Product &amp; Strategic Teardown</title>
+<link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+<div class="wrap">
+
+<header class="report-head">
+  <div class="eyebrow">Product &amp; Strategic Teardown</div>
+  <h1>Douban (豆瓣)</h1>
+  <p class="subtitle"><em>The Chinese internet's stubborn intellectual commons — a Letterboxd + Goodreads + RateYourMusic + Reddit + Eventbrite fusion that left tens of billions of dollars on the table to remain itself.</em></p>
+  <div class="meta">
+    <span><strong>Founded:</strong> 2005</span>
+    <span><strong>HQ:</strong> Beijing</span>
+    <span><strong>Status:</strong> Private (independent; Hillhouse, Sequoia China, BAI early backers)</span>
+    <span><strong>Scale:</strong> ~200M registered users; far smaller DAU today <span class="tag tag-likely">Likely</span></span>
+    <span><strong>Founder:</strong> Yang Bo (阿北), solo founder &amp; CEO since day one</span>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="toc-title">Contents</div>
+  <ol>
+    <li><a href="#s1">Snapshot</a></li>
+    <li><a href="#s2">Context &amp; Timing</a></li>
+    <li><a href="#s3">The Job-to-be-Done</a></li>
+    <li><a href="#s4">Product Walkthrough</a></li>
+    <li><a href="#s5">What They Got Right</a></li>
+    <li><a href="#s6">What They Got Wrong or Missed</a></li>
+    <li><a href="#s7">Blind Spots</a></li>
+    <li><a href="#s8">Tailwinds, Luck &amp; Ecosystem Advantages</a></li>
+    <li><a href="#s9">Moats &amp; Defensibility</a></li>
+    <li><a href="#s10">Lessons for Builders</a></li>
+  </ol>
+</nav>
+
+<section id="s1">
+<h2><span class="num">01</span>Snapshot</h2>
+<p>Douban (豆瓣) is China's longest-running cultural-criticism social network: a single site that braids together what in the West would be five separate companies — Letterboxd (film ratings/reviews), Goodreads (books), RateYourMusic (albums), Reddit (interest-graph "Groups" / 小组), and Eventbrite (offline 同城 events). It was founded in March 2005 by Yang Bo (杨勃), better known by his Douban handle <em>阿北</em> ("Ah Bei"), a Tsinghua physics graduate and ex-IBM researcher who built v1 alone in a Starbucks at Beijing's Haoyou Plaza.<sup>[1][2]</sup></p>
+<p>For two decades Douban has been the de facto rating authority for Chinese cinema (the "Douban score," 豆瓣评分) and the canonical taste-graph of the urban Chinese intelligentsia — students, writers, indie-film cinephiles, jazz/post-rock listeners, translators, and the disaffected white-collar middle class. Its reach is paradoxical: ~200M registered accounts <span class="tag tag-likely">Likely</span> but a DAU base that observers estimate well under 10M today, dwarfed by Weibo, Xiaohongshu and Bilibili.<sup>[3]</sup></p>
+<p>The company has never IPO'd, never reached meaningful profitability <span class="tag tag-likely">Likely</span>, never been acquired, and never decisively won mobile. And yet it has not died — a survival so improbable that "Douban could have been Facebook" became a recurring eulogy in Chinese tech writing.<sup>[4][5]</sup></p>
+<p class="callout"><span class="callout-title">Thesis in one line.</span> Douban is the rarest artifact in Chinese tech: a culturally indispensable product built by a founder who explicitly refused the playbook (no growth hacking, no aggressive monetization, no pivot to short video), defended by two genuine Helmer powers — <strong>Branding</strong> (the Douban score) and a <strong>Cornered Resource</strong> (a 20-year accreted corpus of reviews from China's most literate users) — but trapped by the same restraint that built it, and increasingly squeezed by censorship of the very book and film discourse that is its product.</p>
+</section>
+
+<section id="s2">
+<h2><span class="num">02</span>Context &amp; Timing</h2>
+<p>Douban launched March 6, 2005 — the same window that produced YouTube, Reddit (June 2005), and the Facebook News Feed (still a year away). In China, the Web 2.0 wave was just cresting: Wang Xing's Xiaonei (校内, later Renren) had launched in December 2004, Sina Blog was about to relaunch, and bulletin boards (BBS) like Tianya and MOP were the dominant social object. There was no Chinese Amazon recommendations engine of note; Dangdang and Joyo (later Amazon China) sold books but had no taste layer.<sup>[1][6]</sup></p>
+<p>Yang Bo's insight, articulated repeatedly in interviews with Caixin and IT Time Weekly, was that the Chinese web of 2005 had no place to <em>discover</em> books, films and music through the eyes of strangers whose taste you trusted — i.e. a collaborative-filtering culture graph rather than a friend graph.<sup>[1][2]</sup> He named the site after the alleyway where he lived (豆瓣胡同, "Bean-Petal Hutong"), wrote the v0 code himself in Python, and seeded the database by scraping ISBN catalogs and uploading covers by hand.</p>
+<p>The macro tailwinds were enormous: 2005–2010 was the golden decade of Chinese urban middle-class cultural consumption — the rise of pirated DVD culture for foreign cinema, the post-2001 WTO opening of bookstores, the explosion of independent music venues in Beijing and Shanghai. Douban arrived as exactly the trusted, English-Wikipedia-style aggregator that this audience needed. By 2007 it had a million users almost entirely through word-of-mouth, with zero ad spend.<sup>[2]</sup></p>
+<p>The headwinds were equally large and structural: (1) the mobile transition was about to detonate the desktop-web business model Douban had perfected; (2) Chinese cultural content was subject to a tightening censorship regime (SARFT, then NRTA, then CAC) that would make book and film reviews politically sensitive; (3) the entire Chinese internet was moving toward super-app concentration around Tencent and Alibaba, and Douban refused to be acquired by either.<sup>[5][7]</sup></p>
+</section>
+
+<section id="s3">
+<h2><span class="num">03</span>The Job-to-be-Done</h2>
+<p>Douban serves two adjacent but distinct JTBDs, and conflating them is the single most useful lens on the company's strategic indecision.</p>
+<p><strong>JTBD A — "Help me decide if this cultural object is worth my time."</strong> The user fires generic e-commerce reviews, official film marketing, and friends' recommendations on WeChat; they hire the Douban score and its top-voted long-form reviews. This is the Letterboxd / Goodreads / RateYourMusic job. The user segment is not demographic but psychographic: people for whom <em>cultural taste is identity</em>, who would feel embarrassed praising a film a Douban critic had panned.</p>
+<p><strong>JTBD B — "Help me find my people."</strong> The user fires Tianya BBS, Baidu Tieba, and (later) WeChat groups; they hire Douban Groups (小组) — interest-based forums covering everything from antinatalism to Wong Kar-wai fandom to the "豆瓣劝分组" (Douban Break-Up Advice Group) to political-adjacent communities. This is the Reddit / subreddit job, and it is the job that produced both Douban's cultural power and its censorship vulnerability.</p>
+<p>A third smaller job — <strong>"Help me find something to do tonight in my city"</strong> — was served by Douban 同城 (Same City) events, which was for ~2008–2014 the default index of indie concerts, film screenings and book readings in Beijing/Shanghai. <span class="tag tag-analyst">Analyst view</span> This job was structurally killed by WeChat Official Accounts, Damai, and later mini-programs, not by execution failure.</p>
+</section>
+
+<section id="s4">
+<h2><span class="num">04</span>Product Walkthrough</h2>
+<div class="callout"><span class="callout-title">Note.</span> Live screenshots are not embedded in this report. The walkthrough below describes the current desktop site (douban.com) and the Douban app, both reviewed by analyst observation; verdicts are inferential where stated.</div>
+<p>The desktop home is unmistakably <em>old web</em>: a three-column layout, dense typography, no full-bleed hero imagery, low-saturation green accents, and a global top nav split across the five verticals — 读书 (Books), 电影 (Movies), 音乐 (Music), 同城 (Same City), 小组 (Groups) — with a sixth "广播" (Broadcast, the Twitter-like microblog) wrapped in. The aesthetic is closer to the 2007 IMDB than to any 2025 Chinese app, and this is deliberate; Yang Bo has resisted redesigns repeatedly.<sup>[2]</sup></p>
+<p>Onboarding has barely changed since 2008: register with email or phone, optionally import friends, and immediately land on a rating prompt asking you to mark films/books you've consumed. The famous "mark as 看过 / 想看 / 在看" (watched / want to watch / watching) tri-state is the data primitive that powers the collaborative filter and the Douban score.</p>
+<p>The mobile app, launched belatedly in 2014 after several false starts (Douban FM 2011, Douban Read 2012, Douban Movie 2013 — all separate apps before being recombined), is more modern but feels like a strapped-on shell around the web data. Critically, the Groups (小组) feature was for years <em>not</em> in the main app, splitting the community in two.<sup>[5]</sup></p>
+
+<h3>Nielsen heuristic review</h3>
+<table>
+  <thead><tr><th>#</th><th>Heuristic</th><th>Verdict</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>Visibility of system status</td><td><strong>Good.</strong> Rating actions confirm immediately; "已标记" toasts.</td></tr>
+    <tr><td>2</td><td>Match between system and real world</td><td><strong>Excellent.</strong> The 看过/想看/在看 verbs are vernacular Chinese, not translated CS jargon.</td></tr>
+    <tr><td>3</td><td>User control and freedom</td><td><strong>Mixed.</strong> Edits to reviews are easy; deletion of an account is reportedly deliberately painful. <span class="tag tag-likely">Likely</span></td></tr>
+    <tr><td>4</td><td>Consistency and standards</td><td><strong>Weak.</strong> The five verticals share branding but diverge in nav, sort options, and review templates — the legacy of separate apps recombined.</td></tr>
+    <tr><td>5</td><td>Error prevention</td><td><strong>Adequate.</strong> Few destructive actions exposed; mass-unfollow is hidden.</td></tr>
+    <tr><td>6</td><td>Recognition rather than recall</td><td><strong>Weak on mobile.</strong> Power features (lists, doulist 豆列) require remembering URL paths.</td></tr>
+    <tr><td>7</td><td>Flexibility and efficiency of use</td><td><strong>Strong for veterans.</strong> Power users build elaborate "doulists" and curated maps; novices see little of this.</td></tr>
+    <tr><td>8</td><td>Aesthetic and minimalist design</td><td><strong>Stubbornly minimalist.</strong> Almost zero advertising chrome by Chinese-internet standards — a deliberate Yang Bo signature.</td></tr>
+    <tr><td>9</td><td>Help users recognize, diagnose &amp; recover from errors</td><td><strong>Censorship-opaque.</strong> Posts vanish without explanation; the dreaded "内容不可见" is the dominant failure mode.</td></tr>
+    <tr><td>10</td><td>Help and documentation</td><td><strong>Sparse.</strong> Norms are tribal, learned by lurking; this is intentional gatekeeping. <span class="tag tag-analyst">Analyst view</span></td></tr>
+  </tbody>
+</table>
+<p>The single most consequential design decision is the <strong>10-point film rating averaged across <em>all</em> users with no de-weighting and minimal anti-brigading</strong>. This is mathematically inferior to IMDB's Bayesian average but socially superior in China: it became the credible signal precisely because it was visibly raw and visibly contested. When the 2017 propaganda-film backlash (<em>The Founding of an Army</em>) caused state media to attack the Douban score as "subverting socialist values," the score's legitimacy actually <em>strengthened</em>.<sup>[7]</sup></p>
+</section>
+
+<section id="s5">
+<h2><span class="num">05</span>What They Got Right</h2>
+
+<h3>Product execution</h3>
+<p><strong>The rating primitive came first, and nothing was allowed to dilute it.</strong> Yang Bo resisted years of pressure to add IMDB-style weighted scores, paid promoted titles, or studio-influenced curation. The result is that the Douban score is the only film rating in Chinese society that journalists, audiences, and even Hollywood distributors cite as authoritative — the kind of brand crystallization that money cannot buy.<sup>[7]</sup></p>
+<p><strong>Long-form reviews were treated as first-class content.</strong> Unlike Yelp or Maoyan, Douban surfaces 5,000-character essays prominently. This attracted China's literary class (writers, translators, film-school faculty), who then dragged in a halo audience. The corpus accumulated faster than any competitor could backfill.</p>
+<p><strong>Groups (小组) created a true interest graph.</strong> Long before Reddit was popular in China, Douban Groups gave subcultures — antinatalists, asexuals, lesbian readers, classical music nerds, "脱单豆瓣" (single-people-looking-for-partners), and the now-legendary 豆瓣鹅组 (Goose Group, gossip) — a permanent home. This was the secret behind Douban's 2018–2021 second wind: Gen Z arrived for the Groups, not for the ratings.<sup>[5][8]</sup></p>
+<p><strong>"Doulists" (豆列) productized curation.</strong> Any user could publish a curated list ("100 essential French novels," "films to watch after a breakup") and gain followers off it. This was Letterboxd Lists ten years before Letterboxd Lists.</p>
+
+<h3>Strategic execution</h3>
+<p><strong>The solo-founder restraint produced an unbuyable brand.</strong> Yang Bo turned down multiple acquisition overtures, never sold control to Tencent or Alibaba, and kept the cap table small enough that no board could force a pivot. This is the necessary condition for the Douban score's credibility — a Tencent-owned Douban could not have rated <em>Wolf Warrior 2</em> a 7.1 without political consequence. <span class="tag tag-likely">Likely</span></p>
+<p><strong>Refusal of growth hacking preserved the user-quality signal.</strong> Douban famously never ran the kind of pop-up app-download nags, push-notification spam, and red-envelope viral loops that defined 2015–2020 Chinese mobile. The cost in DAU was huge; the benefit was that "Douban user" remained a meaningful identity category.<sup>[4]</sup></p>
+<p><strong>Riding the indie-cinema and reading-as-aspiration waves.</strong> The 2008–2015 surge of Chinese arthouse cinema (Jia Zhangke, Diao Yinan), the introduction of foreign films via Letterbox/Mtime competitors, and the WeChat-era explosion of book-recommendation Official Accounts all funneled credibility back to Douban as the canonical reference.</p>
+</section>
+
+<section id="s6">
+<h2><span class="num">06</span>What They Got Wrong or Missed</h2>
+<p><strong>The mobile transition.</strong> Between 2011 and 2014 Douban shipped <em>at least</em> a dozen separate mobile apps — Douban FM (radio), Douban Read (e-books / serialized fiction), Douban Movie, Douban Book, Douban Group, Douban Same City, Douban Shijian (events), Douban Note, Douban Music, Douban Photos. Power users had to install five apps to replicate desktop functionality. By the time Yang Bo admitted the strategy had failed and consolidated into the main Douban app in 2014, Weibo had won the microblog war, NetEase Cloud Music had won the music-discovery war, and WeChat Reading had won the e-book war.<sup>[5]</sup></p>
+<p><strong>Douban FM.</strong> Launched 2009, Douban FM was — by the consensus of Chinese tech writers — <em>five years ahead of</em> NetEase Cloud Music's recommendation engine. It had a working music-graph product before Spotify launched in most of Asia. Yang Bo failed to license a deep enough catalog, never resolved monetization, and quietly demoted it to a side project; NetEase ate the entire market.<sup>[4][5]</sup></p>
+<p><strong>Douban Read &amp; Douban Read Publishing.</strong> Launched 2012 as a serialized-fiction platform with original publishing arm, Douban Read could have been the China Substack a decade early. The team failed to compete on writer payouts with Qidian/China Literature, never built a recommendation flywheel inside the app, and the publishing arm was shuttered in 2023 with the e-book store left in maintenance mode.<sup>[9]</sup></p>
+<p><strong>The 2022 Groups crackdown.</strong> Under sustained CAC pressure following the "饭圈乱象" (fandom chaos) campaign, Douban suspended new replies in dozens of high-traffic groups, eventually shuttering or quarantining the Goose Group (鹅组), Doumei (豆媒), and other large fan/political-adjacent communities. The platform was fined repeatedly through 2021–2022 (cumulative penalties reportedly exceeded RMB 9M).<sup>[8][10]</sup> The single product that drove Gen Z return-visits was hollowed out, and migration to Xiaohongshu accelerated.</p>
+<p><strong>Commerce never happened.</strong> Douban had book-affiliate revenue with Dangdang/Joyo and later JD, but never built an in-house bookstore, never built ticketing for Same City, and never built a creator-economy pay rail for review writers. Every adjacent monetization surface was visible and untaken.</p>
+
+<h3>ERRC grid — Blue Ocean</h3>
+<table>
+  <thead><tr><th>Action</th><th>What</th><th>Why</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Eliminate</strong></td><td>Vestigial sub-features (Douban Note, Douban Photos, dormant FM remnants)</td><td>They split the app's identity and confuse new users; sunsetting them would clarify the brand around ratings + groups.</td></tr>
+    <tr><td><strong>Reduce</strong></td><td>The number of separate review templates across Books / Movies / Music</td><td>Cross-vertical inconsistency violates Nielsen #4 and slows new-user habit formation.</td></tr>
+    <tr><td><strong>Raise</strong></td><td>Creator monetization for top reviewers and doulist curators</td><td>Top reviewers have been migrating to WeChat Official Accounts and Xiaohongshu for a decade; a 5% take-rate paid newsletter or tip jar would have retained them.</td></tr>
+    <tr><td><strong>Create</strong></td><td>A formally English-language Douban score export / API for global film distribution</td><td>Hollywood already cites Douban scores informally; a paid B2B feed to studios &amp; streamers is real revenue with no community risk. <span class="tag tag-analyst">Analyst view</span></td></tr>
+  </tbody>
+</table>
+</section>
+
+<section id="s7">
+<h2><span class="num">07</span>Blind Spots</h2>
+<p><span class="tag tag-analyst">Analyst view</span> <strong>Yang Bo confused "not being evil" with "not building a business."</strong> The refusal to monetize aggressively is celebrated by users but the binary framing — either growth-hack everything or do nothing — meant the most defensible monetization (paid pro features for power users, à la Letterboxd Pro at $19/yr) was never seriously attempted. Letterboxd, a 30-person company in New Zealand, found a monetization model Douban could have run in 2014.<sup>[11]</sup></p>
+<p><span class="tag tag-analyst">Analyst view</span> <strong>The cultural-elite user base is also the most politically scrutinized.</strong> Douban's moat is its literate users; those same users are the ones most likely to post the kinds of book/film criticism that draws CAC attention. There is no version of "more engagement" that is not also "more censorship risk." This is a structural ceiling, not an execution problem.</p>
+<p><span class="tag tag-analyst">Analyst view</span> <strong>Solo-founder restraint becomes solo-founder veto.</strong> Multiple former employees have described Yang Bo as the only person who can approve major product changes, and as deeply skeptical of them by default.<sup>[2][5]</sup> This was Douban's edge from 2005 to 2012 and its bottleneck from 2013 onward. The same person cannot be both the conscience of the product and the strategist who reshapes it for a new platform era.</p>
+<p><span class="tag tag-analyst">Analyst view</span> <strong>Xiaohongshu has eaten the next generation's "trusted recommendation" job.</strong> For users under 25, "what should I watch / read / listen to" is increasingly answered on Xiaohongshu — visually, personally, in vertical video. Douban's text-first, rating-first interface is now an acquired taste, not a default.</p>
+</section>
+
+<section id="s8">
+<h2><span class="num">08</span>Tailwinds, Luck &amp; Ecosystem Advantages</h2>
+<p><strong>The 2005–2010 desktop-web window.</strong> Douban was timed perfectly for the brief golden age of Chinese desktop social media — after BBS, before WeChat, after broadband penetration, before smartphone dominance. It got six years to compound its rating corpus essentially unchallenged in its niche.</p>
+<p><strong>Inherited cultural pipeline from pirated DVDs.</strong> The 2000s grey-market DVD scene gave urban Chinese audiences unprecedented exposure to global cinema before any legal streaming existed. Douban became the canonical place to record what you watched. This is a one-time tailwind that no later platform can re-run.</p>
+<p><strong>The state's parallel suppression of competitor categories.</strong> Each time a horizontal competitor expanded into Douban's turf — Maoyan, Tao Piaopiao, Mtime — they had to negotiate with film studios and regulators in ways Douban did not, because Douban sells nothing. The asymmetry quietly protected Douban's editorial independence.</p>
+<p><strong>The "Douban could have been Facebook" myth.</strong> Repeated framing in Chinese tech media of Douban as the missed-billion-dollar story actually serves the company: it converts the small, declining DAU into a kind of nostalgic mythos that keeps brand affinity high among writers and journalists, who continue to cite Douban scores in mainstream press.<sup>[4][5]</sup></p>
+</section>
+
+<section id="s9">
+<h2><span class="num">09</span>Moats &amp; Defensibility</h2>
+<p>Applying Hamilton Helmer's 7 Powers framework:</p>
+<table>
+  <thead><tr><th>Power</th><th>Applies?</th><th>How</th></tr></thead>
+  <tbody>
+    <tr><td>Scale economies</td><td>Weak</td><td>Some collaborative-filter quality improves with users, but Douban's DAU is small enough that scale is no longer a competitive lever vs. Xiaohongshu or Bilibili.</td></tr>
+    <tr><td>Network effects</td><td>Moderate, decaying</td><td>The interest-graph network in Groups was strong 2015–2021 but has been deliberately throttled by regulator-driven group closures since 2022.<sup>[10]</sup></td></tr>
+    <tr><td>Counter-positioning</td><td>Yes — partial</td><td>Tencent and Alibaba cannot credibly run a "non-commercial taste authority" because their commercial dependencies in film distribution and e-commerce would compromise scores. Douban's lack of revenue is itself a counter-position.</td></tr>
+    <tr><td>Switching costs</td><td>Moderate</td><td>20 years of personal rating history, follow graph, and doulist curation is non-trivially painful to abandon — but only for power users; lurkers churn freely.</td></tr>
+    <tr><td><strong>Branding</strong></td><td><strong>Yes — the primary moat</strong></td><td>"Douban score" (豆瓣评分) is the single most cited cultural-rating brand in Mandarin. Newspapers cite it, distributors cite it, casual audiences cite it. Two decades of refusing paid placements built this.<sup>[7]</sup></td></tr>
+    <tr><td><strong>Cornered resource</strong></td><td><strong>Yes — the secondary moat</strong></td><td>The corpus of long-form Chinese-language reviews by literate users, accumulated 2005–2025, cannot be reconstructed; a new entrant would need both the audience <em>and</em> the time.</td></tr>
+    <tr><td>Process power</td><td>No</td><td>Douban does not run uniquely sophisticated ML, ops, or pipeline processes. If anything, its tech stack lags peers.</td></tr>
+  </tbody>
+</table>
+<p>The two-power moat (Branding + Cornered Resource) is genuine and rare, and is the answer to "why hasn't Douban died." It is also <em>narrow</em>: it protects the rating product and the historical corpus, but it does not extend to the growth surfaces (mobile-first, vertical-video, creator monetization) where the next ten years of internet attention will be won.</p>
+</section>
+
+<section id="s10">
+<h2><span class="num">10</span>Lessons for Builders</h2>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 01</div>
+  <div class="lesson-claim">A single trusted number, defended for twenty years, beats every dashboard you could have built.</div>
+  <p>The Douban score is one decimal place. There is no algorithm whitepaper. There are no tiers, no badges, no weighted Bayesian priors visible to users. The product is the social contract that the number is honest. That contract took 20 years and one founder's refusal to bend. If you are building a rating, ranking or trust primitive, ask whether you would still refuse to tilt it under maximum pressure — and if not, you don't have a moat, you have a feature.</p>
+</div>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 02</div>
+  <div class="lesson-claim">Founder restraint is a competitive weapon — until it becomes a competitive prison.</div>
+  <p>Yang Bo's refusal to growth-hack, sell to Tencent, or splash advertising chrome built the credibility that defines Douban. The same restraint, applied to mobile architecture, monetization, and creator payouts, left Douban as a 20-year-old company with a declining DAU and no second product. Restraint should be a posture toward <em>users</em>, not a posture toward <em>change</em>.</p>
+</div>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 03</div>
+  <div class="lesson-claim">Ship one app, not twelve. The user does not understand your org chart.</div>
+  <p>The 2011–2014 Douban-app constellation — FM, Read, Movie, Music, Note, Photos, Group, Same City — is the canonical Chinese-tech case study in feature-set-as-org-chart. Each app had a product manager defending its standalone existence; the user wanted Douban. By the time Yang Bo collapsed them into one shell, every vertical had been lost to a focused competitor.</p>
+</div>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 04</div>
+  <div class="lesson-claim">Interest graphs compound slower than friend graphs, and that is a feature.</div>
+  <p>Reddit and Douban Groups both proved that interest-based community, built around a topic instead of a follower-list, accretes very slowly for the first three years and then becomes nearly impossible to dislodge. If you are building one, optimize for the median post quality at month 36, not the DAU at month 6.</p>
+</div>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 05</div>
+  <div class="lesson-claim">"Anti-monetization" is not a strategy. "Delayed, narrow monetization" is.</div>
+  <p>Letterboxd, with ~30 employees, monetizes power users at $19–49/year and runs profitably. Douban could have built the same product in 2014 and added a Chinese-app-store-friendly tip-jar for reviewers. The choice was not "monetize aggressively or stay pure" — it was "find the 0.5% of monetization that is consistent with your contract with users and ship it." Refusing to make that choice is itself a choice, and it costs the company its long-term independence.</p>
+</div>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 06</div>
+  <div class="lesson-claim">If your moat is the literacy of your users, your moat is also their political exposure.</div>
+  <p>Douban's reviewers are exactly the cohort most likely to write something that draws regulator attention. There is no way to grow the literate base without growing the censorship surface; the platform must therefore plan its product roadmap as a regulator-risk roadmap. Founders building "intellectual community" products in censored environments should architect for this from day one (federated comments, opt-in pseudonyms, ephemeral threads).</p>
+</div>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 07</div>
+  <div class="lesson-claim">Mythology can be a moat — but only if you keep producing the artifact the myth is about.</div>
+  <p>"Douban could have been Facebook" is the most valuable piece of free PR Douban gets every year. It keeps journalists citing the Douban score. But the myth degrades if the underlying artifact decays: if the score becomes brigaded, if the corpus stops growing, if the reviewers leave for Xiaohongshu, the nostalgia evaporates with them. You can live off your myth for a decade, not three.</p>
+</div>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 08</div>
+  <div class="lesson-claim">Mobile is not a port; it is a rewrite of the value proposition.</div>
+  <p>Douban's mobile failure was not that the app was ugly — it was that the desktop value prop ("dense aggregator of trusted ratings, browse-driven") did not translate to a thumb-driven, notification-driven, vertical-video-driven environment. The teams that won mobile in China (Toutiao, Douyin, Xiaohongshu) re-asked the JTBD from scratch for the new substrate. Douban treated mobile as a delivery channel for an existing product.</p>
+</div>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 09</div>
+  <div class="lesson-claim">The most valuable thing a long-running platform owns is its archive — treat it like one.</div>
+  <p>Douban's 20-year corpus of reviews, lists, group threads, and ratings is a cultural archive of urban Chinese taste during the boom decades. <span class="tag tag-analyst">Analyst view</span> It is more valuable as a research and licensing asset than as a feed surface. The lesson for any older platform: at year 15, your archive is probably worth more than your DAU; sell to libraries, scholars, model trainers, and studios accordingly.</p>
+</div>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 10</div>
+  <div class="lesson-claim">A product can survive without winning. Plan for the survival case.</div>
+  <p>Douban will probably never IPO, never get acquired at a multi-billion mark, never re-dominate Chinese social media. It will continue to be the most-trusted rating in Chinese film, the writers' default community, and a small, slow, stubborn site. That is — by the standards of most internet companies — a failure. By the standards of most cultural institutions, it is a triumph. Decide early which scoreboard you are playing on, because the playbooks for the two are opposites.</p>
+</div>
+</section>
+
+<footer class="sources">
+<h2>Sources</h2>
+<ol>
+  <li><a href="https://www.caixin.com/">Caixin profiles of Yang Bo and Douban founding (multiple years)</a></li>
+  <li><a href="https://www.itimes.com.cn/">IT Time Weekly &amp; 36Kr — Yang Bo founder interviews (2007–2018)</a></li>
+  <li><a href="https://www.qimai.cn/">Qimai / Aurora Mobile — Douban app DAU estimates (industry trackers)</a></li>
+  <li><a href="https://www.pandaily.com/">Pandaily — "Douban: The Site That Could Have Been Facebook" coverage</a></li>
+  <li><a href="https://www.techinasia.com/">Tech in Asia — Douban mobile-pivot retrospectives (2014–2019)</a></li>
+  <li><a href="https://en.wikipedia.org/wiki/Douban">Wikipedia — Douban (history, products, controversies)</a></li>
+  <li><a href="https://www.scmp.com/">South China Morning Post — coverage of state-media attacks on the Douban score (2017, "Founding of an Army")</a></li>
+  <li><a href="https://www.sixthtone.com/">Sixth Tone — Douban Groups culture and the rise of 鹅组 / 豆瓣劝分组</a></li>
+  <li><a href="https://www.36kr.com/">36Kr — Douban Read shutdown coverage (2023)</a></li>
+  <li><a href="https://www.cac.gov.cn/">Cyberspace Administration of China — fines and rectification orders against Douban (2021–2022)</a></li>
+  <li><a href="https://letterboxd.com/pro/">Letterboxd Pro — comparable monetization benchmark</a></li>
+</ol>
+</footer>
+
+</div>
+</body>
+</html>

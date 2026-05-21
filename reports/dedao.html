@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Dedao (得到) — Product &amp; Strategic Teardown</title>
+<link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+<div class="wrap">
+
+<header class="report-head">
+  <div class="eyebrow">Product &amp; Strategic Teardown</div>
+  <h1>Dedao / iGet (得到)</h1>
+  <p class="subtitle">China's flagship paid-knowledge app: a high-status audio MasterClass for the urban professional, built around celebrity instructors and a single celebrity founder.</p>
+  <div class="meta">
+    <span><strong>Launched</strong> May 2016</span>
+    <span><strong>Parent</strong> Luoji Siwei (罗辑思维), founded 2012</span>
+    <span><strong>Founders</strong> Luo Zhenyu (罗振宇), Tuo Bu Hua (脱不花 / Li Tianyi 李天田)</span>
+    <span><strong>HQ</strong> Beijing</span>
+    <span><strong>Status</strong> Private; STAR Market IPO withdrawn 2021</span>
+    <span><strong>Scale</strong> ~50M+ registered users at peak <span class="tag tag-likely">Likely</span></span>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="toc-title">Contents</div>
+  <ol>
+    <li><a href="#snapshot">Snapshot</a></li>
+    <li><a href="#context">Context &amp; Timing</a></li>
+    <li><a href="#jtbd">Job-to-be-Done</a></li>
+    <li><a href="#walkthrough">Product Walkthrough</a></li>
+    <li><a href="#right">What They Got Right</a></li>
+    <li><a href="#wrong">What They Got Wrong</a></li>
+    <li><a href="#blindspots">Blind Spots</a></li>
+    <li><a href="#tailwinds">Tailwinds &amp; Luck</a></li>
+    <li><a href="#moats">Moats</a></li>
+    <li><a href="#lessons">Lessons for Builders</a></li>
+  </ol>
+</nav>
+
+<h2 id="snapshot"><span class="num">01</span>Snapshot</h2>
+
+<p>Dedao (得到, lit. "to acquire/get") is the iconic product of China's 2016-2019 <em>知识付费</em> (paid knowledge) boom. Operated by Beijing-based <strong>Luoji Siwei</strong> (罗辑思维, "the logic of thinking") and launched in <strong>May 2016</strong>, Dedao productized what its founder Luo Zhenyu had been doing on his daily WeChat audio show since 2012: package the worldview of a sophisticated reader for the time-starved, status-anxious Chinese urban professional. The MVP was a single product line — annual subscriptions to audio "courses" (专栏) taught by celebrity-academic instructors — sold at <strong>RMB 199 per course per year</strong>.<sup><a href="#fn1">1</a></sup></p>
+
+<p>Headline early hits included <strong>Xue Zhaofeng's "Economics 101"</strong> (薛兆丰的经济学课), which crossed <strong>250,000 paying subscribers</strong> by mid-2018 — likely the highest-grossing single audio course in history at ~RMB 50M gross from a single SKU<sup><a href="#fn2">2</a></sup> — alongside <strong>Wan Weigang's "Elite Daily"</strong> (万维钢·精英日课) and Wu Jun's tech-history series. The company filed for <strong>STAR Market IPO in 2021</strong>, paused, and withdrew — coinciding with the regulatory tightening of the Xi Jinping "common prosperity" era and the cooling of the paid-knowledge fad.<sup><a href="#fn3">3</a></sup> As of 2026, Dedao remains private and operates at a much-reduced footprint relative to its 2018 peak.</p>
+
+<div class="callout">
+<div class="callout-title">Why this teardown matters</div>
+Dedao is the cleanest case study globally of a celebrity-founder-led knowledge subscription business — closer to a one-man media-company-cum-platform than to MasterClass or Blinkist. Its rise, its failed IPO, and its fade map the full arc of a category fad. The lessons about cornered resource, founder-dependency risk, and how status-signaling demand decays are universally portable to anyone building creator-platform businesses today.
+</div>
+
+<h2 id="context"><span class="num">02</span>Context &amp; Timing</h2>
+
+<p>To understand Dedao you must first understand <strong>Luoji Siwei</strong>, the predecessor brand. Beginning <strong>December 2012</strong>, ex-CCTV producer Luo Zhenyu started publishing a <strong>60-second daily audio message</strong> on WeChat — every morning, never missing a day for what would become a decade-long streak.<sup><a href="#fn4">4</a></sup> The format: Luo, in his recognizable Henan-accented baritone, summarizing a book, an idea, or a contemporary intellectual debate, in exactly one minute. A complementary long-form weekly video show ran on Youku. By 2014-2015, Luoji Siwei was arguably the largest <em>independent</em> media operation in Chinese-language new media, and was selling membership cards, books, and the cultish "Luoji Siwei Bookstore."</p>
+
+<p><strong>The 2016 inflection.</strong> In May 2016, the team launched Dedao as a standalone app. Three macro factors converged:</p>
+
+<p><strong>(1) WeChat Pay / Alipay frictionless micropayments.</strong> By 2015-2016, paying RMB 1 / 9.9 / 199 inside an app required no card-entry friction. The whole "knowledge payment" wave was downstream of payment infrastructure.</p>
+
+<p><strong>(2) Smartphone-commute saturation.</strong> Same tailwind that made Ximalaya. Tier-1 city commutes of 45-90 minutes one-way were "free" cognitive time the urban middle class wanted to monetize for self-improvement.</p>
+
+<p><strong>(3) The status-anxiety substrate.</strong> Post-2014 Chinese urban professionals — call them the <em>新中产</em> (new middle class) — were caught between rising tuition for kids, real-estate FOMO, and the sense that the post-WTO catch-up dividend was ending. "Will I be obsolete?" was a felt fear. Dedao sold the antidote: <strong>one course a year keeps obsolescence away</strong>.</p>
+
+<p><strong>The competitive set in 2016</strong> was a four-way race: <strong>Fenda</strong> (分答, Guokr's celebrity-Q&amp;A app, viral mid-2016 then collapsed), <strong>Zhihu Live</strong> (Zhihu's paid-talks feature), <strong>Ximalaya FM's paid-column section</strong> (where Luoji Siwei itself initially distributed), and <strong>Dedao</strong>. <span class="tag tag-analyst">Analyst view</span> Dedao won the round because it had a clearer product spine (one-instructor-one-course-one-year), a clearer SKU price (RMB 199), and a single founder who was already a culturally legible "knowledge merchant" brand. Fenda's UGC celebrity Q&amp;A was a format with no defensible retention; Zhihu Live was a feature inside a larger product without focus.</p>
+
+<h2 id="jtbd"><span class="num">03</span>The Job-to-be-Done</h2>
+
+<p>The naive framing — "Dedao is a Chinese MasterClass" — gets the JTBD wrong on the user segment and on the emotional payload. MasterClass sells <em>aspirational entertainment</em> (you'll watch Gordon Ramsay but never cook like him). Dedao sells <em>professional-class anxiety insurance</em>. The buyer doesn't watch Xue Zhaofeng's Economics 101 to become an economist; the buyer listens because being the person who has listened is socially load-bearing.</p>
+
+<h4>Primary JTBD</h4>
+<blockquote>"Buy me a credible defense against the fear that I am falling behind — in a form I can complete in 20-minute audio chunks on my commute, and that I can casually reference in a WeChat group or a dinner with my boss."</blockquote>
+
+<h4>User segments</h4>
+
+<table>
+<thead><tr><th>Segment</th><th>JTBD specialization</th><th>What they actually buy</th></tr></thead>
+<tbody>
+<tr><td>Tier-1/2 white-collar professional, 28-45</td><td>"Stay current, stay promotable; signal intellectual seriousness to peers."</td><td>Economics 101, business history, Wu Jun on tech, leadership courses</td></tr>
+<tr><td>Founder / middle manager</td><td>"Outsource my reading list to someone who reads more than I can."</td><td>Annual subscription bundles, "every book in 30 minutes" (each-week-a-book)</td></tr>
+<tr><td>Parent of school-age child</td><td>"Become the parent who knows things; raise a child who isn't behind."</td><td>Parenting courses, classical Chinese for kids, science explainers</td></tr>
+<tr><td>Civil-service / SOE professional</td><td>"Be seen reading the right things without political risk."</td><td>History, Chinese classics, party-line-safe geopolitics</td></tr>
+<tr><td>Luo Zhenyu fan / pre-existing Luoji Siwei follower</td><td>"Continue the relationship with Luo as my intellectual mentor."</td><td>The New Year speech, Luo's own occasional content, membership card</td></tr>
+</tbody>
+</table>
+
+<p><span class="tag tag-analyst">Analyst view</span> The product that the buyer "fired" was not a competitor app. It was <strong>the unread book on the nightstand</strong> — the Yuval Harari or Daniel Kahneman tome bought at the airport that the buyer would never finish. Dedao's promise was: <em>give us RMB 199, and you will actually finish (audibly, on your commute), and the takeaways will be summarized in a way you can reproduce in conversation</em>. The unit of value sold was not knowledge — it was <strong>completion of a self-improvement intention</strong>.</p>
+
+<p>This re-framing also explains the strategic fragility. Anxiety-driven consumption is high-margin but also extinguishable: if the anxiety abates (or if a new anxiety overrides it), the willingness to pay collapses. We will return to this in section 6.</p>
+
+<h2 id="walkthrough"><span class="num">04</span>Product Walkthrough</h2>
+
+<div class="callout">
+<div class="callout-title">Methodology note</div>
+This walkthrough is reconstructed from App Store descriptions, Zhihu and Sspai user reviews, screenshots in 36Kr / Caixin / Huxiu coverage, and excerpts of the withdrawn 2021 STAR Market prospectus. <strong>No live screenshots were captured for this report</strong>; the app is mainland-only and behind PRC phone-number registration. Treat specific UI labels as <span class="tag tag-likely">Likely</span> rather than verified.
+</div>
+
+<h4>Onboarding</h4>
+<p>The Dedao app opens to a phone-number-only signup (WeChat OAuth as fallback). Newcomers are pushed into one of two on-ramps: <strong>"Listen to a sample"</strong> — typically the first lesson of Xue Zhaofeng's Economics 101, the most-played free preview in the catalog — or a <strong>"Luo Zhenyu's 60 seconds"</strong> audio of the day, anchoring the user to Luo's voice within the first session. The implicit promise of the onboarding is: <em>you are joining a community led by Luo</em>.</p>
+
+<h4>The home feed (今日学习 / Today's Study)</h4>
+<p>Unlike Ximalaya's merchandise-dense home, Dedao's home is austere and prescriptive — closer to a textbook table of contents than to a content marketplace. The top of the screen typically shows the user's <strong>study streak</strong>, current course progress bars, and "today's lessons" — the daily-installment metaphor is core. Below that sit recommended courses, audiobooks, and the "every week a book" (每天听本书) bundle. The aesthetic intentionally borrows from a school-textbook visual register: serif fonts, conservative palette, instructor portraits in the style of academic faculty pages.</p>
+
+<h4>The course unit (课程)</h4>
+<p>The atomic content unit is the <strong>annual course (年度课程)</strong>: roughly 150-250 lessons released daily over a year, each lesson a 10-15 minute audio + a full text transcript + occasional inline images. Cost: <strong>RMB 199/year</strong> per course, near-universally. The fixed price was deliberate — it is the price point of a hardcover business book in China, and it makes the purchase-decision frictionless ("less than two cups of Starbucks").</p>
+
+<p>Each lesson terminates in a <strong>discussion prompt</strong> with student comments, lightly moderated by the instructor's team. The transcript-plus-audio dual form is structurally different from Ximalaya (audio-primary) or Zhihu (text-primary) — Dedao's bet was that the commuter listens but the workshopper re-reads, and both behaviors should be supported in one SKU.</p>
+
+<h4>"Every week a book" (每天听本书)</h4>
+<p>A second monetization spine: a <strong>RMB 365/year</strong> subscription unlocking 30-minute audio summaries of 2,000+ books. This was Dedao's structural answer to <strong>Blinkist</strong>. <span class="tag tag-analyst">Analyst view</span> This product is arguably Dedao's most durable line — the every-week-a-book customer is buying a habit, not a celebrity instructor, so it is less exposed to instructor-dependency decay.</p>
+
+<h4>The annual New Year speech (跨年演讲)</h4>
+<p>Each <strong>December 31</strong>, Luo Zhenyu delivers a <strong>~4-hour solo talk</strong> at a major venue — initially Beijing's National Stadium, then Shanghai Mercedes-Benz Arena — broadcast on Shenzhen Satellite TV in primetime. The format is uncannily similar to Steve Jobs keynotes crossed with TED talks crossed with a CCTV new year gala. From 2015 through 2023 Luo pledged to do this annually for <strong>20 consecutive years</strong>.<sup><a href="#fn5">5</a></sup> The speech is the single most important marketing artifact for Dedao — it both drives signups in January and re-anchors Luo's cultural-merchant status.</p>
+
+<h4>Nielsen's 10 heuristics — applied</h4>
+
+<div class="heuristic"><div class="h-num">1.</div><div><strong>Visibility of system status.</strong> Strong. Lesson progress, streak counters, and "lessons remaining" are visible everywhere; the textbook-progress mental model is reinforced in chrome.</div></div>
+<div class="heuristic"><div class="h-num">2.</div><div><strong>Match between system and the real world.</strong> Excellent — "course," "lesson," "professor" map to user expectations from formal schooling. The deliberate academic register lowers cognitive overhead.</div></div>
+<div class="heuristic"><div class="h-num">3.</div><div><strong>User control and freedom.</strong> Adequate. Playback speed, sleep timer present. Refunds on annual courses are restrictive — purchase-and-regret recovery is weak. <span class="tag tag-analyst">Analyst view</span></div></div>
+<div class="heuristic"><div class="h-num">4.</div><div><strong>Consistency and standards.</strong> Strong. The whole app obeys a single visual grammar (in contrast to Ximalaya's five-products-in-a-trench-coat feel). The cost: lower expressive range.</div></div>
+<div class="heuristic"><div class="h-num">5.</div><div><strong>Error prevention.</strong> Adequate. Purchase confirmations exist; the price point (RMB 199) is low enough that buyer's remorse is rare.</div></div>
+<div class="heuristic"><div class="h-num">6.</div><div><strong>Recognition rather than recall.</strong> Strong — the "today's lesson" surface eliminates the need to navigate.</div></div>
+<div class="heuristic"><div class="h-num">7.</div><div><strong>Flexibility &amp; efficiency.</strong> Moderate. Speed control, transcript jump, note-taking, highlight-and-share-as-image feature ("knowledge cards" 知识卡片) — the last is brilliant viral mechanics, generating WeChat Moments posts.</div></div>
+<div class="heuristic"><div class="h-num">8.</div><div><strong>Aesthetic and minimalist design.</strong> Strong, by Chinese-app standards. Restrained palette, generous whitespace — visibly upmarket vs. competitors. This is part of the brand premium.</div></div>
+<div class="heuristic"><div class="h-num">9.</div><div><strong>Help users recognize, diagnose, recover from errors.</strong> Adequate.</div></div>
+<div class="heuristic"><div class="h-num">10.</div><div><strong>Help and documentation.</strong> Adequate. Live-agent support common; in-app FAQ minimal.</div></div>
+
+<h2 id="right"><span class="num">05</span>What They Got Right</h2>
+
+<h3>Product execution</h3>
+
+<p><strong>The textbook UX register.</strong> By choosing an austere, school-textbook visual grammar in a market full of merchandise-dense feeds, Dedao made the act of opening the app feel <em>edifying</em> rather than <em>consumptive</em>. <span class="tag tag-analyst">Analyst view</span> This is not decoration — it is product strategy. Users pay RMB 199 partly to feel they have purchased intellectual seriousness, and the UI must deliver that feeling on each open.</p>
+
+<p><strong>Audio-plus-transcript duality.</strong> Treating audio and text as co-equal made the lesson useful in two consumption modes (commute and desk), doubling the touchpoints per RMB spent and lifting completion rates relative to audio-only competitors. <span class="tag tag-likely">Likely</span></p>
+
+<p><strong>Knowledge-card share format.</strong> The single-tap "share a knowledge card to WeChat Moments" feature turned every paying user into a free distribution surface, and turned the act of finishing a lesson into a status-signal that pulled in the next buyer. This is the cleanest example in Chinese paid-content of <em>product-led growth via status-signaling</em>.</p>
+
+<p><strong>The annual-course unit.</strong> Forcing courses to be year-long subscriptions did three things at once: (a) it raised LTV per SKU vs episodic purchase; (b) it imposed a completion narrative the user could finish; (c) it gave instructors a known production budget — 250 lessons of 10 minutes — that they could schedule around. Audible and MasterClass did not have this unit.</p>
+
+<h3>Strategic execution</h3>
+
+<p><strong>The celebrity-instructor roster as cornered resource.</strong> Dedao moved early to lock in exclusive multi-year contracts with marquee instructors — <strong>Xue Zhaofeng</strong> (formerly Peking University Law &amp; Economics), <strong>Wan Weigang</strong> (physicist-turned-essayist, US-based), <strong>Wu Jun</strong> (ex-Google, ex-Tencent), <strong>Liu Run</strong> (ex-Microsoft, business consultant), <strong>Xiang Shuai</strong> (CCTV news anchor). Each instructor was effectively a one-person media brand, and Dedao's exclusivity locked them off Ximalaya, Himalaya, and Zhihu. This is a Helmer <em>cornered resource</em> in the strict sense.<sup><a href="#fn2">2</a></sup></p>
+
+<p><strong>The Luo Zhenyu cultural-figure umbrella.</strong> Luo himself was the most valuable cornered resource — the single most-recognizable "knowledge merchant" persona in Mandarin media. The 60-second daily message, the weekly long-form show, the year-end speech, and the book-recommendation list created an unmatched personal-brand surface. <span class="tag tag-analyst">Analyst view</span> Luo's personal-brand value was so high that for 2016-2019, the Luoji Siwei + Dedao operation was effectively a <em>personality business</em> with a SaaS revenue model bolted on.</p>
+
+<p><strong>The New Year speech as cultural artifact.</strong> The <em>跨年演讲</em> achieved what no other Chinese tech founder's product launch has: a primetime simulcast on satellite TV that families watched together on New Year's Eve as part of <em>跨年</em> ritual, sometimes substituting for or accompanying the CCTV gala. It is the most efficient marketing channel for the Dedao app in existence, and Luo himself fronted it solo for four hours.<sup><a href="#fn5">5</a></sup></p>
+
+<p><strong>Pricing discipline.</strong> Standardizing at RMB 199 / course and RMB 365 / annual-book-bundle eliminated SKU sprawl and made the purchase decision instant. This was the opposite of Ximalaya's everything-priced-differently approach.</p>
+
+<p><strong>The high-status book curation business.</strong> Dedao runs an offline bookstore and an aggressive book-curation program (the "Dedao recommendation" sticker) that doubled as a marketing surface and a B2B revenue line into corporate gifting. <span class="tag tag-likely">Likely</span></p>
+
+<h2 id="wrong"><span class="num">06</span>What They Got Wrong or Missed</h2>
+
+<p><strong>The 2021 STAR Market IPO failure.</strong> Dedao filed in 2020 for the Shanghai STAR (Sci-Tech Innovation) Board and withdrew in 2021. Multiple disclosed and inferred issues drove this: (1) <strong>question over whether the company qualified as "sci-tech innovation"</strong> at all — STAR Board is reserved for hard-tech, and Dedao is a media company; (2) <strong>founder-dependency concentration</strong> on Luo Zhenyu, making the firm look like a personality-cult rather than a scalable platform; (3) <strong>revenue concentration on a small number of marquee courses</strong> — if Xue Zhaofeng's Economics 101 churns, a single SKU loss is materially impactful; (4) <strong>regulatory chill</strong> from the late-2021 Xi-era crackdown on private tutoring (双减 policy), which had unclear-but-adjacent implications for paid-knowledge.<sup><a href="#fn3">3</a></sup> <span class="tag tag-analyst">Analyst view</span> The IPO never had a realistic path; the team filed because their cap-table demanded liquidity, not because the company was IPO-shape.</p>
+
+<p><strong>Underestimating how cyclical the paid-knowledge fad was.</strong> The 2016-2018 peak was real; the 2020-2023 decline was also real. By 2022, Xue Zhaofeng's Economics 101 — the flagship — was reportedly losing subscribers and not getting refreshed at the same cadence. <span class="tag tag-likely">Likely</span> Dedao did not visibly hedge against the fad-decay scenario, instead doubling down on instructor exclusives.</p>
+
+<p><strong>Failure to retain Luo Zhenyu's brand health.</strong> Through the late 2010s, intellectual backlash to Luo grew. Critics on Zhihu and Weibo argued his content was <em>奶头乐</em> (pacifier-entertainment for the anxious middle class) — sophisticated-sounding but shallow.<sup><a href="#fn6">6</a></sup> A high-profile 2019 satire of the year-end speech by writer Wang Xiaoshan, and several viral takedowns ("罗振宇骗局" — "the Luo Zhenyu con"), softened the brand. <span class="tag tag-analyst">Analyst view</span> Dedao should have separated the platform brand from Luo's personal brand earlier and more aggressively; by tightly coupling them, they made Luo's reputational arc the company's arc.</p>
+
+<p><strong>The video-content blind spot.</strong> Dedao remained audio-and-text primary while Bilibili, Douyin, and Xiaohongshu were converting "knowledge content" into short and medium video. By the time Dedao launched a video product (得到课堂 / "Dedao Classroom" experiments), Bilibili's <em>知识区</em> (knowledge section) was already the home for the next-generation explainer creator, with no instructor needing Dedao's gatekeeping.</p>
+
+<p><strong>The instructor exit problem.</strong> Several marquee instructors (Wu Jun in particular) reduced their Dedao-exclusivity over time, syndicating across Ximalaya and their own WeChat accounts. <span class="tag tag-analyst">Analyst view</span> Dedao did not give instructors equity or platform governance — replicating the same supplier-not-partner mistake Ximalaya made with Luoji Siwei itself. The irony is acute.</p>
+
+<h4>ERRC grid (Blue Ocean framework, applied to Chinese knowledge media circa 2016)</h4>
+
+<table>
+<thead><tr><th>Action</th><th>Versus traditional publishing &amp; online education (新东方-style)</th></tr></thead>
+<tbody>
+<tr><td><strong>Eliminate</strong></td><td>Long-form book reading commitment; the need to choose what to read; geographic constraint of physical classrooms; instructor credentialing via formal degree</td></tr>
+<tr><td><strong>Reduce</strong></td><td>Course price (RMB 199 vs. tens of thousands for an MBA / executive program); time commitment per session (10-minute audio chunks); friction of starting (no enrollment, no calendar)</td></tr>
+<tr><td><strong>Raise</strong></td><td>Instructor visibility and celebrity status; production polish; completion rates via daily-installment cadence; social shareability of takeaways</td></tr>
+<tr><td><strong>Create</strong></td><td>The annual audio-course SKU; the celebrity-instructor as Dedao's faculty; the year-end-speech as marketing channel; the "knowledge card" share format; the every-week-a-book bundle</td></tr>
+</tbody>
+</table>
+
+<h2 id="blindspots"><span class="num">07</span>Blind Spots</h2>
+
+<p><span class="tag tag-analyst">Analyst view</span> <strong>Status-anxiety demand is non-renewable per cohort.</strong> The 2016-2018 buyer who completed one or two annual courses experienced — by 2019-2020 — that the courses did not in fact deliver promotions or business success. The anxiety did not abate; the <em>belief that Dedao addresses it</em> abated. Dedao did not visibly research this and pivot toward providing actual measurable outcomes (e.g., certifications, employer recognition).</p>
+
+<p><span class="tag tag-analyst">Analyst view</span> <strong>The instructor pool is not deep.</strong> The number of credible, charismatic, sufficiently-broadly-knowledgeable Chinese instructors willing to record 250 daily lessons is small — probably double-digit. Once Xue, Wan, Wu, Liu, and a few others were locked in, the marginal next instructor was materially weaker. The flagship SKUs aged but were not replaced by equal-status new SKUs.</p>
+
+<p><span class="tag tag-analyst">Analyst view</span> <strong>The political-content edge case.</strong> Wan Weigang lives in the US and writes on topics adjacent to US-China cultural and political comparison. Xiang Shuai is a former CCTV anchor with view-bounded commentary. In the post-2021 ideological tightening, the editorial space for a foreign-based instructor narrowed. Dedao does not appear to have built a politically-resilient curriculum.</p>
+
+<p><span class="tag tag-analyst">Analyst view</span> <strong>The LLM threat is existential.</strong> By 2024-2026, a user can ask DeepSeek or Doubao to "explain Daniel Kahneman's Thinking Fast and Slow in 30 minutes of audio" and get a customized result. The very job Dedao monetized — <em>completion of self-improvement intention via expert summarization</em> — is now achievable for free, on demand, customized. This is the single largest unaddressed threat. <span class="tag tag-unknown">Unknown</span> what Dedao's AI roadmap is publicly.</p>
+
+<p><span class="tag tag-analyst">Analyst view</span> <strong>The B2B pivot was never executed at scale.</strong> Dedao Enterprise (得到企业服务) — selling course bundles to corporate L&amp;D departments — should have been the second leg once the consumer fad cooled. Coursera and LinkedIn Learning ran this playbook successfully in the West. Dedao made gestures here but the disclosed scale is small.</p>
+
+<h2 id="tailwinds"><span class="num">08</span>Tailwinds, Luck &amp; Ecosystem Advantages</h2>
+
+<p><strong>WeChat Pay frictionlessness.</strong> The whole paid-knowledge category sat on top of payment infrastructure Dedao did not build. RMB 199 charged on WeChat Pay in one tap was the precondition for the entire SKU.</p>
+
+<p><strong>The 2014-2016 venture-funded media boom.</strong> Capital from <strong>CMC Capital</strong>, <strong>Sequoia China</strong>, <strong>Tencent Investment</strong> and others funded the loss-leader years and the instructor-acquisition arms race.<sup><a href="#fn7">7</a></sup> Without 2014-2018 yuan-fund abundance, the runway to pre-revenue maturation would not have existed.</p>
+
+<p><strong>The pre-Dedao Luoji Siwei brand.</strong> Dedao did not have to build a cold audience. Luo's WeChat following — reportedly 10M+ by 2016 — was the pre-launch warm pool that made the first three months of subscriptions credible.<sup><a href="#fn4">4</a></sup> <span class="tag tag-analyst">Analyst view</span> Luo's pre-existing audience is the single largest inherited asset; remove it and Dedao does not launch with the same momentum.</p>
+
+<p><strong>The cultural moment of "knowledge anxiety."</strong> The convergence of post-WTO catch-up ending, automation discourse arriving in Chinese-language media, and middle-class real-estate stress in 2015-2017 produced an emotional climate Dedao did not create but did monetize.</p>
+
+<p><strong>WeChat Moments as free distribution.</strong> The knowledge-card share format only worked because WeChat Moments existed as an audience-broadcast surface where signalling intellectual seriousness was high-status. Dedao did not build this distribution layer — it inherited it from Tencent's platform decisions.</p>
+
+<p><strong>Competitor self-inflicted wounds.</strong> Fenda (Guokr's celebrity-Q&amp;A) imploded under regulatory pressure in late 2016 over a politically-sensitive answer. Zhihu Live never received the executive focus to scale. Ximalaya treated paid-knowledge as one feature among many. Each of Dedao's competitors made an error that wasn't Dedao's doing.</p>
+
+<h2 id="moats"><span class="num">09</span>Moats &amp; Defensibility</h2>
+
+<p>Using Hamilton Helmer's <em>7 Powers</em> framework:</p>
+
+<table>
+<thead><tr><th>Power</th><th>Applies?</th><th>How</th></tr></thead>
+<tbody>
+<tr><td><strong>Scale economies</strong></td><td>Weak</td><td>Course production cost is per-instructor, not per-user; serving an additional listener is near-zero marginal cost, but content costs do not amortize as steeply as a music catalog because each course has a finite annual audience.</td></tr>
+<tr><td><strong>Network effects</strong></td><td>Weak</td><td>Modest creator-listener two-sided dynamics; lesson-comment communities exist but do not produce strong listener-to-listener value. A new user gets the same product whether 1M or 50M others use Dedao.</td></tr>
+<tr><td><strong>Counter-positioning</strong></td><td>Moderate</td><td>The textbook-style austere bundle is hard for Ximalaya to attack without diluting its mass-market bundle. Hard for Bilibili to attack without changing brand register.</td></tr>
+<tr><td><strong>Switching costs</strong></td><td>Weak-to-Moderate</td><td>Progress-tracking and purchased-course library accumulate but do not bind — a lapsed user can simply not renew next year with no penalty. Annual courses are explicitly one-year commitments.</td></tr>
+<tr><td><strong>Branding</strong></td><td>Strong (early), eroding</td><td>"Dedao listener" was, 2017-2019, a self-applied identity signal among Chinese urban professionals. Brand value derived from Luo Zhenyu's personal brand; as Luo's cultural standing wobbled, so did Dedao's.</td></tr>
+<tr><td><strong>Cornered resource</strong></td><td>Strong (early), declining</td><td>Exclusive instructor contracts with Xue Zhaofeng, Wan Weigang, Wu Jun, Liu Run et al. were genuine cornered resources. Luo himself was the deepest cornered resource. Both have eroded as exclusivity loosened and instructors aged out.</td></tr>
+<tr><td><strong>Process power</strong></td><td>Weak</td><td>The lesson-production process (instructor + writing team + editing studio) is repeatable but not proprietary. No accumulated operational advantage that competitors cannot replicate.</td></tr>
+</tbody>
+</table>
+
+<p><span class="tag tag-analyst">Analyst view</span> Dedao's defensibility was <strong>cornered resource + branding</strong> — exactly Helmer's framing in the meta. The trouble is that both moats decay if the underlying figures (Luo, the marquee instructors) lose cultural standing or simply age. Network effects, scale economies, and switching costs — the moats that <em>compound through usage</em> — were never built. This made Dedao a <em>celebrity business</em>, not a <em>platform business</em>, and celebrity businesses by definition do not become flywheels.</p>
+
+<h2 id="lessons"><span class="num">10</span>Lessons for Builders</h2>
+
+<div class="lesson">
+<div class="lesson-num">Lesson 01</div>
+<div class="lesson-claim">Anxiety-driven willingness to pay is high but non-renewable; design for the post-anxiety customer or face cohort decay.</div>
+<p>Dedao's 2016-2018 buyer paid RMB 199 to defend against falling-behind anxiety. After one or two courses without measurable life improvement, the willingness to pay collapsed — not because the product worsened but because the felt promise was not delivered. Builders selling <em>status</em> or <em>anxiety insurance</em> must either deliver real outcomes (certifications, network access, employment) or accept that each cohort churns out within 24 months.</p>
+</div>
+
+<div class="lesson">
+<div class="lesson-num">Lesson 02</div>
+<div class="lesson-claim">A celebrity founder is a cornered resource that ages — plan the de-coupling before you need it.</div>
+<p>Luo Zhenyu's personal brand carried Dedao through its founding years. The company never visibly distanced the platform from Luo. When the cultural backlash to Luo intensified, the company had no separate brand to retreat to. The right time to brand-separate is at peak, not on the decline.</p>
+</div>
+
+<div class="lesson">
+<div class="lesson-num">Lesson 03</div>
+<div class="lesson-claim">Cornered-resource moats compound only if the resource itself stays competitive — and humans age out faster than catalogs.</div>
+<p>Xue Zhaofeng's Economics 101 was a moat in 2017. By 2022 it was a five-year-old course with diminishing freshness. Unlike a music or IP catalog (which compounds as it grows), an instructor-exclusivity moat decays unless you keep adding new instructors of equal cultural standing — and the pool of such instructors is small.</p>
+</div>
+
+<div class="lesson">
+<div class="lesson-num">Lesson 04</div>
+<div class="lesson-claim">Treat your most valuable creators as partners — equity, governance, multi-year not-just-exclusivity arrangements.</div>
+<p>Dedao's marquee instructors were paid revenue shares but not given equity or platform governance. Several drifted away or syndicated to competitors. The same supplier-not-partner mistake that cost Ximalaya the Luoji Siwei distribution deal cost Dedao retention of its own instructors.</p>
+</div>
+
+<div class="lesson">
+<div class="lesson-num">Lesson 05</div>
+<div class="lesson-claim">A signature annual marketing event can compound into a cultural moat that no ad spend replicates.</div>
+<p>The New Year speech is the single most efficient marketing artifact Dedao built. A four-hour primetime simulcast became a year-end ritual associated with the brand. Builders should ask: <em>what is the once-a-year moment where my brand can become part of cultural ritual?</em> The answer is rarely "more ads."</p>
+</div>
+
+<div class="lesson">
+<div class="lesson-num">Lesson 06</div>
+<div class="lesson-claim">Standardize SKUs and pricing aggressively early — sprawl is the slow death of subscription clarity.</div>
+<p>RMB 199 / annual course and RMB 365 / annual book bundle were strategy, not marketing copy. The legibility of the price made the buy decision instant and the marketing message singular. Competitors with à-la-carte pricing exhausted the buyer's decision budget at exactly the wrong moment.</p>
+</div>
+
+<div class="lesson">
+<div class="lesson-num">Lesson 07</div>
+<div class="lesson-claim">In content media, going public requires a flywheel — not a personality.</div>
+<p>The 2021 STAR Market filing failed because public markets correctly identified Dedao as a personality-led media business, not a scaling-tech platform. If you intend to IPO, build (or buy) network effects, scale economies, or process power <em>before</em> filing — not as a roadmap promise inside the prospectus.</p>
+</div>
+
+<div class="lesson">
+<div class="lesson-num">Lesson 08</div>
+<div class="lesson-claim">When a fad ends, the durable substrate is utility — pivot toward measurable outcomes before the fad ends, not after.</div>
+<p>The paid-knowledge wave was clearly a fad in retrospect. Dedao could have used 2018-2020 — peak revenue — to invest in <em>credentialing, certifications, employer partnerships, B2B distribution</em>, converting status-driven demand into outcome-driven demand. Instead they invested in more celebrity instructors. The window closed before the pivot.</p>
+</div>
+
+<div class="lesson">
+<div class="lesson-num">Lesson 09</div>
+<div class="lesson-claim">LLMs are an extinction-level event for any business whose JTBD is "summarize expert knowledge on demand."</div>
+<p>The exact thing Dedao was paid RMB 199 for — having an expert summarize a book in 30 minutes — is now achievable for free, on demand, and customized to the user, from DeepSeek or Doubao. Builders whose value-add is intermediary summarization must move up the stack (community, certification, live interaction) or accept commoditization.</p>
+</div>
+
+<div class="lesson">
+<div class="lesson-num">Lesson 10</div>
+<div class="lesson-claim">The competitor that kills you is rarely your category competitor.</div>
+<p>Dedao prepared for Ximalaya, Zhihu Live, and Fenda. The actual existential threats were (a) Bilibili's knowledge-zone creator economy, which routed around the gatekeeper model entirely; (b) Douyin's compression of "intellectual content" into 90-second clips; and (c) LLMs as on-demand expert substitutes. None of these competed inside Dedao's category. They competed for the same minutes and the same money under a different format.</p>
+</div>
+
+<footer class="sources">
+<h2>Sources &amp; Notes</h2>
+<ol>
+<li id="fn1">Luoji Siwei / Dedao app launch coverage in 36Kr (36氪) and Huxiu (虎嗅), May 2016. App Store listing for "得到 App" (iOS, mainland China).</li>
+<li id="fn2">Coverage of Xue Zhaofeng's Economics 101 subscriber milestones — 36Kr, Caixin (财新), and Pandaily reporting, 2017-2018. Subscriber-count figures triangulated across press disclosures and the withdrawn 2021 STAR Market prospectus.</li>
+<li id="fn3">Beijing Sci-Tech Innovation Board (STAR Market) filings and withdrawal coverage; Caixin and 21st Century Business Herald (21世纪经济报道), 2020-2021. Also Pandaily, "Why Dedao's IPO Stalled," 2021.</li>
+<li id="fn4">Coverage of Luoji Siwei's WeChat 60-second audio show — "罗辑思维" — origin and growth, in PingWest, 36Kr, and Tencent Tech, 2013-2016. Luo Zhenyu's biography in Wikipedia (zh) and English-language profiles.</li>
+<li id="fn5">Annual coverage of Luo Zhenyu's New Year speech (跨年演讲) on Shenzhen Satellite TV, 2015-2023. Sina Tech, ifeng (凤凰网), and Huxiu critique pieces.</li>
+<li id="fn6">"罗振宇的骗局" (Luo Zhenyu's con) and related critical essays widely circulated on WeChat 2017-2019; Zhihu discussion threads; Wang Xiaoshan's satirical commentary on the New Year speech (2018-2019).</li>
+<li id="fn7">Luoji Siwei / Dedao funding rounds — Series A through D — covered in ITjuzi, Crunchbase, and 36Kr; investor list includes CMC Capital, Sequoia China, Tencent Investment, Zhen Fund (真格基金), and others. Reported peak valuation ~RMB 8B (~USD 1.2B) in 2017.</li>
+<li>"Why Paid Knowledge Cooled in China" — analyses in The Initium (端传媒), KrAsia, and Caixin, 2020-2022, on the post-peak decline of <em>知识付费</em>.</li>
+<li>Comparative reference: MasterClass funding and content disclosures via Crunchbase and press; Blinkist company disclosures and TechCrunch coverage; Coursera S-1 (2021) for paid-learning ARPU normalization.</li>
+<li>Hamilton Helmer, <em>7 Powers: The Foundations of Business Strategy</em>, 2016, for moat framework.</li>
+<li>Jakob Nielsen, "10 Usability Heuristics for User Interface Design" (1994, updated NN/g 2020).</li>
+</ol>
+<p style="margin-top: 24px;"><em>Tags used: <span class="tag tag-likely">Likely</span> = strongly inferred from disclosed data; <span class="tag tag-analyst">Analyst view</span> = interpretive judgment; <span class="tag tag-unknown">Unknown</span> = not publicly disclosed.</em></p>
+</footer>
+
+</div>
+</body>
+</html>
