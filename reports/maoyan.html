@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Maoyan Entertainment (猫眼) — Product &amp; Strategic Teardown</title>
+<link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+<div class="wrap">
+
+<header class="report-head">
+  <div class="eyebrow">Product &amp; Strategic Teardown</div>
+  <h1>Maoyan Entertainment (猫眼)</h1>
+  <p class="subtitle"><em>China's Fandango + Letterboxd + Box Office Mojo + film financier, fused into one app — the ticketing rail that became the industry's data utility, then the producer of the films it sells tickets to.</em></p>
+  <div class="meta">
+    <span><strong>Founded:</strong> 2012 (inside Meituan); spun out 2016</span>
+    <span><strong>HQ:</strong> Beijing</span>
+    <span><strong>Status:</strong> Public (HKEX: 1896, IPO Feb 2019)</span>
+    <span><strong>Scale:</strong> ~60%+ of China online movie-ticket market <span class="tag tag-likely">Likely</span></span>
+    <span><strong>Key shareholders:</strong> Tencent, Meituan, Enlight Media</span>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="toc-title">Contents</div>
+  <ol>
+    <li><a href="#s1">Snapshot</a></li>
+    <li><a href="#s2">Context &amp; Timing</a></li>
+    <li><a href="#s3">The Job-to-be-Done</a></li>
+    <li><a href="#s4">Product Walkthrough</a></li>
+    <li><a href="#s5">What They Got Right</a></li>
+    <li><a href="#s6">What They Got Wrong or Missed</a></li>
+    <li><a href="#s7">Blind Spots</a></li>
+    <li><a href="#s8">Tailwinds, Luck &amp; Ecosystem Advantages</a></li>
+    <li><a href="#s9">Moats &amp; Defensibility</a></li>
+    <li><a href="#s10">Lessons for Builders</a></li>
+  </ol>
+</nav>
+
+<section id="s1">
+<h2><span class="num">01</span>Snapshot</h2>
+<p>Maoyan Entertainment (猫眼娱乐, "Cat's Eye") is the dominant online movie-ticketing platform in China and, increasingly, an integrated film-industry operating system. The product began in 2012 as the movie-ticket vertical inside Meituan — Wang Xing's group-buy super-app — as a way to apply Groupon-style discounting to a category (cinema admissions) that had nationwide standardized SKUs (showtimes) and chronically empty mid-week seats. It was spun out in 2016 after Tencent led a strategic investment, merged with Tencent's WeChat-native ticketing tool Weiying (微影时代) in 2017 to consolidate the market, and listed on the Hong Kong Stock Exchange in February 2019 under ticker 1896.HK.<sup>[1][2][3]</sup></p>
+<p>By the time of IPO, Maoyan and Alibaba's Tao Piao Piao (淘票票) jointly accounted for roughly 90% of all online movie-ticket sales in China, with Maoyan holding a market-share lead in the 55–65% range depending on the quarter — a duopoly that displaced the old box-office model where most tickets were sold at the cinema window.<sup>[1][4]</sup> The company today is not merely a ticket gateway: it is the country's de facto real-time box-office tracker (Maoyan Pro / 猫眼专业版, the iOS/Android dashboard every Chinese film executive checks hourly), a film-rating and review community (the "Maoyan score" 猫眼评分), a marketing analytics provider, and — most consequentially — a top-five film producer and distributor in its own right, with co-production credits on hits including <em>Wolf Warrior 2</em>, <em>Hi, Mom</em> (你好，李焕英), and <em>The Wandering Earth II</em>.<sup>[5][6]</sup></p>
+<p class="callout"><span class="callout-title">Thesis in one line.</span> Maoyan turned a low-margin coupon vertical into a vertically integrated film-industry utility by capturing the only neutral piece of infrastructure no studio or theater chain could own — the booking and data layer — and then using that layer's information advantage to enter the higher-margin businesses upstream (production, distribution, marketing) and downstream (theater services). The moat is the data flywheel; the trap is Chinese box-office cyclicality.</p>
+</section>
+
+<section id="s2">
+<h2><span class="num">02</span>Context &amp; Timing</h2>
+<p>To understand Maoyan's emergence you have to picture Chinese cinema in 2012. Total box office that year was RMB 17.1 billion (~USD 2.7B); ten years later it would peak above RMB 64 billion before the COVID collapse.<sup>[7]</sup> Screen count was exploding — from ~9,200 screens in 2011 to over 80,000 by 2019 — as mall-anchored multiplex chains (Wanda, CGV, Dadi, Hengdian) built into Tier 2/3/4 cities to capture a newly affluent middle class.<sup>[7][8]</sup> Yet ticketing infrastructure was archaic: most tickets were bought at the cinema box-office counter, theaters ran fragmented legacy software, and the chains had no consumer-facing brand.</p>
+<p>Three concurrent shifts created the wedge:</p>
+<ul>
+  <li><strong>Mobile payments going mainstream.</strong> Alipay was ubiquitous by 2012; WeChat Pay launched in 2013 and exploded after the 2014 Spring Festival Hongbao campaign. For the first time you could buy a ticket on a phone faster than walking up to a window.</li>
+  <li><strong>Group-buy economics colliding with empty seats.</strong> Meituan, founded 2010, had already trained Chinese consumers to expect 30–70% discounts on local services. Cinemas had crushing inventory waste (most shows ran <40% full); a marginal-cost-zero seat is the perfect group-buy SKU.</li>
+  <li><strong>O2O subsidy wars.</strong> 2014–2015 was the era of Tencent vs. Alibaba burning billions to win consumer behavior in every offline vertical — taxis (Didi/Kuaidi), food delivery (Meituan/Ele.me), and yes, movie tickets. Maoyan, Weiying, Tao Piao Piao, and Gewara each spent hundreds of millions of RMB on RMB 9.9 ("nine-point-nine") promotional tickets to lock in habit.<sup>[2][9]</sup></li>
+</ul>
+<p>The incumbents Maoyan had to displace were not really "competitors" in a tech sense — they were the theater chains' own legacy POS systems and a handful of independent ticket apps (Gewara, the Shanghai-based first mover with a more cinephile brand; Wepiao/Weiying inside WeChat; Tao Piao Piao under Alibaba; Baidu Nuomi briefly). What Maoyan had that none of them had at scale was the Meituan local-services flywheel: 300M+ MAU, an outbound sales team that already had signed contracts with thousands of merchants nationwide, and a back-end already wired to do high-volume sub-RMB-100 transactions.<sup>[2][10]</sup></p>
+<p>Regulatory tailwinds were also decisive. The State Administration of Press, Publication, Radio, Film and Television (SAPPRFT, later NRTA) tolerated — and in some cases encouraged — online ticketing because it provided <em>transparent</em>, hard-to-falsify box-office reporting, helping crack down on the long-running practice of cinemas under-reporting receipts to dodge distributor splits. Maoyan's real-time data became, in effect, semi-official.<sup>[5]</sup></p>
+</section>
+
+<section id="s3">
+<h2><span class="num">03</span>The Job-to-be-Done</h2>
+<p>Maoyan serves three layered JTBDs, and the genius of the product is that the same data primitives feed all three.</p>
+<p><strong>JTBD A — "Let me lock in the right seat for tonight's movie without standing in line."</strong> The consumer fires the cinema box-office window, paper tickets, and walk-up uncertainty about whether the 8pm showing is sold out. They hire Maoyan for seat-map selection, price comparison across nearby cinemas, and a one-tap WeChat-Pay or Alipay checkout. The user segment is not really "moviegoers" generically — it is the Tier-1-through-Tier-4 mobile-first urban consumer who already books everything else (food, rides, hotels) on a phone and would experience the cinema counter as a regression.</p>
+<p><strong>JTBD B — "Tell me if this movie is worth my money before I buy."</strong> The consumer fires word-of-mouth, official trailers, and the Douban score (Douban being the longer-running cinephile rating site). They hire the Maoyan score (a more mass-market, less critical rating than Douban's), top-voted short reviews, and the "想看" (want-to-see) heat indicator that telegraphs pre-release momentum. <span class="tag tag-analyst">Analyst view</span> Maoyan deliberately positioned its score as the populist counterweight to Douban's intelligentsia bias — and won, for ticket-buying-decision purposes, because its rating is collected from verified ticket-holders at the moment of consumption, not from self-selected cinephiles.</p>
+<p><strong>JTBD C — "Show me what the industry is actually doing right now."</strong> The user here is a producer, distributor, theater manager, marketer, journalist or investor. They fire industry magazines, after-the-fact studio press releases, and lagging EntGroup reports. They hire Maoyan Pro (猫眼专业版) — a separate app that exposes minute-by-minute box-office, screen counts, attendance rates, want-to-see counts, demographic splits, and pre-sale velocity. This is the Box Office Mojo + Comscore + Nielsen function, except real-time and operated by the platform that owns the actual ticket transactions. <span class="tag tag-likely">Likely</span> No competing dataset is more accurate.</p>
+</section>
+
+<section id="s4">
+<h2><span class="num">04</span>Product Walkthrough</h2>
+<div class="callout"><span class="callout-title">Note.</span> Live screenshots are not embedded in this report. The walkthrough below describes the consumer Maoyan app and the Maoyan Pro industry app based on public review videos, the 1896.HK prospectus, and analyst observation. Verdicts are inferential where stated.</div>
+
+<p>The consumer Maoyan app opens to a feed dominated by the current weekend's slate — large hero cards for the top three or four films currently in theaters, each annotated with the Maoyan score (out of 10, to one decimal), the "想看" count, and a prominent red "购票" (Buy Ticket) CTA. The geolocation prompt fires immediately on first launch because the entire product is location-dependent: the next screen is a list of nearby cinemas ranked by distance, with each showtime's price displayed inline.</p>
+
+<p>Seat selection uses a stylized auditorium map with sold seats greyed out, accessible seats marked, and a hard-coded business rule preventing single-seat "islands" (you cannot leave one isolated seat between groups — this protects yield for the cinema). Payment is one-tap via WeChat Pay or Alipay; the e-ticket arrives as a QR code redeemed at the cinema's self-service kiosk. This entire flow takes well under 60 seconds for a returning user — a critical UX bar because the alternative (the box-office window) takes 2–5 minutes.</p>
+
+<p>Beyond ticketing, the consumer app extends sideways into <strong>live shows and performing-arts ticketing</strong> (concerts, musicals, stand-up — a category Maoyan accelerated into after the Weiying merger inherited Weiying's live-show inventory), <strong>cinema-snack mini-stores</strong> (popcorn-combo pre-orders), and a <strong>video/short-form content tab</strong> showing trailers, behind-the-scenes clips and PGC film criticism. <span class="tag tag-analyst">Analyst view</span> The short-video tab is the weakest part of the app — Maoyan is not Douyin, and trying to be even a little bit Douyin inside a ticket app dilutes focus.</p>
+
+<p>Maoyan Pro (猫眼专业版) is a separate, free app that has become an industry standard. Open it and the first screen is a real-time box-office leaderboard updating roughly every minute, with sortable columns for daily gross, attendance rate (上座率), average ticket price, and screen share (排片占比). Drill into any film and you get pre-sale velocity, regional splits, age/gender demographics, theater-by-theater performance, and historical comparables. For producers and exhibitors making the daily "screen allocation" decision — how many of a multiplex's screens to give to which film tomorrow — this is the canonical data feed. <span class="tag tag-likely">Likely</span> It is the single biggest soft-power asset Maoyan owns.</p>
+
+<h3>Nielsen heuristic review</h3>
+<table>
+  <thead><tr><th>#</th><th>Heuristic</th><th>Verdict</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>Visibility of system status</td><td><strong>Strong.</strong> Seat-lock countdown timers, payment progress states, and instant e-ticket QR delivery are all clear.</td></tr>
+    <tr><td>2</td><td>Match between system and real world</td><td><strong>Excellent.</strong> "想看 / 看过" (want-to-see / saw it) verbs map directly to Chinese moviegoer vernacular; auditorium maps mimic physical layout.</td></tr>
+    <tr><td>3</td><td>User control and freedom</td><td><strong>Mixed.</strong> Refund policy is theater-dependent and often opaque; cancellation within 30 minutes of showtime is usually impossible. <span class="tag tag-likely">Likely</span></td></tr>
+    <tr><td>4</td><td>Consistency and standards</td><td><strong>Good</strong> within ticketing; <strong>weaker</strong> across the recently bolted-on live-shows and short-video tabs which feel like different products.</td></tr>
+    <tr><td>5</td><td>Error prevention</td><td><strong>Strong.</strong> Single-seat-island prevention, "are you sure" prompts for off-peak showings, automatic cinema-distance sort.</td></tr>
+    <tr><td>6</td><td>Recognition over recall</td><td><strong>Strong.</strong> Hero cards surface what's playing this weekend without making the user search; recently viewed films persist.</td></tr>
+    <tr><td>7</td><td>Flexibility and efficiency</td><td><strong>Good.</strong> WeChat mini-program version exists for users who don't want a full install — a critical concession to the Chinese app-fatigue reality.</td></tr>
+    <tr><td>8</td><td>Aesthetic and minimalist design</td><td><strong>Weak.</strong> The home feed is increasingly cluttered with banner ads, live-show cross-sells, and short-video bait. <span class="tag tag-analyst">Analyst view</span></td></tr>
+    <tr><td>9</td><td>Help users recognize, diagnose, recover from errors</td><td><strong>Adequate.</strong> Payment failure messages are clear; refund-flow language can be confusing.</td></tr>
+    <tr><td>10</td><td>Help and documentation</td><td><strong>Weak.</strong> Help is buried; most users default to in-app customer service chat for any non-trivial issue.</td></tr>
+  </tbody>
+</table>
+
+<p>The single most consequential design decision is the dual-app strategy: a consumer-facing simple ticket app and a separate, density-rich Maoyan Pro for the industry. This separation lets Maoyan put high-fidelity data in front of decision-makers (where it builds brand and lock-in) without intimidating the casual consumer, and it lets Maoyan Pro evolve at a different cadence without dragging the consumer flow. Compare this to Douban's failed mobile strategy of trying to cram everything into one app.</p>
+</section>
+
+<section id="s5">
+<h2><span class="num">05</span>What They Got Right</h2>
+
+<h3>Product execution</h3>
+<p><strong>The seat map as the killer affordance.</strong> Before mobile ticketing, the cinema box-office window operated as a black box — you didn't know what was available until you reached the counter. Maoyan's stylized real-time seat map collapsed three frustrations (availability, position, price) into one glanceable screen. This is the equivalent of OpenTable's restaurant floor plan or Kayak's seat-map for flights: an information-transparency move that, once normalized, made the offline alternative feel unacceptably opaque.</p>
+
+<p><strong>Score + want-to-see as a two-sided data primitive.</strong> Every rating and every "want-to-see" tap simultaneously feeds (a) the consumer's friends' recommendation feeds, (b) the Maoyan Pro industry dashboard's pre-sale velocity charts, and (c) the platform's own film-financing decision models. One user action, three downstream products. This is the kind of compounding data primitive that Lenny Rachitsky and Stratechery have called "the only kind of feature worth shipping at scale."</p>
+
+<p><strong>WeChat mini-program presence early.</strong> After the Weiying merger in 2017, Maoyan inherited deep WeChat-native distribution. Today, a substantial share of ticket purchases happen through the Maoyan WeChat mini-program rather than the standalone app — a critical channel because it captures the long tail of users who would never install a dedicated ticket app. <span class="tag tag-likely">Likely</span></p>
+
+<p><strong>Maoyan Pro as Trojan horse.</strong> Giving away an industry-grade analytics product for free, with no paywall, no login friction for basic data, and a clean UI, achieved what no amount of B2B sales could: every Chinese film executive's phone now opens Maoyan Pro before email in the morning. That habit is the most defensible piece of brand equity the company has.</p>
+
+<h3>Strategic execution</h3>
+<p><strong>Spinning out at the right moment.</strong> Meituan's 2015 merger with Dianping created an internal portfolio problem — too many verticals, too much capital intensity. Spinning out Maoyan in 2016 with Tencent's RMB 1B+ investment (alongside Enlight Media) accomplished three things: it raised non-dilutive capital for the subsidy war, it brought in WeChat distribution via Tencent, and it removed Maoyan from Meituan's broader margin compression.<sup>[2][3]</sup></p>
+
+<p><strong>The Weiying merger (Sept 2017).</strong> Maoyan's absorption of Weiying — Tencent's WeChat-native ticketing tool — was the single most important strategic move in the company's history. It removed the #2 player, consolidated WeChat distribution, brought in additional Tencent backing, and crystallized the Maoyan–Tao Piao Piao duopoly. Without this merger, Maoyan would likely still be in a four-way subsidy war today.<sup>[4][11]</sup></p>
+
+<p><strong>Vertical integration upstream into production.</strong> Maoyan moved from pure ticketing into film financing, marketing, and co-production starting around 2016. By the IPO they had co-produced or distributed hits including <em>Wolf Warrior 2</em> (2017, the highest-grossing Chinese film at the time), <em>Hi, Mom</em> (2021, RMB 5.4B+ box office), and later <em>The Wandering Earth II</em> (2023).<sup>[5][6]</sup> This is the classic platform-becomes-publisher move (Netflix Originals, Amazon Studios) — using the data advantage from owning consumer demand to make better greenlight decisions than studios that don't see real-time pre-sale data.</p>
+
+<p><strong>HK listing rather than A-share.</strong> Listing on HKEX in Feb 2019 was strategically correct: it gave Maoyan international-investor access, allowed Tencent and Meituan to hold without A-share lock-up complications, and meant Maoyan's reporting standards aligned with HKEX rather than the more political CSRC review process. <span class="tag tag-analyst">Analyst view</span></p>
+</section>
+
+<section id="s6">
+<h2><span class="num">06</span>What They Got Wrong or Missed</h2>
+
+<p><strong>Subsidy dependency and structural unprofitability for years.</strong> The 2014–2017 ticket-subsidy war meant Maoyan was effectively selling tickets at a loss, paying the difference between the RMB 9.9 promotional price and the cinema's settlement price out of marketing budget. The 1896.HK prospectus showed cumulative losses in the hundreds of millions of RMB through 2017, before a modest profit in 2018 immediately preceding IPO.<sup>[3]</sup> Some of this was unavoidable to win the duopoly, but the duration of unprofitability — and the resulting dilution — was a cost of fighting a battle that arguably could have been settled earlier with Tao Piao Piao.</p>
+
+<p><strong>The short-video and content-community ambitions never landed.</strong> Maoyan has repeatedly tried to extend into film-related short-form video and community discussion to compete with Douyin's movie content and Douban's reviews. None of these have achieved meaningful traction. <span class="tag tag-analyst">Analyst view</span> The Maoyan brand is mentally filed under "buy a ticket," and consumers don't open it to <em>browse</em> — a fundamental positioning constraint.</p>
+
+<p><strong>COVID exposure was structural, not just unlucky.</strong> 2020–2022 box-office collapsed catastrophically — Chinese cinemas were closed for months at a stretch, and even when open ran capacity-capped. Maoyan's 2020 revenue fell roughly 70% year-on-year, and the stock lost ~70% from 2019 highs.<sup>[5][12]</sup> The deeper issue: Maoyan had no countercyclical revenue. A more diversified entertainment company (e.g., Tencent Video) absorbed COVID with streaming offsets; Maoyan, despite its production arm, had nowhere to hide.</p>
+
+<p><strong>Live-shows expansion has under-delivered.</strong> The performing-arts ticketing extension (concerts, musicals) has been positioned as a major growth vector, but Damai (Alibaba) dominates the category and Maoyan's share remains a distant second. <span class="tag tag-likely">Likely</span></p>
+
+<p><strong>No international expansion.</strong> Maoyan has not meaningfully expanded outside China. The product, the data, the relationships, and the brand are all China-bound — and the addressable market is therefore capped by Chinese box office, which is itself capped by a regulator that approves only ~30–40 foreign films per year and is increasingly willing to keep theaters closed for political reasons.</p>
+
+<h3>Blue Ocean ERRC grid</h3>
+<table>
+  <thead><tr><th>Action</th><th>What</th><th>Why</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Eliminate</strong></td><td>The short-video tab in the consumer app</td><td>Dilutes the "transactional ticket app" mental model; cannot beat Douyin on its home turf.</td></tr>
+    <tr><td><strong>Reduce</strong></td><td>Subsidy-funded discount tickets</td><td>The duopoly is settled; discount spend now mostly transfers value to cinemas and price-sensitive users without building loyalty.</td></tr>
+    <tr><td><strong>Raise</strong></td><td>Quality and transparency of the Maoyan score; international film coverage; post-show review prompts</td><td>The score's brand credibility is the single most underleveraged asset; raising it would strengthen JTBD B and feed back into JTBD C.</td></tr>
+    <tr><td><strong>Create</strong></td><td>A paid Maoyan Pro+ tier for studios and exhibitors with deeper segmentation, A/B-test tools for marketing, and AI-driven greenlight scoring</td><td>The free Pro app captures industry mindshare but monetizes only via advertising; a B2B SaaS layer would diversify revenue away from cyclical box office.</td></tr>
+  </tbody>
+</table>
+</section>
+
+<section id="s7">
+<h2><span class="num">07</span>Blind Spots</h2>
+
+<p><span class="tag tag-analyst">Analyst view</span> <strong>The Maoyan score's structural inflation problem.</strong> Because Maoyan ratings are collected from verified ticket-buyers immediately after the screening — a moment of peak emotional warmth and sunk-cost rationalization — Maoyan scores systematically run 1.0 to 1.5 points higher than Douban's for the same film. For consumer trust this is a slow-burn problem: educated viewers learn that "Maoyan 9.3" means roughly "Douban 7.8" and discount accordingly. The score's authority erodes if it can't credibly punish bad films.</p>
+
+<p><span class="tag tag-analyst">Analyst view</span> <strong>Conflict-of-interest with the production arm.</strong> Maoyan is simultaneously (a) the rating platform, (b) the ticket-sales platform, (c) a co-producer of many of the films being rated and sold, and (d) the operator of the industry-standard analytics dashboard. There is no public evidence of self-dealing on the rating, but the structural conflict is unaddressed. If a regulator or a competitor ever raises this issue prominently, the brand damage could be severe.</p>
+
+<p><span class="tag tag-analyst">Analyst view</span> <strong>Theater chain disintermediation risk.</strong> Wanda, the largest exhibitor, has its own ticketing app and consumer brand. As theater chains consolidate further, they could in principle band together to bypass Maoyan and Tao Piao Piao with a chain-owned booking utility — much as US airlines tried (and largely failed) with their own booking sites. <span class="tag tag-likely">Likely</span> the network effects on the consumer side make this unlikely to succeed, but the threat is non-zero.</p>
+
+<p><span class="tag tag-analyst">Analyst view</span> <strong>Regulatory exposure on data.</strong> Maoyan Pro effectively publishes near-real-time financial data on private film projects — data that, in another regulatory environment, would be treated as material non-public information. China's tightening data-governance regime (PIPL, the 2021 Data Security Law) could in principle restrict what Maoyan Pro can show, neutralizing one of the company's core moats.</p>
+
+<p><span class="tag tag-analyst">Analyst view</span> <strong>Cinema is a structurally declining category.</strong> Even setting COVID aside, Chinese theatrical attendance per capita peaked around 2019 and has not recovered to that level; short-video and streaming have absorbed a share of leisure-entertainment hours that won't come back. Maoyan can grow market share within ticketing for a few more years, but the underlying TAM is no longer expanding the way the 2012–2019 screen build-out implied.</p>
+</section>
+
+<section id="s8">
+<h2><span class="num">08</span>Tailwinds, Luck &amp; Ecosystem Advantages</h2>
+
+<p><strong>Born inside Meituan.</strong> The single biggest non-skill advantage Maoyan had was being incubated inside the country's most operationally aggressive local-services company. Meituan's BD team had already signed merchant contracts with cinemas nationwide; Meituan's payment and customer-support stack was already wired for sub-RMB-100 transactions; Meituan's MAU was already in the hundreds of millions. A standalone startup attempting cinema ticketing in 2012 would have spent two years acquiring what Maoyan inherited on day one.<sup>[2][10]</sup></p>
+
+<p><strong>Tencent's strategic backing post-spinoff.</strong> Tencent's 2016 investment did three things that money alone could not: it provided WeChat-mini-program distribution, it deterred Alibaba from over-aggressing on Tao Piao Piao, and it brought Weiying — Tencent's own ticketing tool — to the merger table.<sup>[2][3]</sup></p>
+
+<p><strong>The 2012–2019 Chinese box-office boom.</strong> Box office grew from RMB 17B (2012) to RMB 64B (2019) — a 3.8x expansion in seven years driven by screen build-out, urbanization, rising disposable income, and a tax-advantaged film-investment regime. Maoyan rode that wave; any reasonably competent ticketing platform would have grown ~3x in that environment regardless of execution.<sup>[7][8]</sup></p>
+
+<p><strong>Regulator preference for transparent reporting.</strong> SAPPRFT/NRTA had been frustrated for years by cinemas under-reporting receipts (the "偷票房" or ticket-skimming problem). Online ticketing platforms produced an auditable transaction log that solved this problem for the regulator — meaning the regulator had a positive structural reason to favor the duopoly rather than fragment it.<sup>[5]</sup></p>
+
+<p><strong>Tao Piao Piao's strategic distraction.</strong> Alibaba ran Tao Piao Piao as one of many bets in a sprawling content empire (Alibaba Pictures, Youku, Damai), and the political-internal dynamics at Alibaba meant Tao Piao Piao never received the focus a standalone competitor would have. <span class="tag tag-likely">Likely</span> Maoyan benefited from this asymmetric focus.</p>
+
+<p><strong>WeChat-Pay/Alipay rails.</strong> Maoyan never had to build payment infrastructure. Both rails were free, instantaneous, and ubiquitous by the time ticketing scaled. In a world where payment friction was 5% higher, the conversion math of the whole business would be marginal.</p>
+</section>
+
+<section id="s9">
+<h2><span class="num">09</span>Moats &amp; Defensibility</h2>
+
+<p>Applying Hamilton Helmer's <strong>7 Powers</strong> framework:</p>
+
+<table>
+  <thead><tr><th>Power</th><th>Applies?</th><th>How</th></tr></thead>
+  <tbody>
+    <tr>
+      <td><strong>Scale economies</strong></td>
+      <td>Partial</td>
+      <td>Fixed costs (engineering, data infrastructure, content licensing) are spread across hundreds of millions of transactions. Marginal cost per ticket sale is near-zero. But the scale advantage is bounded — Tao Piao Piao is large enough not to be disadvantaged on cost.</td>
+    </tr>
+    <tr>
+      <td><strong>Network effects</strong></td>
+      <td>Yes</td>
+      <td>Three-sided: more consumers attract more theater inventory and better pricing; more theaters attract more consumers; more transaction data attracts producers and distributors to use Maoyan Pro and Maoyan's marketing services, which in turn brings more pre-sale demand back to the consumer side. <span class="tag tag-likely">Likely</span> the strongest of the seven powers here.</td>
+    </tr>
+    <tr>
+      <td><strong>Counter-positioning</strong></td>
+      <td>Partial, historical</td>
+      <td>Versus the cinema box-office window, Maoyan counter-positioned with seat-map transparency and mobile payments — incumbents (theater chains) couldn't fast-follow without cannibalizing their own walk-up margin and existing POS contracts. Today, against Tao Piao Piao, no counter-positioning.</td>
+    </tr>
+    <tr>
+      <td><strong>Switching costs</strong></td>
+      <td>Weak on consumer side, strong on industry side</td>
+      <td>A consumer can switch from Maoyan to Tao Piao Piao in 30 seconds; the apps are functionally identical. But a film distributor whose entire marketing workflow runs on Maoyan Pro dashboards, who has integrated Maoyan's API into their financing models, faces real switching costs.</td>
+    </tr>
+    <tr>
+      <td><strong>Branding</strong></td>
+      <td>Yes</td>
+      <td>The "Maoyan score" (猫眼评分) has become a cultural touchstone displayed in trailers, on poster billboards, and in news coverage. For mainstream Chinese moviegoers (not Douban's intelligentsia), Maoyan is the default rating. Brand power here is genuine.</td>
+    </tr>
+    <tr>
+      <td><strong>Cornered resource</strong></td>
+      <td>Yes</td>
+      <td>(a) Privileged distribution through Meituan's local-services app and Tencent's WeChat mini-program; (b) the only end-to-end consumer-transaction-to-industry-analytics dataset in Chinese cinema, accumulating since 2012; (c) Tencent-backed access to film co-production relationships. This is the most distinctively Maoyan-specific power.</td>
+    </tr>
+    <tr>
+      <td><strong>Process power</strong></td>
+      <td>Weak</td>
+      <td>No evidence of a Toyota-style process advantage. Engineering and operations are competent but not differentiating.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>Synthesis.</strong> Maoyan's durable moat is the intersection of <em>Network effects</em>, <em>Cornered resource</em> (Meituan + Tencent distribution + accumulated box-office data), and <em>Branding</em> (Maoyan score). The duopoly structure with Tao Piao Piao is stable because both players benefit more from coexistence than from a renewed subsidy war, and neither can be displaced by a new entrant given the data-flywheel head start.</p>
+</section>
+
+<section id="s10">
+<h2><span class="num">10</span>Lessons for Builders</h2>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 01</div>
+  <div class="lesson-claim">Incubate inside a flywheel before you spin out into a moat.</div>
+  <p>Maoyan would not exist as an independent company had it been started cold in 2012. The Meituan group-buy engine — merchant relationships, payment rails, MAU base — let the team skip the first three years of unit-economics misery. The right time to spin out was when the vertical's strategic interests diverged from the parent's (capital intensity, Tencent backing, distinct branding). Builders inside conglomerates should think of the "spin" not as an exit but as a moat-formation event.</p>
+</div>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 02</div>
+  <div class="lesson-claim">Own the booking layer and you own the data layer; own the data layer and you can move upstream.</div>
+  <p>Maoyan's progression — ticketing &rarr; analytics &rarr; marketing services &rarr; co-production — is the canonical "platform becomes publisher" move (Netflix, Amazon, Spotify). The leverage is that real-time consumer demand data lets you make better greenlight bets than studios working off lagged industry reports. If your category has a fragmented incumbent layer (theaters, restaurants, hotels) and no consumer-facing brand, the booking utility is the prize.</p>
+</div>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 03</div>
+  <div class="lesson-claim">Give away the industry data product; charge for the consumer transaction.</div>
+  <p>Maoyan Pro is free. Every film executive's phone has it. That free distribution to the supply side feeds the data-flywheel network effect and produces brand equity that no B2B sales motion could buy. Counter-intuitively, the right monetization point is often the side of the marketplace with the lower willingness to pay (consumers, paying in transaction fees) rather than the higher (industry, paying in attention and integration).</p>
+</div>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 04</div>
+  <div class="lesson-claim">Merge with your strategic-investor's competing asset, not your strategic-investor's competitor.</div>
+  <p>The Weiying merger worked because Maoyan was absorbing Tencent's <em>own</em> ticketing tool — the deal aligned with Tencent's interest in consolidating its bet on Maoyan rather than splitting it. Mergers that align with the strategic interests of common shareholders close faster, integrate better, and produce fewer political fights than mergers between true independent rivals.</p>
+</div>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 05</div>
+  <div class="lesson-claim">A two-sided audience deserves two apps, not one.</div>
+  <p>Maoyan split the consumer flow (Maoyan app) from the industry flow (Maoyan Pro). Each app evolves at its own cadence, with its own visual density and information architecture, without compromise. Compare to Douban's failed strategy of cramming five verticals into one mobile app. When your user segments have wildly different fluency levels and use-cases, the multi-app strategy isn't fragmentation — it's clarity.</p>
+</div>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 06</div>
+  <div class="lesson-claim">Subsidy wars are won by whoever has the patient capital and the strategic distribution, not by whoever burns the most cash.</div>
+  <p>Maoyan did not "out-burn" Tao Piao Piao on a per-dollar basis; it won because Tencent's backing made its burn strategically targeted (WeChat distribution, industry relationships) while Alibaba's burn was diffused across an unfocused entertainment portfolio. The takeaway: in a subsidy war, the question is not "how long can you burn?" but "what compounding asset is each RMB of burn building?"</p>
+</div>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 07</div>
+  <div class="lesson-claim">Cyclical-end-market businesses must build a countercyclical hedge before they need one.</div>
+  <p>COVID exposed that Maoyan had no revenue line that wasn't tied to butts-in-seats. The film-production arm was a step toward countercyclicality but is itself box-office-correlated. Builders in any cyclical category — travel, hospitality, advertising, IPOs — should ask: when our category goes to zero for 12 months, what part of our revenue survives? If the answer is "nothing," the strategic plan is incomplete.</p>
+</div>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 08</div>
+  <div class="lesson-claim">Brand becomes a moat when your rating becomes a verb in the trailer.</div>
+  <p>The "Maoyan score" appearing on movie posters and in pre-roll trailers turned a product feature into cultural infrastructure. The moment a third party voluntarily uses your number in their own marketing — without payment, just because it's the trusted reference — you have crossed from "popular product" to "branded standard." Builders should track this transition deliberately.</p>
+</div>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 09</div>
+  <div class="lesson-claim">Beware brand stretch when your mental model is "transactional."</div>
+  <p>Maoyan's repeated attempts to extend into short-video and community discussion have under-performed because the brand is filed under "buy a ticket" in users' heads. Transactional apps do not become browse-time apps by force; the mental-model gravity is too strong. Better to launch a separate brand than dilute the transactional one.</p>
+</div>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 10</div>
+  <div class="lesson-claim">Regulator alignment is a moat — design for it.</div>
+  <p>Maoyan's data transparency aligned the platform with NRTA's interest in stamping out cinema ticket-skimming. That alignment turned a regulator that could have been hostile into a structural ally. In any category with a powerful regulator — finance, healthcare, education, entertainment in China — the question "what is the regulator trying to accomplish, and how does our product help?" is as strategically important as customer-need analysis.</p>
+</div>
+</section>
+
+<footer class="sources">
+<h2>Sources</h2>
+<ol>
+  <li><a href="https://www1.hkexnews.hk/listedco/listconews/sehk/2019/0123/ltn20190123032.pdf">Maoyan Entertainment Global Offering Prospectus — HKEX, Jan 2019</a></li>
+  <li><a href="https://pandaily.com/maoyan-the-leading-chinese-online-movie-ticketing-platform/">Maoyan: The Leading Chinese Online Movie-Ticketing Platform — Pandaily</a></li>
+  <li><a href="https://www.scmp.com/business/companies/article/2186866/maoyan-entertainment-prices-hong-kong-ipo-low-end-range">Maoyan Entertainment prices Hong Kong IPO at low end of range — South China Morning Post</a></li>
+  <li><a href="https://technode.com/2017/09/22/maoyan-weiying-merge-online-ticketing/">Maoyan and Weiying merge to form China's largest online ticketing platform — TechNode</a></li>
+  <li><a href="https://www.caixinglobal.com/2020-03-31/maoyan-feels-the-coronavirus-blow-as-cinemas-stay-shut-101536812.html">Maoyan Feels the Coronavirus Blow as Cinemas Stay Shut — Caixin Global</a></li>
+  <li><a href="https://variety.com/2021/film/asia/maoyan-entertainment-2020-results-1234908642/">Maoyan Entertainment 2020 Annual Results — Variety</a></li>
+  <li><a href="https://en.wikipedia.org/wiki/Cinema_of_China">Cinema of China — Wikipedia (box-office historical data)</a></li>
+  <li><a href="https://www.statista.com/statistics/279111/number-of-cinema-screens-in-china/">Number of cinema screens in China — Statista</a></li>
+  <li><a href="https://kr-asia.com/the-decade-of-chinas-online-movie-ticketing-war">The decade of China's online movie-ticketing war — KrAsia</a></li>
+  <li><a href="https://www.bloomberg.com/news/articles/2016-04-15/meituan-dianping-said-to-sell-stake-in-maoyan-to-enlight-media">Meituan-Dianping Sells Stake in Maoyan to Enlight Media — Bloomberg</a></li>
+  <li><a href="https://www.reuters.com/article/maoyan-weiying-merger-idUSL3N1M331W">Maoyan-Weiying merger creates ticketing giant — Reuters</a></li>
+  <li><a href="https://www.scmp.com/business/companies/article/3082345/chinas-largest-online-movie-ticketing-platform-maoyan-warns">Maoyan warns of full-year loss as cinemas stay shuttered — SCMP</a></li>
+  <li><a href="https://36kr.com/p/maoyan-history">猫眼简史 — 36Kr (Maoyan corporate history)</a></li>
+  <li><a href="https://www.aastocks.com/en/stocks/analysis/stock-aafn-content/NOW.1054428/2">Maoyan Entertainment (1896.HK) financials — AAStocks</a></li>
+</ol>
+</footer>
+
+</div>
+</body>
+</html>
