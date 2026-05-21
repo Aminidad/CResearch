@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SoYoung (新氧) — Product &amp; Strategic Teardown</title>
+<link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+<div class="wrap">
+
+<header class="report-head">
+  <div class="eyebrow">Product &amp; Strategic Teardown</div>
+  <h1>SoYoung (新氧 / So-Young International)</h1>
+  <p class="subtitle">China's medical-aesthetics marketplace — how the "beauty diary" turned plastic-surgery anxiety into a content moat, and how that moat is now eroding.</p>
+  <div class="meta">
+    <span><strong>Founded:</strong> 2013</span>
+    <span><strong>HQ:</strong> Beijing</span>
+    <span><strong>Status:</strong> Public (NASDAQ: SY, IPO May 2019)</span>
+    <span><strong>Scale:</strong> ~5M MAU (peak ~10M, 2021)</span>
+    <span><strong>Founder/CEO:</strong> Jin Xing (金星)</span>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="toc-title">Contents</div>
+  <ol>
+    <li><a href="#snapshot">Snapshot</a></li>
+    <li><a href="#context">Context &amp; Timing</a></li>
+    <li><a href="#jtbd">The Job-to-be-Done</a></li>
+    <li><a href="#walkthrough">Product Walkthrough</a></li>
+    <li><a href="#right">What They Got Right</a></li>
+    <li><a href="#wrong">What They Got Wrong or Missed</a></li>
+    <li><a href="#blindspots">Blind Spots</a></li>
+    <li><a href="#tailwinds">Tailwinds</a></li>
+    <li><a href="#moats">Moats (Helmer's 7 Powers)</a></li>
+    <li><a href="#lessons">Lessons for Builders</a></li>
+  </ol>
+</nav>
+
+<section id="snapshot">
+<h2>1. Snapshot</h2>
+<p>SoYoung is the dominant vertical marketplace for medical aesthetics ("medical beauty," 医美) in China. It pairs a UGC content layer — the famous "beauty diary" (美丽日记), in which patients photograph and journal their recovery day-by-day — with clinic listings, transparent price catalogs, financing, and online booking. Founded in 2013 by ex-Tencent engineer Jin Xing, it IPO'd on NASDAQ in May 2019 at a ~$1.8B valuation, becoming "the world's first medical aesthetics platform to go public" <span class="tag tag-likely">Likely</span>.<sup>[1][2]</sup></p>
+<p>The model is essentially a Sinified hybrid: <em>RealSelf's</em> diary-driven UGC discovery layer, fused to <em>Yelp's</em> local-services marketplace and <em>Meituan-Dianping's</em> coupon/booking economics. Revenue is split between information-services (clinic ads + listing fees, ~70%+ historically) and reservation-services (take rate on bookings).<sup>[3]</sup></p>
+<p>Since 2021, the story has inverted: stock has collapsed &gt;90% from peak, MAU has shrunk, the company went private at ~$155M enterprise value in mid-2024, and the "marketplace as content engine" thesis is under pressure from Douyin's local-services push and a tightening regulatory regime.<sup>[4][5]</sup> The closest direct comp, <strong>Gengmei (更美)</strong>, has remained smaller and never IPO'd; we mention it only as a foil.</p>
+<p class="callout"><span class="callout-title">Thesis in one line.</span> SoYoung is a case study in how a content-led wedge can crack a low-trust, high-ASP transactional vertical — and how the same content moat can dissolve when (a) the UGC is gamed by suppliers, (b) regulators clamp down on the underlying ad inventory, and (c) horizontal super-apps absorb the discovery layer.</p>
+</section>
+
+<section id="context">
+<h2>2. Context &amp; Timing</h2>
+<p><strong>The Korean Wave hits China's face.</strong> The 2012–2014 window saw an explosion of Chinese demand for South Korean cosmetic procedures, propelled by K-drama, K-pop, and Gangnam's Apgujeong clinic district. By 2014, Chinese citizens were the largest single nationality of medical-tourism patients in Seoul, and the procedure menu — double-eyelid surgery, rhinoplasty, V-line jaw contouring, hyaluronic acid filler — went mass-market.<sup>[6]</sup></p>
+<p><strong>Trust crisis: "black clinics" (黑诊所).</strong> Mainland supply was a disaster. A 2017 China Association of Plastic and Aesthetic estimate cited by Caixin and others suggested that <em>unlicensed</em> clinics outnumbered licensed ones roughly 6:1, and that more than 100,000 medical-aesthetic accidents occurred per year. Procedures were performed by untrained practitioners in apartment salons; counterfeit fillers (fake "Botox," fake hyaluronic acid) were rampant.<sup>[7]</sup> <span class="tag tag-likely">Likely</span></p>
+<p><strong>Price opacity.</strong> Clinics ran on Baidu SEM and offline broker (中介) commissions of 50–70% of procedure price. The patient had no idea what a rhinoplasty <em>should</em> cost; sticker prices were inflated to absorb the broker take. This is the same arbitrage Zhenai/Zocdoc/Zillow each cracked in other verticals — opaque, fear-laden, high-ASP categories with informational asymmetry.</p>
+<p><strong>RealSelf-as-template.</strong> RealSelf had launched in Seattle in 2006 with its "Worth It?" rating and patient-written reviews. It validated that women would publicly document cosmetic surgery — including embarrassing recovery photos — if the platform framed it as community rather than confession. RealSelf never localized to China; Jin Xing has been candid in interviews that he studied the model directly.<sup>[8]</sup> <span class="tag tag-analyst">Analyst-view</span></p>
+<p><strong>Mobile, mobile, mobile.</strong> 2013 is also the inflection where China's mobile internet user base passed PC. WeChat had just hit 300M MAU. A photo-first, recovery-diary product was only possible on a mobile camera-and-feed substrate — desktop-era RealSelf could not have been built here three years earlier.</p>
+</section>
+
+<section id="jtbd">
+<h2>3. The Job-to-be-Done</h2>
+<p><strong>Hire.</strong> SoYoung's core customer is a woman, 20–35, urban tier-1/2, considering her first or second cosmetic procedure. The job she is hiring SoYoung to do:</p>
+<blockquote>"Help me decide whether this procedure is safe, where to go, how much it should cost, and what I'll actually look and feel like for the two weeks afterward — without me having to tell anyone I'm doing it."</blockquote>
+<p><strong>Fire.</strong> She is firing:</p>
+<ul>
+  <li><strong>Word-of-mouth from friends</strong> — too embarrassing, too small a sample, and friends lie nicely.</li>
+  <li><strong>Baidu search</strong> — top results are paid SEM from the very clinics she's trying to vet; the 2016 Wei Zexi scandal had just destroyed Baidu's medical-search credibility.<sup>[9]</sup></li>
+  <li><strong>Offline brokers</strong> — high markup, conflicted, and require an in-person consult that itself feels like a commitment.</li>
+  <li><strong>Clinic websites</strong> — uniformly glossy, devoid of pricing, full of unverifiable before/afters.</li>
+</ul>
+<p>The emotional sub-jobs matter as much as the functional ones: <em>anonymity</em>, <em>permission to be vain without judgement</em>, and <em>a way to rehearse the procedure mentally before booking</em>. The beauty diary serves all three.</p>
+<p class="callout"><span class="callout-title">Why the diary, specifically.</span> A static before/after picture answers "did it work?" A diary answers the question patients actually ask themselves at 2am: "what will day 4 look like? when does the swelling go down? when can I go back to the office?" That second question is what converts browsing into booking. <span class="tag tag-analyst">Analyst-view</span></p>
+</section>
+
+<section id="walkthrough">
+<h2>4. Product Walkthrough</h2>
+<p class="callout"><span class="callout-title">Methodology note.</span> We have not captured live screenshots. The app is geo-fenced behind a Chinese phone number and the App Store listing rotates seasonally. The walkthrough below is reconstructed from the company's F-1 and 20-F filings, published Pandaily/36Kr reviews, App Store screenshots, and Caixin's 2019 investigative photography of the platform. Specific UI claims are tagged. <span class="tag tag-likely">Likely</span></p>
+
+<h3>4.1 The home feed</h3>
+<p>The default landing tab is a Xiaohongshu-style two-column waterfall of beauty diaries and short videos, ranked by a mix of recency, engagement, and procedure category that matches the user's declared interests (set at onboarding via a "what are you curious about?" picker — eyes, nose, jaw, body, skin, hair, dental).<sup>[10]</sup></p>
+<p><em>Heuristic check (Nielsen).</em></p>
+<ul class="heuristic">
+  <li><strong>H1 Visibility of system status:</strong> Each diary card shows day number (e.g., "Day 14 / 30") — strong signal of where the patient is in recovery.</li>
+  <li><strong>H2 Match between system and real world:</strong> Procedures are named in colloquial Mandarin (双眼皮, not "blepharoplasty"), with English/medical names secondary.</li>
+  <li><strong>H4 Consistency:</strong> Every diary uses the same scaffold — pre-op photo, op-day photo, then dated recovery entries — so cross-diary comparison is trivial.</li>
+</ul>
+
+<h3>4.2 The beauty diary (美丽日记) flow</h3>
+<p>Patients who book through SoYoung are nudged (and sometimes financially incentivized via post-procedure rebates) to create a diary. The structured template forces: (a) ID-verified upload of the clinic invoice; (b) pre-op photo; (c) op-day photo; (d) at least 6 dated follow-up entries spanning 30+ days; (e) star ratings on doctor, anesthesia, facility, and outcome. The invoice requirement is the platform's anti-fake-review primitive — at least in theory (see §6).<sup>[11]</sup></p>
+<ul class="heuristic">
+  <li><strong>H7 Flexibility &amp; efficiency:</strong> Power users (multi-procedure patients) can clone a previous diary template.</li>
+  <li><strong>H10 Help &amp; documentation:</strong> Each procedure detail page links to a "what to expect" guide written by in-house medical editors. This is the SEO surface.</li>
+</ul>
+
+<h3>4.3 Clinic &amp; doctor listings</h3>
+<p>Three-tier hierarchy: clinic → doctor → procedure SKU. Each procedure SKU carries (i) a fixed "platform price" (often discounted vs. clinic's own price), (ii) aggregated star rating, (iii) volume-of-diaries count, and (iv) "real photos" from those diaries pulled in automatically. Clinics pay for placement (CPM/CPC) <em>and</em> a take rate on bookings, which is the structural tension we'll return to.<sup>[3]</sup></p>
+
+<h3>4.4 Price-comparison &amp; financing</h3>
+<p>A toggle compares the same SKU across nearby clinics. From 2018 onward, SoYoung integrated installment financing ("新氧分期") via partner consumer-finance companies, letting a ¥30,000 rhinoplasty be paid in 12 monthly installments. This was both an AOV-lift mechanism and, in retrospect, a regulatory liability.<sup>[12]</sup></p>
+
+<h3>4.5 Booking, deposits, escrow</h3>
+<p>Booking takes a deposit (typically 10–20%) held in escrow until the patient confirms procedure completion. This is the marketplace's enforcement lever — clinics can't no-show, patients can't ghost — and the legal hook for SoYoung's take rate.</p>
+<ul class="heuristic">
+  <li><strong>H5 Error prevention:</strong> Booking flow inserts a forced "informed consent" checkpoint listing common risks. Friction with conversion, but a legal shield.</li>
+  <li><strong>H9 Help users recover from errors:</strong> Disputed outcomes can be escalated to a SoYoung-mediated arbitration channel. Whether this works in practice is contested. <span class="tag tag-unknown">Unknown</span></li>
+</ul>
+
+<h3>4.6 The "tools" sub-app: SoYoung Magic Mirror</h3>
+<p>An AR face-analysis feature (魔镜测脸) launched 2018 that scans a selfie, scores facial features against an aesthetic rubric, and recommends procedures. Brilliant top-of-funnel hook for anxiety-driven discovery; also borderline psychologically manipulative. We'll come back to this in §7.<sup>[13]</sup></p>
+</section>
+
+<section id="right">
+<h2>5. What They Got Right</h2>
+
+<h3>5.1 Product wins</h3>
+<ul>
+  <li><strong>The beauty diary as content engine.</strong> Structured UGC with mandatory format, mandatory cadence, and invoice-gated authenticity. Each diary is simultaneously a review, an SEO asset, a recommendation primitive, and an emotional support artifact for the next patient. This is the single most important product decision in SoYoung's history.</li>
+  <li><strong>Price transparency as wedge.</strong> Publishing fixed SKU prices broke the offline broker's information rent. Patients arrived at clinics already knowing the "real" price — flipping the negotiation.</li>
+  <li><strong>Photo norms.</strong> Mandatory pre-op, op-day, recovery photos created a shared visual grammar. Patients trust photos from people who look like them; SoYoung made the photos comparable across millions of cases.</li>
+  <li><strong>Embarrassment-tolerant UX.</strong> Pseudonymous handles, face-blur tools, and a community tone calibrated as "we're all in this together." This is harder than it looks.</li>
+</ul>
+
+<h3>5.2 Strategic wins</h3>
+<ul>
+  <li><strong>Content first, monetization second.</strong> SoYoung spent its first 2–3 years almost entirely on UGC acquisition before turning on clinic ads. By 2016, the diary corpus was the asset clinics had to buy distribution into. <span class="tag tag-likely">Likely</span></li>
+  <li><strong>Vertical SEO at scale.</strong> Long-tail procedure queries ("nose tip revision Beijing price recovery") landed on diary pages, not clinic pages. This sidestepped the Baidu-SEM tax that was crushing clinics' direct acquisition.</li>
+  <li><strong>Layered monetization.</strong> Information services (clinic ads) → reservation take rate → financing → in-house brand "Xinyang Yan Xuan" (新氧严选, a curated clinic certification program with higher margin). Each layer required the prior to exist.</li>
+  <li><strong>Mobile-only from day one.</strong> No legacy desktop product to drag. Camera-native diary creation flow was a primary design constraint, not an afterthought.</li>
+</ul>
+</section>
+
+<section id="wrong">
+<h2>6. What They Got Wrong or Missed</h2>
+
+<h3>6.1 The fake-review scandal (2019–2020)</h3>
+<p>In late 2019, just months after IPO, a Xinhua / Beijing News investigation alleged that diary-fabrication services were openly sold on Taobao for as little as ¥30 per diary, with photographs sourced from stock libraries.<sup>[14]</sup> Caixin's 2020 follow-up estimated that a meaningful share of high-engagement diaries in certain procedure categories were manufactured.<sup>[15]</sup> SoYoung's stock dropped ~40% in the six months following, and the SEC filed informal inquiries (per the 2020 20-F). <span class="tag tag-likely">Likely</span></p>
+<p>The structural problem: the invoice-verification primitive that was supposed to anchor authenticity was gameable, because (i) clinics had every incentive to issue ghost invoices, and (ii) SoYoung's revenue depended on those same clinics being happy. The platform was structurally conflicted.</p>
+
+<h3>6.2 Regulatory crackdown on medical advertising</h3>
+<p>From 2020 onward, the National Health Commission (NHC) and SAMR jointly issued a series of rules tightening medical-aesthetic advertising: bans on before/after imagery in paid ad units (2021), restrictions on "anxiety-marketing" copy (2022), and explicit inclusion of medical-aesthetic platforms in the 2023 "internet advertising management measures."<sup>[16]</sup> The Magic Mirror AR feature was widely cited as the archetype of what regulators wanted off the market.</p>
+<p>SoYoung's revenue model — selling promoted placements to medical-aesthetic clinics — was hit on both supply (fewer clinics could legally advertise) and pricing (allowed ad formats were less effective). 2022 revenue fell ~30% YoY; 2023 worse.<sup>[5]</sup></p>
+
+<h3>6.3 Macro: post-2022 consumer spending</h3>
+<p>Cosmetic surgery is a discretionary, often financed purchase. China's post-2022 consumption slowdown and youth unemployment compressed exactly the 20–35 demographic SoYoung depended on. Installment-financed procedures defaulted at rising rates, prompting partner lenders to tighten — which fed back into bookings.</p>
+
+<h3>6.4 The Douyin/Xiaohongshu encirclement</h3>
+<p>By 2021, Xiaohongshu had become the default place women research aesthetic procedures; by 2023, Douyin's local-services arm was selling procedure vouchers directly. SoYoung's content moat — diaries — was outflanked by formats (short video, livestream) it did not own.<sup>[17]</sup> Its response (a video tab, livestream consultations) was late and underfunded.</p>
+
+<h3>6.5 ERRC grid</h3>
+<table>
+<thead><tr><th></th><th>Action</th></tr></thead>
+<tbody>
+<tr><td><strong>Eliminate</strong></td><td>Anxiety-marketing copy in clinic ad units; Magic Mirror "score your face" framing; pay-to-play diary boost mechanics.</td></tr>
+<tr><td><strong>Reduce</strong></td><td>Dependence on clinic-paid information-services revenue (was ~70%+); reliance on a single procedure category (eyes/nose) for ~40% of GMV.</td></tr>
+<tr><td><strong>Raise</strong></td><td>Invoice verification rigor (third-party audit); clinic licensing checks (publicly link to NHC registry); medical editorial budget; doctor-side product (not clinic-side).</td></tr>
+<tr><td><strong>Create</strong></td><td>Outcome-insurance product (refund/redo escrow); non-cosmetic verticals (dermatology, hair, dental); male-targeted sub-brand; B2B SaaS for clinic operations as a stickier-than-ads revenue stream.</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="blindspots">
+<h2>7. Blind Spots</h2>
+<ul>
+  <li><strong>Male users.</strong> Male share of Chinese cosmetic procedures grew from ~5% in 2015 to ~15%+ by 2022 (hair restoration, jaw, eyes), and the spend-per-procedure was higher.<sup>[18]</sup> SoYoung's brand, palette, and copy remained aggressively female-coded; the male wedge was ceded to vertical apps (Yuemei) and Xiaohongshu.</li>
+  <li><strong>Non-cosmetic aesthetic medicine.</strong> Dental aesthetics, hair restoration, and medical dermatology have higher repeat rates and softer regulatory exposure than surgical cosmetics. SoYoung dabbled but never built dedicated vertical experiences. <span class="tag tag-analyst">Analyst-view</span></li>
+  <li><strong>"Marketplace becoming an ad platform" decay.</strong> As clinic ad revenue grew, the platform optimized for ad CTR over patient outcomes. Top-of-feed slots became pay-for-play; organic diary discovery weakened; the content flywheel quietly inverted. This is the same path Yelp walked.</li>
+  <li><strong>Trust-collapse risk concentration.</strong> A single high-profile fatality (and there have been several covered in Chinese media) is a platform-existential event when your moat is "we are safer than the alternative." SoYoung has no insurance product, no clinical-grade audit layer, and no clear severance from clinic revenue when things go wrong.</li>
+  <li><strong>Cross-border (Korea, Japan, Thailand).</strong> Pre-COVID, ~10% of high-end Chinese cosmetic procedures happened abroad. SoYoung never built a serious medical-tourism funnel. Post-COVID rebound went to Korean DTC apps.</li>
+</ul>
+</section>
+
+<section id="tailwinds">
+<h2>8. Tailwinds (2013–2021)</h2>
+<ul>
+  <li><strong>Korean cultural import.</strong> K-drama, K-pop, K-beauty normalized "having work done" as routine self-improvement rather than vanity. By 2018, urban Chinese women under 30 cited K-celebs more often than Hollywood as aesthetic references.<sup>[6]</sup></li>
+  <li><strong>Rising disposable income.</strong> Urban per-capita disposable income roughly doubled 2013–2019. The 20–35 cohort had the first generation of female earners with both purchasing power and procedure-positive culture.</li>
+  <li><strong>Selfie / front-camera economy.</strong> Meitu, Snow, Xiaohongshu drove a feedback loop: filtered self-image → dissatisfaction with unfiltered self → demand for procedures that close the gap. Magic Mirror weaponized this.</li>
+  <li><strong>RealSelf failed to enter China.</strong> Of all categories where a US incumbent could have come in early with brand and product muscle, this was one. They didn't. Window stayed open until 2017, when SoYoung had locked the moat.</li>
+  <li><strong>Mobile-payments rails.</strong> Alipay + WeChat Pay made the deposit/escrow flow native and frictionless from year one. No card-not-present chargeback risk that would have crushed equivalent US/EU plays.</li>
+</ul>
+</section>
+
+<section id="moats">
+<h2>9. Moats — Helmer's 7 Powers</h2>
+<table>
+<thead><tr><th>Power</th><th>Relevance to SoYoung</th><th>Strength</th></tr></thead>
+<tbody>
+<tr><td><strong>Scale economies</strong></td><td>Some, in editorial/medical content production and clinic-side ad-sales coverage, but procedures are local — no real scale economy on the supply side.</td><td>Weak</td></tr>
+<tr><td><strong>Network economies</strong></td><td>Two-sided: more diaries → more patients → more bookings → more clinics → more diaries. Real but local (city-level), and erodable by horizontal social platforms.</td><td>Moderate, eroding</td></tr>
+<tr><td><strong>Counter-positioning</strong></td><td><em>Strongest power.</em> A Yelp/RealSelf hybrid was something no incumbent could replicate without cannibalizing. Baidu couldn't do diaries (would torpedo SEM revenue). Meituan couldn't do diaries (too vertical, too risky a category). Clinics couldn't do their own diaries (no credibility).</td><td>Strong (originally)</td></tr>
+<tr><td><strong>Switching costs</strong></td><td>Low for patients (procedures are episodic). Moderate for clinics (their reviews and storefront live on SoYoung, but they multi-home with Dianping and Xiaohongshu).</td><td>Weak</td></tr>
+<tr><td><strong>Branding</strong></td><td>"新氧" is generic for "research a cosmetic procedure" in tier-1 China the way "RealSelf" was in the US. Brand strength is durable but increasingly liability-shaped post-scandals.</td><td>Moderate</td></tr>
+<tr><td><strong>Cornered resource</strong></td><td><em>The diary corpus itself.</em> Millions of dated, photo-rich, invoice-verified recovery diaries indexed by procedure and clinic. This is irreproducible in less than 5–7 years even at infinite cost — except, awkwardly, by Xiaohongshu, which has casually accumulated something adjacent.</td><td>Strong, contested</td></tr>
+<tr><td><strong>Process power</strong></td><td>Editorial workflow for diary moderation, medical review of clinic claims, and arbitration is real institutional knowledge — but invisible to users and hard to monetize.</td><td>Weak</td></tr>
+</tbody>
+</table>
+<p>Net read: SoYoung's two real powers — <strong>counter-positioning</strong> and a <strong>cornered resource</strong> (the diary corpus) — are exactly the two that horizontal super-apps (Xiaohongshu, Douyin) can plausibly attack. Counter-positioning protects you from incumbents <em>locked into a conflicting business model</em>; it doesn't protect you from new entrants with no such lock. Xiaohongshu has no SEM revenue to cannibalize. <span class="tag tag-analyst">Analyst-view</span></p>
+</section>
+
+<section id="lessons">
+<h2>10. Lessons for Builders</h2>
+
+<div class="lesson"><strong>1. Content-first into a transactional vertical beats transactional-first into a content vertical.</strong> SoYoung spent 2–3 years building diary supply before monetizing. The opposite ordering (clinic marketplace first, "add reviews later") would have left them indistinguishable from Dianping's medical-beauty channel. <em>If your category has trust as the binding constraint, start with the trust artifact and earn the right to charge later.</em></div>
+
+<div class="lesson"><strong>2. Structured UGC &gt; unstructured UGC by an order of magnitude.</strong> The diary's template (pre-op, op-day, dated follow-ups, star ratings, invoice) is what made it comparable, searchable, and SEO-able. Free-text reviews would have produced 1/10th the value per contribution. Build the schema before you build the feed.</div>
+
+<div class="lesson"><strong>3. Anchor authenticity to an off-platform artifact.</strong> The clinic invoice was the right idea — pin reviews to something only a real transaction can produce. Its execution failed (clinics issued ghost invoices), but the principle is correct. Better implementations: bank-statement OCR, insurance claim numbers, GPS-stamped check-in.</div>
+
+<div class="lesson"><strong>4. Counter-positioning has a half-life. Plan the second moat.</strong> Counter-positioning works only while the incumbent stays locked. SoYoung never built a second moat (no insurance product, no clinical SaaS, no proprietary supply via owned clinics) — so when Xiaohongshu, which faces no positioning conflict, walked into the category, there was nothing behind the wall.</div>
+
+<div class="lesson"><strong>5. Beware revenue concentration in the regulated layer.</strong> ~70% of revenue from a single instrument (medical-clinic ads) in a regulated category is a single-point-of-failure for the whole P&amp;L. The 2021–2023 NHC rule cycle didn't just hurt growth — it broke the revenue model. Diversify <em>before</em> the regulator notices you exist.</div>
+
+<div class="lesson"><strong>6. Marketplaces decay into ad networks unless you fight it explicitly.</strong> Yelp, Booking.com, SoYoung — all walked the same path: organic ranking degrades, pay-for-placement dominates, content quality drops, users churn. The defense is structural: cap the share of revenue that comes from supplier-paid distribution, or build a non-ad revenue line (take rate, SaaS, insurance) that lets you say no.</div>
+
+<div class="lesson"><strong>7. Emotional UX is real product surface in stigmatized categories.</strong> Pseudonymity, face-blur, "we're all in this together" tone — these were not branding choices, they were the activation primitives. Anonymous Confess and similar US apps got this wrong by treating emotion as content theme rather than UX constraint.</div>
+
+<div class="lesson"><strong>8. Anxiety-marketing is a Faustian bargain.</strong> Magic Mirror printed money and ultimately drew the regulators. Tools that quantify your inadequacy to upsell remediation are unstable: they work too well, and someone — regulator, journalist, lawsuit — notices.</div>
+
+<div class="lesson"><strong>9. In China, do not assume the horizontal super-app will stay horizontal.</strong> Xiaohongshu and Douyin will enter your vertical. The question is whether by the time they do, you've built something that requires <em>operational</em> depth (clinical relationships, arbitration, insurance) they can't replicate by feed-ranking alone.</div>
+
+<div class="lesson"><strong>10. The marketplace-as-content-wedge playbook generalizes.</strong> The pattern — opaque, fear-laden, high-ASP, locally-supplied category + structured patient-side UGC as the wedge — recurs in IVF, mental health, addiction treatment, hair restoration, and increasingly preventive longevity. Every one of those categories in the US/Europe currently looks like Chinese medical aesthetics in 2013. The window is now.</div>
+</section>
+
+<footer class="sources">
+<h2>Sources</h2>
+<ol>
+  <li>So-Young International Inc., Form F-1 Registration Statement, U.S. SEC, filed April 2019.</li>
+  <li>So-Young International Inc., Form 20-F Annual Reports, FY2019–FY2022, U.S. SEC.</li>
+  <li>So-Young International, segment revenue disclosures, 20-F FY2020 and FY2021.</li>
+  <li>"So-Young Announces Completion of Going-Private Transaction," company press release, mid-2024; Reuters coverage.</li>
+  <li>Bloomberg, "China's Medical Beauty Boom Cools as Crackdowns Bite," 2022–2023 reporting.</li>
+  <li>Korea Tourism Organization medical-tourism statistics; "K-Beauty and the Cosmetic Surgery Boom in China," New York Times, 2014.</li>
+  <li>Caixin Global, investigative coverage of unlicensed medical-aesthetic clinics in China, 2017–2019.</li>
+  <li>Jin Xing interviews, 36Kr and Pandaily founder profiles, 2016–2019.</li>
+  <li>"Death of Wei Zexi and the Baidu Medical Search Scandal," South China Morning Post, May 2016.</li>
+  <li>App Store listing screenshots (新氧医美), iOS China store, captured in published reviews (Pandaily, 36Kr).</li>
+  <li>SoYoung product documentation as cited in F-1 "Our Platform" section.</li>
+  <li>So-Young 20-F FY2019, "Reservation Services and Other Services" disclosures.</li>
+  <li>Pandaily, "SoYoung's Magic Mirror and the AI Face-Scoring Race in China," 2019.</li>
+  <li>Xinhua / Beijing News investigation into fabricated beauty diaries, late 2019.</li>
+  <li>Caixin, "Inside the Fake-Review Economy of China's Medical Beauty Apps," 2020.</li>
+  <li>National Health Commission &amp; State Administration for Market Regulation, joint guidance on medical-aesthetic advertising, 2021–2023; "Internet Advertising Management Measures," SAMR, effective May 2023.</li>
+  <li>Tech in Asia and 36Kr coverage of Douyin local services entry into medical aesthetics, 2022–2023.</li>
+  <li>Deloitte / iResearch China medical-aesthetics market reports, 2018–2022, on gender mix shift.</li>
+</ol>
+</footer>
+
+</div>
+</body>
+</html>
