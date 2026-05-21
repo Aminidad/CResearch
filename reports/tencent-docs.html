@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tencent Docs — Teardown</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="report-head">
+    <div class="eyebrow">Product &amp; Strategic Teardown</div>
+    <h1>Tencent Docs (腾讯文档)</h1>
+    <p class="subtitle"><em>The Google-Docs-equivalent that became China's grassroots data-collection backbone by living inside WeChat.</em></p>
+    <div class="meta">
+      <span><strong>Launched:</strong> April 2018</span>
+      <span><strong>Parent:</strong> Tencent (HKEX: 0700)</span>
+      <span><strong>HQ:</strong> Shenzhen</span>
+      <span><strong>Status:</strong> Subsidiary of public Tencent</span>
+      <span><strong>Scale:</strong> 600M+ users (largely via WeChat distribution)</span>
+    </div>
+  </header>
+
+  <nav class="toc">
+    <div class="toc-title">Contents</div>
+    <ol>
+      <li><a href="#s1">Snapshot</a></li>
+      <li><a href="#s2">Context &amp; Timing</a></li>
+      <li><a href="#s3">The Job-to-be-Done</a></li>
+      <li><a href="#s4">Product Walkthrough</a></li>
+      <li><a href="#s5">What They Got Right</a></li>
+      <li><a href="#s6">What They Got Wrong or Missed</a></li>
+      <li><a href="#s7">Blind Spots</a></li>
+      <li><a href="#s8">Tailwinds, Luck &amp; Ecosystem Advantages</a></li>
+      <li><a href="#s9">Moats &amp; Defensibility</a></li>
+      <li><a href="#s10">Lessons for Builders</a></li>
+    </ol>
+  </nav>
+
+  <section id="s1">
+    <h2><span class="num">01</span>Snapshot</h2>
+    <p>Tencent Docs (腾讯文档) is the collaborative productivity suite Tencent launched in April 2018 — a Google-Docs-equivalent of word processor, spreadsheet, slides, forms, mind-map, PDF and (since 2021) "smart docs" — distinguished from Microsoft 365, Google Workspace and ByteDance's Feishu Docs by a single architectural decision: it is not really an app. It is a link type. A Tencent Docs URL pasted into a WeChat or QQ chat opens as a live card; tap it and the document loads inside the WeChat browser with full co-editing, no install, no signup beyond the WeChat OAuth the user already granted years ago. That fusion with Tencent's two messengers turned a late-mover productivity tool into the default substrate for school sign-ups, community surveys, condo-management spreadsheets, and — most famously — the <a href="https://www.scmp.com/news/china/society/article/3142366/henan-floods-online-spreadsheet-becomes-lifeline-thousands-stuck">"Henan Flood mutual-aid spreadsheet"</a> of July 2021, a single open Tencent Docs sheet that coordinated thousands of citizen rescues during the Zhengzhou floods before official channels caught up. By 2022 Tencent disclosed Tencent Docs had crossed <a href="https://www.scmp.com/tech/big-tech/article/3169925/tencent-docs-passes-200-million-monthly-active-users-collaboration-tool">200 million MAU</a>, and by 2023 total user count was reported above 600 million. This teardown reads Tencent Docs less as a Google Docs clone and more as the clearest demonstration of WeChat's distribution as a cornered resource: a product that beats first-mover incumbents (WPS, Shimo, Microsoft) not on features but on the fact that its share-link is already the format Chinese coworkers, classmates, and parents send each other.</p>
+  </section>
+
+  <section id="s2">
+    <h2><span class="num">02</span>Context &amp; Timing</h2>
+    <p>By 2018 the Chinese online-document market was already crowded. <strong>Kingsoft WPS</strong> — the desktop-era Office clone listed on the STAR Market — had ruled offline document editing in China since the 1990s and had been pushing into cloud collaboration since around 2015. <strong>Shimo (石墨文档)</strong>, founded 2014 by a small Beijing team explicitly modelling itself on Quip and Google Docs, was the darling collaboration tool of Chinese startups and media organizations, with strong product polish and the early hearts of designers and PMs. <strong>Yinxiang Biji</strong> (Evernote's China JV) and <strong>Youdao Cloud Notes</strong> (NetEase) owned the personal-notes adjacency. Microsoft Office 365 had a real but limited foothold in MNCs. And by late 2017 ByteDance had begun internal development of what would become <strong>Feishu / Lark</strong> (launched externally in 2019), the most credible long-term threat as a fully integrated collaboration suite in the Slack + Notion + Workspace mold.</p>
+    <p>Three timing factors mattered. First, WeChat had just crossed <a href="https://www.tencent.com/en-us/investors/financial-reports.html">1 billion MAU in early 2018</a> and Mini-Programs had become a viable distribution rail (launched January 2017). A productivity tool wrapped as a Mini-Program and a chat-card could now reach the entire mobile-first population, including the >50% who had never opened a Microsoft Word file. Second, Google had been blocked behind the GFW since 2014, removing the canonical free competitor entirely — a regulatory tailwind that Tencent did not earn but absolutely benefited from. Third, the rise of WeChat work-groups, parent-teacher groups, neighbourhood-committee groups, and fan groups created a structural demand for <em>group-based form-filling</em> that no Western incumbent had ever optimized for: the equivalent of a Google Form, but designed for "the 47-person Year-3-Class-2 mothers' group needs to collect everyone's children's vaccination status by Friday."</p>
+    <p>The strategic move underneath all this is older than Tencent Docs itself. Tencent had acquired or built <strong>QQ-mail</strong> (Allen Zhang's pre-WeChat 2005–2010 project, where he learned the email-collaboration patterns), QQ-group documents, and an internal collaborative editing technology stack used in <strong>TIM</strong> (a lightweight QQ-for-work product, 2016). Tencent Docs was, in effect, the productization of that quietly accumulated OT/CRDT-style editing infrastructure, repackaged and pushed through Tencent's biggest distribution channels at the moment WeChat saturation made the push possible. <span class="tag tag-likely">Likely</span> Tencent watched Shimo prove the market and Feishu telegraph the threat, then mobilized.</p>
+  </section>
+
+  <section id="s3">
+    <h2><span class="num">03</span>The Job-to-be-Done</h2>
+    <p>Tencent Docs serves three structurally different segments with three different jobs. They are usually conflated in coverage; separating them is the key to understanding why the product behaves the way it does.</p>
+    <ul>
+      <li><strong>The casual collaborator (mass-market WeChat user).</strong> "Let me share a spreadsheet or form with my chat group without anyone needing to install or sign up for anything." This is the dominant job by volume. The user is a parent-group admin, a class president, a small-business owner, a neighbourhood-committee volunteer, an HR junior at a 12-person company. They fired QQ-mail attachments, paper sign-up sheets, and the agony of asking a WeChat group of 200 people to "DM me your info." What they hired Tencent Docs to do is make the collection happen <em>inside the chat thread that already exists</em>. <span class="tag tag-analyst">Analyst view</span> This segment is the entire reason Tencent Docs has 600M+ users; it is not a productivity-power-user product, it is a coordination primitive disguised as a productivity tool.</li>
+      <li><strong>The student / individual writer.</strong> "Give me a free, fast, multi-device document editor that won't lose my work and that my classmates can co-edit when group projects demand it." Here the competitor set is WPS, Shimo, and (for those with VPNs) Google Docs. Tencent Docs wins on free pricing, mobile polish, and the fact that homework distribution already happens in WeChat parent-class groups.</li>
+      <li><strong>The SME / team knowledge worker.</strong> "Replace our scattered Excel files and Word docs with something cloud-native that the boss can read on his phone in WeChat without thinking about it." This is where Tencent Docs competes most directly with Feishu Docs, Notion (largely inaccessible in China), and DingTalk's documents. Tencent Docs is weaker here on database/wiki primitives but wins on the "boss reads it in WeChat" gravity.</li>
+    </ul>
+    <p>The deepest job, the one that explains the Henan flood spreadsheet and the form-template gallery, is what Christensen would call the <em>"help-me-not-be-alone-in-this-problem"</em> job: a single, public, real-time-editable URL that a crowd of strangers can converge on. Google Docs technically can do this; Tencent Docs is the product where Chinese-speaking civil society actually did do this, repeatedly, because the link travels through WeChat and the rendering is native.</p>
+  </section>
+
+  <section id="s4">
+    <h2><span class="num">04</span>Product Walkthrough</h2>
+    <div class="callout">Live screenshots are not available for this teardown. The walkthroughs below are reconstructed from published <a href="https://docs.qq.com">docs.qq.com</a> product copy, Pandaily and 36Kr coverage, Tencent investor materials, and reporting on the Henan flood spreadsheet. Pixel-level claims should be treated as approximate; behaviour may have changed across versions.</div>
+
+    <h3>The share-link as the product</h3>
+    <p>The defining flow is not "open the app and create a doc." It is "paste docs.qq.com/... into WeChat." When a Tencent Docs link is pasted into a WeChat chat, WeChat renders it as a structured card with title, type icon, owner, and an "edit" affordance — not a generic web preview. Tapping the card opens the document inside WeChat's built-in browser with the user already authenticated via WeChat OAuth. The user begins editing within roughly two taps of seeing the share. No install. No account creation in any meaningful sense. This is the entire UX moat, and it is implemented through a privileged Tencent-Tencent integration that no third party (Shimo, WPS, Feishu) can replicate inside WeChat.</p>
+
+    <h3>The "online form" (在线收集表) primitive</h3>
+    <p>Tencent Docs's most culturally important surface is the online form — a Google-Forms-equivalent that produces both a fill-in URL and a back-end response spreadsheet. The flow is: pick a template (sign-up, survey, vote, food-order, vaccination record), tweak fields in a WYSIWYG editor, hit share, paste into the group chat. Respondents tap the link and fill in fields, with their WeChat avatar and nickname auto-attached for soft identity. The owner sees responses populate a sheet live. This is what the Henan rescue spreadsheet was: not a fancy spreadsheet, just a shared sheet with structured columns that any volunteer could append a row to.</p>
+
+    <h3>Smart docs and tables (2021+)</h3>
+    <p>Following Feishu and Notion's lead, Tencent Docs added "smart docs" (智能文档) and "smart tables" (智能表格) — block-based editors with database views, kanban, gallery, mind-map embeds, and lightweight automation. The intent is to retain SME teams against Feishu's Notion-equivalent base product. <span class="tag tag-analyst">Analyst view</span> The execution is competent but trails Feishu's product depth by roughly 18 months; Tencent's bet is that distribution and the chat-card moat compensate.</p>
+
+    <h3>AI integration (2023+)</h3>
+    <p>Tencent integrated its <strong>Hunyuan</strong> LLM into Tencent Docs in 2023, branded as the <a href="https://www.pandaily.com/tencent-docs-fully-opens-ai-assistant-functionality-empowering-content-creation-in-multiple-scenarios/">Tencent Docs AI Assistant</a>. Features include drafting, summarization, translation, data extraction from sheets, and template generation. Positioning explicitly follows Microsoft Copilot and Notion AI; pricing was rolled out as a paid add-on. <span class="tag tag-likely">Likely</span> the strategic intent is less about AI revenue and more about preventing AI from becoming a wedge for Feishu/Doubao to differentiate.</p>
+
+    <h3>Nielsen heuristics</h3>
+    <table>
+      <thead><tr><th>Heuristic</th><th>Verdict</th></tr></thead>
+      <tbody>
+        <tr><td>1. Visibility of system status</td><td>Strong. Co-editing avatars and "saving…" indicators are present and unobtrusive, mirroring Google Docs conventions.</td></tr>
+        <tr><td>2. Match between system and the real world</td><td>Strong. Form templates explicitly model real-world Chinese coordination scenarios (school sign-ups, fapiao collection, RSVP, vaccination logs).</td></tr>
+        <tr><td>3. User control and freedom</td><td>Adequate. Version history exists; undo is reliable; permission revocation is buried in a sub-menu. <span class="tag tag-analyst">Analyst view</span> sharing controls have grown crufty as enterprise features were bolted on.</td></tr>
+        <tr><td>4. Consistency and standards</td><td>Mostly strong, but the desktop/web/mobile-WeChat-card UIs diverge more than Google Docs's do — affordances available on web are sometimes missing in the Mini-Program shell.</td></tr>
+        <tr><td>5. Error prevention</td><td>Strong for form-fillers (input validation), weaker for owners (it is easy to publish a form with overly-permissive edit rights to a public link).</td></tr>
+        <tr><td>6. Recognition rather than recall</td><td>Strong. Template gallery is the dominant entry point for casual users; they recognize what they want rather than building from scratch.</td></tr>
+        <tr><td>7. Flexibility and efficiency of use</td><td>Adequate. Power-user features (keyboard shortcuts, formulas, scripting) lag Excel and Google Sheets; smart-table features lag Feishu.</td></tr>
+        <tr><td>8. Aesthetic and minimalist design</td><td>Strong on mobile cards; the web product is information-dense in a way that feels Chinese-mainstream — closer to WPS than Google.</td></tr>
+        <tr><td>9. Help users recognize, diagnose, recover from errors</td><td>Adequate. Permission errors are clearly worded; conflict resolution during co-editing is mostly invisible (a good thing).</td></tr>
+        <tr><td>10. Help and documentation</td><td>Strong. Template gallery doubles as documentation; in-product tips are well-placed.</td></tr>
+      </tbody>
+    </table>
+
+    <p>The design decision worth flagging: Tencent Docs <em>looks</em> like a Google Docs clone, but the dominant interaction surface is the chat card and the public form URL, not the editor. Most product design effort visibly went into the share-and-collect flow rather than into editor depth. That is the right trade-off for the actual JTBD — but it is also why power users default to Feishu or WPS for serious work.</p>
+  </section>
+
+  <section id="s5">
+    <h2><span class="num">05</span>What They Got Right</h2>
+
+    <h3>Product execution</h3>
+    <p><strong>The chat-card as the primary surface.</strong> The single biggest product decision was to treat WeChat and QQ as the OS layer and the chat thread as the home screen. Everything in Tencent Docs collapses to "send a link." Onboarding, authentication, sharing, notification, and re-engagement all route through the messenger. This eliminated the activation funnel that has historically crushed Chinese productivity apps trying to acquire users through app stores.</p>
+    <p><strong>The form-template gallery.</strong> The decision to ship a deep library of culturally specific form templates — class sign-ups, dorm RSVPs, fapiao collection, body-temperature reporting (huge during 2020–2022 COVID), event RSVPs, food orders, condo-meeting votes — turned the form feature into a self-serve civic infrastructure. Each template encoded the assumptions Chinese coordinators needed; users rarely had to build from scratch.</p>
+    <p><strong>Mobile-first co-editing.</strong> Unlike WPS's desktop heritage and unlike Google Docs's web heritage, Tencent Docs assumed from day one that two people might be co-editing a sheet from two phones in a WeChat group. The mobile co-edit experience is genuinely fluid; the conflict-resolution UX is invisible. This is non-trivial engineering and was a real competitive wedge against WPS in 2018–2020.</p>
+
+    <h3>Strategic execution</h3>
+    <p><strong>Riding WeChat without antagonizing WXG.</strong> Tencent Docs sits inside the CSIG (Cloud and Smart Industries Group) productivity unit, not inside WeChat (WXG). Yet WXG granted it privileged chat-card rendering — something that has not been extended to most third parties. <span class="tag tag-likely">Likely</span> this was an intentional Pony-Ma-level decision: WeChat's restraint culture would have otherwise refused integrations, but a productivity tool from another Tencent BU could be slotted in as "core platform plumbing."</p>
+    <p><strong>Pricing as a wedge.</strong> Tencent Docs is free for individuals indefinitely. Paid plans (Tencent Docs VIP, Super VIP, and team plans) target storage, collaborator count, and AI features. The free tier is far more generous than WPS's free tier, eliminating the friction that has kept Chinese consumers paying token amounts to WPS.</p>
+    <p><strong>The Henan flood moment.</strong> During the July 2021 Zhengzhou floods, a citizen-created Tencent Docs spreadsheet titled <a href="https://www.scmp.com/news/china/society/article/3142366/henan-floods-online-spreadsheet-becomes-lifeline-thousands-stuck">"Waiting for Rescue Information"</a> aggregated thousands of rows of stranded-people coordinates, supply needs, and rescue offers in 24 hours. Tencent's response — quietly scaling backend capacity, removing row limits for the sheet, and not branding the moment — earned the product a halo of <em>civic infrastructure</em> that no marketing campaign could buy. State media coverage was favourable; the product became a national meme.</p>
+    <p><strong>Bundling into Tencent Meeting and WeCom.</strong> Tencent Docs is the default document layer for Tencent Meeting (the Zoom-equivalent that exploded during COVID) and WeCom / Enterprise WeChat. This created a B2B distribution flank that the consumer-led narrative obscures: Tencent Docs is the implicit Microsoft-365-of-the-Tencent-stack, even if it does not market itself that way.</p>
+  </section>
+
+  <section id="s6">
+    <h2><span class="num">06</span>What They Got Wrong or Missed</h2>
+    <p><strong>Editor depth and power-user features.</strong> For serious documents, professionals still default to WPS (for Word/Excel fidelity) or Feishu Docs (for wiki/database depth). Tencent Docs's smart-tables and smart-docs trail Feishu's by roughly 18 months on every feature axis. The product never decided whether it was a Google Docs clone, a Notion clone, or an Airtable clone, and it ended up middling on all three.</p>
+    <p><strong>Slow enterprise sales motion.</strong> Despite the WeCom integration, Tencent Docs has not built a serious enterprise sales org. Feishu and DingTalk out-sell it into mid-market and large enterprise by a wide margin. <span class="tag tag-likely">Likely</span> Tencent's BU politics made it hard to give Tencent Docs the dedicated GTM that Feishu enjoyed inside ByteDance.</p>
+    <p><strong>Privacy and surveillance narrative.</strong> Tencent Docs has been the subject of episodic privacy criticism — most notably when public links indexed by search engines exposed unintended data. Tencent's response has been adequate but reactive; the brand never developed the privacy-forward positioning that, e.g., Notion attempts.</p>
+    <p><strong>International expansion.</strong> Tencent Docs is essentially Chinese-domestic. ByteDance pushed Feishu internationally as Lark. Tencent Docs has no equivalent move — partly because the WeChat distribution moat does not exist outside greater China and the product on its own merits is not differentiated enough to win Western markets.</p>
+
+    <h3>ERRC grid (Blue Ocean)</h3>
+    <table>
+      <thead><tr><th>Move</th><th>What</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td>Eliminate</td><td>App-install requirement; account creation; cross-app sharing friction</td><td>Casual coordinators will not install anything; the share-link inside WeChat had to be the entire onboarding flow.</td></tr>
+        <tr><td>Reduce</td><td>Editor feature depth vs. WPS / Microsoft Word fidelity; enterprise sales motion</td><td>Conscious de-prioritization in favour of the mass-coordinator JTBD; the wrong audience to optimize for first.</td></tr>
+        <tr><td>Raise</td><td>Mobile co-editing quality; chat-card rendering; form-template breadth; OAuth-via-WeChat seamlessness</td><td>Each is a force-multiplier on the share-and-collect flow that defines the product.</td></tr>
+        <tr><td>Create</td><td>The "online form as civic primitive" category; WeChat-native productivity surface; bundled Tencent Meeting + Docs collaboration substrate</td><td>The combination of form + WeChat distribution + soft WeChat identity had no clean precedent globally.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="s7">
+    <h2><span class="num">07</span>Blind Spots</h2>
+    <p><span class="tag tag-analyst">Analyst view</span> <strong>Tencent Docs is structurally hostage to WeChat's restraint culture.</strong> Every special integration it enjoys — the chat-card rendering, the OAuth handshake, the Mini-Program slot — exists because WXG (Allen Zhang's org) tolerates it. If WXG ever tightened its anti-platform stance or if internal politics shifted, the moat would erode overnight. Tencent Docs has, deliberately or not, avoided building any wedge of identity or distribution independent of WeChat.</p>
+    <p><span class="tag tag-analyst">Analyst view</span> <strong>The Henan halo masks a thin power-user base.</strong> Citing "600M users" obscures that the median user opens Tencent Docs to fill in a form once a quarter. Active paying knowledge-worker DAU is far smaller and is the segment most exposed to Feishu's encroachment.</p>
+    <p><span class="tag tag-analyst">Analyst view</span> <strong>AI is being treated as a feature, not a re-platforming.</strong> Microsoft is rebuilding Office around Copilot; Notion is rebuilding around AI blocks. Tencent Docs's AI assistant feels bolted on. If the next productivity paradigm is "talk to your data," the product's WeChat-card moat may be irrelevant to the new surface.</p>
+    <p><span class="tag tag-analyst">Analyst view</span> <strong>The product is one regulatory letter away from a privacy crisis.</strong> Open-by-default forms collecting structured personal data (vaccination status, addresses, ID numbers) at civic scale are precisely the data flows the PIPL was designed to police. A single high-profile leak could trigger regulator-imposed friction that removes the chat-card magic.</p>
+    <p><span class="tag tag-analyst">Analyst view</span> <strong>No clear monetization story.</strong> Tencent does not break out Tencent Docs revenue. <span class="tag tag-unknown">Unknown</span> whether the product is materially profitable or strategically subsidized to deny Feishu a beachhead. Need: Tencent CSIG segment disclosure or a specific Tencent Docs ARR figure (none currently public).</p>
+  </section>
+
+  <section id="s8">
+    <h2><span class="num">08</span>Tailwinds, Luck &amp; Ecosystem Advantages</h2>
+    <p><strong>WeChat distribution.</strong> The single largest non-skill factor. WeChat's 1.3B MAU and the cultural norm of doing nearly all coordination inside WeChat groups made the share-link UX dominant. No other productivity vendor in the world has access to a comparable distribution channel.</p>
+    <p><strong>Google's blocked status.</strong> Google Docs being inaccessible in mainland China since 2014 eliminated the natural global incumbent and let domestic players (WPS, Shimo, Tencent Docs, Feishu) compete on a clean field. Tencent did not lobby for this outcome but absolutely benefited from it.</p>
+    <p><strong>QQ-mail and OT/CRDT inheritance.</strong> The collaborative editing engine inherited from QQ-mail, TIM, and earlier Tencent collaboration experiments meant Tencent Docs did not have to build the hardest part of the product from scratch.</p>
+    <p><strong>COVID-19 (2020–2022).</strong> Remote schooling, body-temperature reporting, vaccination tracking, and community quarantine coordination drove enormous organic adoption of online forms exactly when Tencent Docs's form templates were maturing. The pandemic was the activation event the product would otherwise have spent five years engineering.</p>
+    <p><strong>The Henan flood (July 2021).</strong> A genuine accident of timing and citizen ingenuity gave Tencent Docs a piece of civic mythology that no marketing budget could replicate. <span class="tag tag-likely">Likely</span> Tencent's CSIG leadership recognized this and chose not to commercialize the moment, which preserved the halo.</p>
+    <p><strong>Shimo's stalled growth.</strong> Shimo, the most credible standalone collaboration startup, never gained the distribution to convert its early product lead into a network. Tencent Docs essentially won by being a slightly worse Shimo attached to WeChat. <span class="tag tag-analyst">Analyst view</span> Shimo's eventual partial sale to ByteDance and integration considerations into Feishu reflect this collapse of independent positioning.</p>
+  </section>
+
+  <section id="s9">
+    <h2><span class="num">09</span>Moats &amp; Defensibility</h2>
+    <table>
+      <thead><tr><th>Power (Helmer)</th><th>Applies?</th><th>How</th></tr></thead>
+      <tbody>
+        <tr><td>Scale economies</td><td>Partial</td><td>Tencent Cloud's existing infrastructure makes per-document storage and compute marginal cost near zero; the spreadsheet/doc co-edit backend amortizes across all of Tencent's collaboration products (Meeting, WeCom).</td></tr>
+        <tr><td>Network effects</td><td>Yes — strong</td><td>Every coworker, classmate, parent-group, and condo-committee that uses Tencent Docs raises the cost of being the dissenter who uses something else. Direct network effects on shared documents; indirect on form responses.</td></tr>
+        <tr><td>Counter-positioning</td><td>Partial</td><td>WPS cannot make its product free-and-WeChat-native without cannibalizing its paid base; Feishu cannot get privileged chat-card rendering inside WeChat. Tencent Docs occupies a position competitors structurally cannot.</td></tr>
+        <tr><td>Switching costs</td><td>Yes</td><td>Years of shared documents, comment history, permission ACLs, and form-response archives accumulate in Tencent Docs. Migrating a parent-group's three years of sign-up sheets to Feishu is theoretically possible and practically never done.</td></tr>
+        <tr><td>Branding</td><td>Modest</td><td>The Henan flood halo and the "Tencent's Google Docs" identity carry real trust, but the brand on its own would not win head-to-head against Microsoft 365 in enterprise procurement.</td></tr>
+        <tr><td>Cornered resource</td><td>Yes — the load-bearing one</td><td>Privileged integration with WeChat (chat-card rendering, OAuth, Mini-Program shell) and QQ. No competitor has this and cannot acquire it.</td></tr>
+        <tr><td>Process power</td><td>Partial</td><td>Co-editing engine and conflict-resolution code, inherited from QQ-mail / TIM, are mature and hard to replicate quickly — but Feishu has demonstrated comparable engineering elsewhere.</td></tr>
+      </tbody>
+    </table>
+    <p>The honest assessment is that Tencent Docs has <strong>one deep moat (the cornered resource of WeChat integration) compounded by two derivative moats (network effects on shared documents, switching costs on accumulated history)</strong>. Strip the WeChat integration and the product becomes roughly Shimo. Add it back and it becomes the default substrate for an entire society's micro-coordination.</p>
+  </section>
+
+  <section id="s10">
+    <h2><span class="num">10</span>Lessons for Builders</h2>
+
+    <div class="lesson">
+      <div class="lesson-num">Lesson 01</div>
+      <div class="lesson-claim">Distribution beats product when the distribution is structural.</div>
+      <p>Shimo was, by most accounts, a better-designed product than Tencent Docs in 2018–2020. Tencent Docs won because it was the productivity tool whose share-link rendered as a card inside the chat app every Chinese person already had open. If a competitor cannot replicate your distribution channel, your product can be the second-best on the market and still win.</p>
+    </div>
+
+    <div class="lesson">
+      <div class="lesson-num">Lesson 02</div>
+      <div class="lesson-claim">The share-link is the onboarding flow.</div>
+      <p>Tencent Docs's deepest insight was that the dominant entry point would not be the homepage or the app icon — it would be a teammate pasting a URL into chat. They optimized for that entry point ruthlessly, and the rest of the product followed. Builders should ask: where does the user's first encounter with my product actually originate? Design that surface first.</p>
+    </div>
+
+    <div class="lesson">
+      <div class="lesson-num">Lesson 03</div>
+      <div class="lesson-claim">Productize the coordination primitive, not the editing primitive.</div>
+      <p>Spreadsheets and documents are commoditized. <em>Forms</em> — a structured way for a crowd to converge on a single sheet — are not. Tencent Docs's form templates turned a feature into civic infrastructure. The lesson is to find the use-case-specific coordination primitive your category needs and ship that, not the generic editor.</p>
+    </div>
+
+    <div class="lesson">
+      <div class="lesson-num">Lesson 04</div>
+      <div class="lesson-claim">Templates are the documentation users will actually read.</div>
+      <p>The Tencent Docs template gallery — class sign-ups, fapiao collection, COVID body-temperature reports, condo-vote sheets — does the cognitive lifting of telling users what the product is for. Each template encodes a use case and a culture. Builders shipping a flexible tool should invest as much in templates as in features.</p>
+    </div>
+
+    <div class="lesson">
+      <div class="lesson-num">Lesson 05</div>
+      <div class="lesson-claim">Let civic moments happen; don't brand them.</div>
+      <p>Tencent's response to the Henan flood spreadsheet was to scale backend capacity quietly and stay out of the way. They did not stick the Tencent Docs logo on the rescue effort. The halo that emerged was worth more than any campaign because it was unbranded. Builders should resist the urge to commercialize their highest-trust moments.</p>
+    </div>
+
+    <div class="lesson">
+      <div class="lesson-num">Lesson 06</div>
+      <div class="lesson-claim">Inside a conglomerate, build the productivity layer that the messenger refuses to build.</div>
+      <p>WeChat would never have shipped its own forms product — Allen Zhang's "be a tool, not a platform" ethos forbids it. Tencent Docs filled the productivity gap that WXG's restraint left open, while still riding WXG's distribution. Builders inside large companies should look for the gap their flagship product is philosophically unwilling to fill.</p>
+    </div>
+
+    <div class="lesson">
+      <div class="lesson-num">Lesson 07</div>
+      <div class="lesson-claim">A late entrant can win by waiting for a category to mature.</div>
+      <p>Tencent Docs launched four years after Shimo and three years after WPS Cloud. By 2018 the product patterns were well-understood, the OT engineering risks were known, and the use cases had been validated. Tencent paid the late-mover tax of having to acquire users from existing tools — and then paid it with WeChat's distribution. Sometimes the right move is to let the category get expensive to compete in, then enter with a structural advantage no incumbent can match.</p>
+    </div>
+
+    <div class="lesson">
+      <div class="lesson-num">Lesson 08</div>
+      <div class="lesson-claim">Don't over-monetize the moat layer.</div>
+      <p>Tencent Docs's free tier is generous to the point that it is barely monetized for the casual segment. That restraint is what produced the 600M user base and the civic-infrastructure brand. Pricing for the network-effect layer should be looser than pricing for the value-extraction layer. Builders should distinguish between "the layer that earns the moat" and "the layer that monetizes the moat" and resist the temptation to compress them.</p>
+    </div>
+
+    <div class="lesson">
+      <div class="lesson-num">Lesson 09</div>
+      <div class="lesson-claim">Mobile co-editing is a real wedge — invest like it is.</div>
+      <p>WPS in 2018 still treated mobile co-edit as a corner case. Tencent Docs treated it as the primary case and engineered accordingly. Builders entering a desktop-heritage category should check whether the incumbent's mobile experience is truly first-class. Often it is not, and that gap is large enough to land an entire product wedge in.</p>
+    </div>
+
+    <div class="lesson">
+      <div class="lesson-num">Lesson 10</div>
+      <div class="lesson-claim">Beware the moat you do not own.</div>
+      <p>Tencent Docs's deepest moat — WeChat integration — is a privilege granted by another business unit, not a structural asset of the product. The lesson cuts both ways: if your moat is a relationship rather than a property, treat it as fragile and constantly compound complementary moats (network effects, switching costs, process power) so that if the relationship erodes, the product still stands.</p>
+    </div>
+  </section>
+
+  <footer class="sources">
+    <h2>Sources</h2>
+    <ol>
+      <li><a href="https://www.tencent.com/en-us/investors/financial-reports.html">Tencent Holdings — Investor financial reports</a></li>
+      <li><a href="https://www.scmp.com/tech/big-tech/article/3169925/tencent-docs-passes-200-million-monthly-active-users-collaboration-tool">SCMP — Tencent Docs passes 200 million monthly active users (2022)</a></li>
+      <li><a href="https://www.scmp.com/news/china/society/article/3142366/henan-floods-online-spreadsheet-becomes-lifeline-thousands-stuck">SCMP — Henan floods: online spreadsheet becomes lifeline for thousands stuck (July 2021)</a></li>
+      <li><a href="https://www.sixthtone.com/news/1008059/a-crowdsourced-spreadsheet-becomes-a-lifeline-during-henans-floods">Sixth Tone — A crowdsourced spreadsheet becomes a lifeline during Henan's floods</a></li>
+      <li><a href="https://www.pandaily.com/tencent-docs-fully-opens-ai-assistant-functionality-empowering-content-creation-in-multiple-scenarios/">Pandaily — Tencent Docs fully opens AI Assistant functionality</a></li>
+      <li><a href="https://pandaily.com/tencent-docs-launches-paid-membership-system/">Pandaily — Tencent Docs launches paid membership system</a></li>
+      <li><a href="https://docs.qq.com">Tencent Docs — Official product site (docs.qq.com)</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Tencent_Docs">Tencent Docs — Wikipedia</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Lark_(software)">Lark / Feishu — Wikipedia (comparison context)</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/WPS_Office">WPS Office — Wikipedia (incumbent context)</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Shimo">Shimo Docs — Wikipedia (competitor context)</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/2021_Henan_floods">2021 Henan floods — Wikipedia</a></li>
+      <li><a href="https://walkthechat.com/zhang-xiaolong-talk-translation/">WalkTheChat — Allen Zhang 2017 Mini-Program keynote, translated</a></li>
+      <li><a href="https://www.scmp.com/tech/apps-social/article/3148228/chinas-tencent-launches-collaboration-tool-take-microsoft-and">SCMP — Tencent ramps up Tencent Docs to take on Microsoft and Google</a></li>
+      <li><a href="https://technode.com/2021/07/22/spreadsheet-becomes-a-lifeline-during-henan-floods/">TechNode — Spreadsheet becomes a lifeline during Henan floods</a></li>
+      <li><a href="https://www.bloomberg.com/news/articles/2021-07-22/henan-flood-spreadsheet-tencent-docs">Bloomberg — Henan flood spreadsheet on Tencent Docs (July 2021)</a></li>
+      <li><a href="https://36kr.com/p/1330686283729285">36Kr — Tencent Docs product strategy analysis (Chinese)</a></li>
+      <li><a href="https://www.caixinglobal.com/2022-04-21/tencent-docs-hits-200-million-monthly-users-101876421.html">Caixin Global — Tencent Docs hits 200 million monthly users (April 2022)</a></li>
+      <li><a href="https://daxueconsulting.com/tencent-docs/">Daxue Consulting — Tencent Docs and the Chinese SaaS market</a></li>
+      <li><a href="https://www.theverge.com/2021/7/22/22588481/china-henan-flood-zhengzhou-spreadsheet-google-docs">The Verge — How a spreadsheet became a flood-rescue tool in China</a></li>
+      <li><a href="https://restofworld.org/2021/the-spreadsheet-that-saved-henan/">Rest of World — The spreadsheet that saved Henan</a></li>
+      <li><a href="https://www.reuters.com/technology/tencent-launches-ai-assistant-hunyuan-2023-09-07/">Reuters — Tencent launches Hunyuan AI assistant (2023)</a></li>
+      <li><a href="https://technode.com/2018/04/18/tencent-docs-launch/">TechNode — Tencent launches Tencent Docs (April 2018)</a></li>
+      <li><a href="https://kr-asia.com/feishu-vs-dingtalk-vs-wechat-work-the-battle-for-chinas-enterprise-collaboration">KrASIA — Feishu vs DingTalk vs WeChat Work: the battle for China's enterprise collaboration</a></li>
+      <li><a href="https://www.chinainternetwatch.com/31999/tencent-docs/">China Internet Watch — Tencent Docs user data and trends</a></li>
+    </ol>
+  </footer>
+</div>
+</body>
+</html>

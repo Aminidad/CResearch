@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sogou Input Method — Teardown</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="report-head">
+    <div class="eyebrow">Product &amp; Strategic Teardown</div>
+    <h1>Sogou Input Method (搜狗输入法)</h1>
+    <p class="subtitle"><em>The cloud-trained pinyin keyboard that won the typing layer of the Chinese internet — and then outlived the search engine that built it.</em></p>
+    <div class="meta">
+      <span><strong>Founded:</strong> Launched June 2006 (parent Sogou Inc., 2004)</span>
+      <span><strong>HQ:</strong> Beijing</span>
+      <span><strong>Status:</strong> Wholly owned subsidiary of Tencent (since Sept 2021 take-private; previously NYSE: SOGO)</span>
+      <span><strong>Scale:</strong> ~500M+ MAU; ~70% market share of Chinese third-party input methods</span>
+    </div>
+  </header>
+
+  <nav class="toc">
+    <div class="toc-title">Contents</div>
+    <ol>
+      <li><a href="#s1">Snapshot</a></li>
+      <li><a href="#s2">Context &amp; Timing</a></li>
+      <li><a href="#s3">The Job-to-be-Done</a></li>
+      <li><a href="#s4">Product Walkthrough</a></li>
+      <li><a href="#s5">What They Got Right</a></li>
+      <li><a href="#s6">What They Got Wrong or Missed</a></li>
+      <li><a href="#s7">Blind Spots</a></li>
+      <li><a href="#s8">Tailwinds, Luck &amp; Ecosystem Advantages</a></li>
+      <li><a href="#s9">Moats &amp; Defensibility</a></li>
+      <li><a href="#s10">Lessons for Builders</a></li>
+    </ol>
+  </nav>
+
+  <section id="s1">
+    <h2><span class="num">01</span>Snapshot</h2>
+    <p>Sogou Input Method (搜狗输入法, <em>Sōugǒu Shūrùfǎ</em>) is the dominant Chinese-language soft and hardware keyboard, used by an estimated <a href="https://pandaily.com/tencent-completes-acquisition-of-sogou/">500M+ monthly active users</a> and commanding roughly 70% market share of third-party input methods on Chinese smartphones and PCs. Launched on 5 June 2006 by Sohu's search subsidiary Sogou Inc., it was a defensive side bet that quietly became the most-used Chinese-language consumer product no one outside China has heard of: a typing layer that sits underneath WeChat, Taobao, Weibo, Douyin, and every Chinese-language browser. Its decisive innovation was treating pinyin prediction as a <strong>search problem</strong> — Sogou trained its word lexicon by crawling the live Chinese web and shipping new neologisms (slang, celebrity names, brand names, hot search terms) to user dictionaries within days, while incumbents Microsoft Pinyin and Ziguang shipped a fixed lexicon updated yearly. That single architectural choice destroyed the prior market in roughly three years. Tencent took a strategic stake in 2013, Sogou IPO'd on NYSE in 2017 at a ~US$5B valuation, and in 2021 Tencent paid <a href="https://www.reuters.com/article/idUSL4N2QZ0NI/">~US$3.5B to take Sogou private and fold it in</a>. The search engine has since been deprecated; the input method survived and is now the flagship of Tencent's consumer-AI distribution layer.</p>
+  </section>
+
+  <section id="s2">
+    <h2><span class="num">02</span>Context &amp; Timing</h2>
+    <p>Chinese typing is hard. Mandarin has ~7,000 commonly used hanzi but a QWERTY keyboard with 26 Latin letters; pinyin input maps Latin keystrokes to candidate hanzi, and the system must guess which character (or multi-character word) the user meant. In 2006 the dominant input methods were <strong>Microsoft Pinyin</strong> (bundled with Windows XP/Vista since ~2003, originally from Microsoft Research Asia), <strong>Ziguang Pinyin</strong> (紫光拼音, a popular freeware from Tsinghua Unisplendour), and <strong>QQ Pinyin</strong> (Tencent's belated entry, 2007). All three shipped fixed dictionaries compiled by lexicographers; new words ("囧", "山寨", "给力", or a newly-famous person's name) would appear only in the next yearly release, if at all. For a user who wanted to type "范冰冰" or a freshly viral meme, the system would mis-segment, suggest wrong characters, and require manual character-by-character selection.</p>
+    <p>Sogou Inc. had been spun out of Sohu by Charles Zhang (张朝阳) in 2004 to compete with Baidu in search; it was getting crushed. Wang Xiaochuan (王小川), then a young engineering manager who would become CEO, observed that the search team had a unique asset: a continuously updated crawl of every public Chinese web page, including discussion forums, news sites, and Baidu Tieba. The team could trivially compute, for any string of pinyin syllables, the most likely intended hanzi sequence by counting <em>actual usage frequencies on the live web</em>, refreshed daily. <a href="https://www.36kr.com/p/1721793179649">The first version of Sogou Pinyin shipped on 5 June 2006</a> with a lexicon built from the Sogou crawl rather than from a lexicographer's word list. Within months, users reported that Sogou Pinyin "knew" celebrities, internet slang, technical jargon, and product names that Microsoft Pinyin had never heard of.</p>
+    <p>The timing was almost accidental but devastating. Three macro factors aligned. First, the <strong>UGC-driven Chinese web</strong> (Tieba 2003, Douban 2005, Sina Blogs 2005, Renren 2005) was generating neologisms at an unprecedented rate; whoever owned the freshest lexicon owned the most-correct typing experience. Second, <strong>broadband penetration</strong> had crossed the threshold where a few-MB-per-week cloud-trained dictionary update was tolerable. Third, Microsoft was distracted with Vista's failure and had effectively frozen Microsoft Pinyin development; the team in MSRA had been redeployed. <span class="tag tag-likely">Likely</span> If Microsoft had shipped a comparable web-trained pinyin in 2007 with Vista, Sogou would not have had the runway.</p>
+    <p>The 2008–2010 period locked in Sogou's lead. Sogou shipped a <strong>thesaurus marketplace</strong> (细胞词库, "cell dictionaries") where users could download specialty vocabulary packs — medical terminology, World of Warcraft item names, Cantonese place names, classical poetry — uploaded by other users. Microsoft and Ziguang had no equivalent. Then mobile happened. Sogou shipped an Android keyboard in 2009 and an iOS keyboard in 2014 (the first iOS release that allowed third-party keyboards, iOS 8); by the time the mobile-first generation came online, Sogou was already the default. Tencent's 2013 strategic investment (~US$448M for 36.5%) brought distribution through QQ and the discontinuation of the underperforming QQ Pinyin, which was merged into Sogou. Baidu Input Method, launched in 2010, never closed the gap.</p>
+  </section>
+
+  <section id="s3">
+    <h2><span class="num">03</span>The Job-to-be-Done</h2>
+    <p>The Chinese-language typist on a non-Chinese-designed keyboard fires the system input method to hire a faster one. But "faster" hides several distinct jobs that Sogou has accreted across two decades:</p>
+    <ul>
+      <li><strong>Type Chinese without thinking about characters (2006–present).</strong> The foundational job. Given a stream of pinyin syllables (or a partial abbreviation like "wxlm" for "我喜欢你"), the system should produce the intended hanzi sentence as the top candidate ≥95% of the time. Microsoft Pinyin in 2006 was at maybe ~70%; Sogou at launch was already meaningfully better and got asymptotically better as its crawl-trained lexicon grew. The "fired" alternative is the literal cognitive effort of disambiguating character-by-character.</li>
+      <li><strong>Keep up with internet culture without reading a dictionary (2006–present).</strong> Chinese internet slang mutates monthly. A user who wants to type "yyds" (永远的神, "eternal god"), "绝绝子", "破防", or a newly viral celebrity's name within a week of its emergence is firing the lexicographer-curated input method and hiring the web-crawl-trained one. This is the job Sogou solved that no incumbent could match without rebuilding their pipeline.</li>
+      <li><strong>Type in my dialect or specialty domain (2007–present).</strong> The thesaurus ecosystem — &gt;30,000 user-uploaded specialty dictionaries — covers Cantonese, Shanghainese, Sichuanese pinyin, medical and legal jargon, game-specific vocab (LoL champions, Honor of Kings heroes), anime/二次元 character names, and so on. A Cantonese-speaking doctor in Guangzhou can install three packs and type both in their dialect and at work.</li>
+      <li><strong>Type by voice, especially in dialect (2014–present).</strong> Sogou's voice-to-text engine supports Mandarin plus <a href="https://pandaily.com/sogou-launches-multilingual-input-2-0/">Cantonese, Sichuanese, Henanese, Shanghainese, English, Japanese, and live-translation</a>. The job: "I am driving / cooking / walking / lazy / illiterate-in-pinyin-but-fluent-in-speech — let me speak my message." For older users in tier-3 cities and rural China, this is often the <em>primary</em> input modality.</li>
+      <li><strong>Translate, OCR, calculate, search without leaving the chat box (2017–present).</strong> The keyboard hosts mini-apps: paste an image to OCR it; type "翻译 [text]" to translate inline; type "=2+2" for a calculator; search the web from inside the keyboard's bar. The job is to <em>avoid app-switching during conversation</em>.</li>
+      <li><strong>Launch and share mini-programs mid-conversation (2019–present).</strong> Sogou's "智慧汪仔" / mini-program tray lets a user invoke a movie-ticket bookmark, a weather card, a couplet generator, or a Tencent Docs link from inside the keyboard without leaving WeChat. <span class="tag tag-analyst">Analyst view</span> This is the most ambitious reframing of "input method" any keyboard has attempted — the keyboard as an <em>app launcher</em>.</li>
+      <li><strong>AI-assisted writing (2023–present).</strong> Sogou (rebranded internally as part of Tencent's Hunyuan stack) ships an "AI助手" / "妙问" surface that ghostwrites replies, summarizes, polishes formal letters, and writes social-media copy. The job: "I know what I want to say emotionally, but I want it phrased better." This puts Sogou in direct competition with Doubao Keyboard (Bytedance), Baidu's Wenxin Keyboard, and Gboard's Smart Compose, but with the largest installed base.</li>
+    </ul>
+    <p><span class="tag tag-analyst">Analyst view</span> The deepest job and the one most under-appreciated by Western observers is the <em>second</em>: <strong>cultural currency</strong>. To type a meme is to participate in it. A keyboard that lags the meme cycle by six months has lost the under-25 demographic forever. Sogou's web crawl is, in effect, a real-time index of Chinese internet vernacular, and the keyboard is the rendering surface. This is qualitatively different from typing in English, where the lexicon is comparatively stable.</p>
+  </section>
+
+  <section id="s4">
+    <h2><span class="num">04</span>Product Walkthrough</h2>
+    <div class="callout"><strong>Limitation:</strong> live screenshots are not available for this teardown. Descriptions below are reconstructed from published Sogou Input Method documentation, app-store listings, Pandaily and 36Kr reviews, the Sogou F-1 prospectus (2017), and the author's familiarity with the product across versions 6.x–11.x mobile and 9.x–14.x PC. Pixel-level claims should be treated as approximate; the product ships fortnightly updates and surfaces vary by OEM partner.</div>
+
+    <h3>Onboarding</h3>
+    <p>On Android, Sogou is shipped pre-installed on Xiaomi, OPPO, Vivo, Honor, and most non-Huawei OEMs as the default keyboard (Huawei ships its own "天天" engine). First-launch onboarding is minimal: choose pinyin vs Wubi vs handwriting vs stroke; choose 9-key (T9) vs 26-key (full QWERTY) layout; opt in (default-on) to cloud prediction and personalized lexicon sync; sign in with WeChat, QQ, or phone to sync custom vocab and emoji across devices. The system asks for accessibility permissions to overlay keyboard-launched mini-programs. <span class="tag tag-analyst">Analyst view</span> The permissions ask is non-trivial — Sogou's keyboard sees every keystroke a user types, including passwords, in every app on the phone. The 2017 Citizen Lab study and the 2024 Citizen Lab follow-up flagged plaintext key-transmission in some configurations, an issue Sogou has since patched.</p>
+
+    <h3>The primary typing flow</h3>
+    <p>User types pinyin syllables; the system shows a horizontal candidate bar above the keyboard with the top 3–5 hanzi/word predictions, refreshable left-right. The first candidate is correct ~95% of the time for fluent users. Predictive next-word completion fills the rest. Long-pressing a candidate reveals symbol/emoji variants, English-Chinese bilingual completion, and a tooltip explanation for obscure characters. The pinyin parser handles abbreviations ("zg" → 中国), partial sequences, fuzzy pinyin (zh/z, sh/s, n/l confusions common in southern accents), and English-Chinese code-switching mid-sentence without an explicit toggle.</p>
+
+    <h3>Cloud prediction</h3>
+    <p>By default, the keyboard sends pinyin sequences to Sogou's servers for top-N candidate retrieval, falling back to local lexicon if offline. The cloud lexicon ships <a href="https://shurufa.sogou.com/">daily updates of trending words derived from the Sogou search index and from sister-product Weixin Search</a>. A power user can switch this off; doing so degrades neologism recognition substantially. The cloud prediction surface is the <em>moat</em>: a forked Sogou shipped offline is not competitive.</p>
+
+    <h3>Thesaurus marketplace (细胞词库)</h3>
+    <p>An in-keyboard browser lists tens of thousands of user-uploaded specialty dictionaries categorized by domain: 游戏, 医学, 法律, 二次元, 方言, 计算机, 古诗词. Installing a pack adds 1k–500k entries to the local lexicon and re-ranks predictions accordingly. <a href="https://pinyin.sogou.com/dict/">The thesaurus repo</a> is itself a UGC platform — anyone can upload a dict; popular ones are reviewed and featured. <span class="tag tag-analyst">Analyst view</span> This is a true two-sided network effect that Microsoft, Apple, and Google's keyboards have never built.</p>
+
+    <h3>Voice-to-text</h3>
+    <p>A microphone button on the keyboard streams audio to Sogou's ASR servers; transcription appears in real time. The engine handles seven Chinese dialects plus English, and can simultaneously translate (e.g. user speaks Mandarin, types English to a counterparty) — a feature Sogou demoed live at the Bo'ao Forum 2018 with then-CEO Wang Xiaochuan's "AI consecutive interpretation" stunt. Accuracy on Mandarin is roughly comparable to iFlytek; on Cantonese, Sogou has been the practical leader for years.</p>
+
+    <h3>OCR, translation, calculator, search</h3>
+    <p>A "+" or "工具" tray exposes utility surfaces: camera OCR (snap a textbook page to extract text), inline translation (Chinese ↔ 14 languages), calculator, unit conversion, and a search bar that surfaces Weixin Search results in-line above the candidate bar without leaving the host app.</p>
+
+    <h3>Mini-program ecosystem</h3>
+    <p>From ~2019 onward, Sogou ships an in-keyboard mini-program tray ("汪仔助手") that hosts third-party apps — movie tickets, weather, food delivery, Tencent Docs, couplet generator, AI image generator. The user can launch a mini-program, copy its output into the chat, and dismiss without ever leaving the host app. This is structurally similar to WeChat mini-programs but launched <em>from inside the keyboard</em>, a positioning unique to Sogou.</p>
+
+    <h3>AI assistant (2023–)</h3>
+    <p>The current build exposes "AI助手 / 妙问" — a Hunyuan-backed LLM surface that rewrites drafts, suggests replies in chat, polishes formal language ("写一段道歉信"), and generates short copy. It is positioned as a Chinese answer to Gboard's Smart Compose, Doubao Keyboard, and Apple Intelligence's Writing Tools.</p>
+
+    <h3>Nielsen's 10 usability heuristics — verdicts</h3>
+    <ol>
+      <li><strong>Visibility of system status:</strong> Strong. The candidate bar updates per keystroke; cloud-prediction state is indicated by a subtle dot; voice transcription shows live audio waveform. <em>Verdict: pass.</em></li>
+      <li><strong>Match between system and real world:</strong> Strong, with cultural specificity (9-key T9 layout mirrors feature-phone Nokia muscle memory; handwriting pad for older users; stroke input for users who forgot pinyin). <em>Verdict: pass.</em></li>
+      <li><strong>User control and freedom:</strong> Strong — granular toggles for cloud prediction, sync, voice, mini-programs, ad surfaces. <em>Verdict: pass.</em></li>
+      <li><strong>Consistency and standards:</strong> Internally consistent across mobile/PC/Mac; externally divergent from iOS/Android system-keyboard conventions. <em>Verdict: partial.</em></li>
+      <li><strong>Error prevention:</strong> Excellent for typing (fuzzy pinyin tolerates common confusions); weaker for privacy — the default opt-in cloud sync surfaces keystrokes to servers without much explicit framing. <em>Verdict: partial.</em></li>
+      <li><strong>Recognition rather than recall:</strong> Strong — recent words pinned, MRU emoji, frequently-used contacts surfaced for "@" replies. <em>Verdict: pass.</em></li>
+      <li><strong>Flexibility and efficiency of use:</strong> Excellent. Power users can switch shuangpin schemes (双拼: Microsoft, NaturalCode, Xiaohe), build custom shortcuts, import dictionaries, use Wubi or stroke. <em>Verdict: pass.</em></li>
+      <li><strong>Aesthetic and minimalist design:</strong> <strong>Failing</strong>. The default keyboard surfaces a lot — ad banner above candidate bar, mini-program tray, voice button, OCR, translation, AI assistant, sticker picker. Skins range from minimal to gaudy. <em>Verdict: intentional fail in pursuit of monetization.</em></li>
+      <li><strong>Help users recognize, diagnose, recover from errors:</strong> Adequate. Misrecognized voice transcription can be tapped to edit; mispredicted candidates can be corrected and the system learns. <em>Verdict: pass.</em></li>
+      <li><strong>Help and documentation:</strong> Extensive — in-keyboard tutorials for shuangpin, handwriting, voice; sprawling help.shurufa.sogou.com. <em>Verdict: pass.</em></li>
+    </ol>
+  </section>
+
+  <section id="s5">
+    <h2><span class="num">05</span>What They Got Right</h2>
+
+    <h3>Product execution</h3>
+    <p><strong>Reframe pinyin prediction as a search problem.</strong> The single decision in 2006 to train the lexicon on the live Sogou web crawl rather than on a curated word list was the wedge. Microsoft Pinyin's team had similar NLP talent but no access to fresh web data and no organizational permission to build a daily-refreshing cloud lexicon. <a href="https://www.36kr.com/p/1721793179649">Wang Xiaochuan reportedly framed the project internally as "search-engine teams should be best positioned to build pinyin IME"</a> — and was correct.</p>
+    <p><strong>Ship the thesaurus marketplace.</strong> The 2008 launch of 细胞词库 turned a closed lexicon into a UGC platform. It both expanded coverage at zero marginal cost to Sogou and built a structural switching cost: a user who has installed 14 specialty dictionaries is not going to migrate to Baidu Input.</p>
+    <p><strong>Dialect voice input as a real product, not a demo.</strong> Sogou treated Cantonese and Sichuanese ASR as first-class products, not novelty toggles. For tens of millions of older and southern users, this is the difference between a keyboard they can use and one they cannot.</p>
+    <p><strong>Maintain shuangpin and Wubi as first-class inputs.</strong> Power users — programmers, writers, professionals who type all day — prefer shuangpin (two-letter-per-syllable). Microsoft Pinyin dropped focus on these; Sogou kept them, retaining the high-LTV professional segment.</p>
+    <p><strong>Keyboard as platform, not feature.</strong> The 2019 mini-program-in-keyboard move was a genuine product reframing. Most keyboard teams optimize the candidate bar; Sogou treated the keyboard as a launcher.</p>
+
+    <h3>Strategic execution</h3>
+    <p><strong>Free, forever, no ads in the typing flow itself.</strong> For the first decade, the product was monetized indirectly (via search-traffic referral, navigation page, etc.) — never via degrading the typing experience. This bought enough trust to win default-keyboard slots on OEM phones.</p>
+    <p><strong>Win OEM pre-installation deals.</strong> By 2012 Sogou was the default on most non-Apple Android handsets in China; this lock-in survived the iOS-third-party-keyboard transition because users on iOS had to actively install something, and "Sogou" was the keyboard they already used on their old Android phone.</p>
+    <p><strong>Accept Tencent's investment in 2013 and merger of QQ Pinyin.</strong> Sogou could have remained an independent unit of Sohu; by accepting <a href="https://techcrunch.com/2013/09/16/tencent-takes-36-5-stake-in-sogou-for-448m-to-grow-its-search-business/">Tencent's $448M for 36.5% in September 2013</a> and absorbing QQ Pinyin's user base, it eliminated its largest domestic competitor and inherited distribution through QQ — a deal worth far more than the cash. <span class="tag tag-likely">Likely</span> without this deal, QQ Pinyin would have caught up by 2015 given Tencent's distribution.</p>
+    <p><strong>NYSE IPO in November 2017.</strong> Sogou IPO'd at <a href="https://www.reuters.com/article/idUSKBN1D90DW/">$13/share for a ~US$5B valuation</a>, raising ~$585M. The capital funded the AI/voice push and the early mini-program platform. The IPO also gave Tencent a liquid stake to later use as the basis for the take-private.</p>
+    <p><strong>Survive the search-engine war by being not-the-search-engine.</strong> Sogou Search lost decisively to Baidu through the 2010s. The Tencent take-private in 2021 closed Sogou Search and Sogou Maps; the input method was the asset Tencent actually wanted. <span class="tag tag-analyst">Analyst view</span> This is unusual — a side product outliving the flagship by being more strategically valuable than the original mission.</p>
+    <p><strong>Position as Tencent's AI distribution endpoint, 2023–.</strong> With ~500M MAU and the deepest typing-behavior dataset in the Chinese language, Sogou is now the natural surface for Tencent's Hunyuan LLM to reach end users. This is the most under-priced asset Tencent acquired in 2021.</p>
+  </section>
+
+  <section id="s6">
+    <h2><span class="num">06</span>What They Got Wrong or Missed</h2>
+    <p><strong>Privacy and security.</strong> The 2017 <a href="https://citizenlab.ca/">Citizen Lab</a> report and 2024 follow-up identified that Sogou Input Method on certain Android configurations transmitted keystrokes with weak or absent encryption; researchers demonstrated MITM extraction. Tencent has patched specific findings but the architectural reality remains: a cloud-prediction keyboard sees plaintext keystrokes from every app, and users have limited insight into what is sent and retained. For Western audiences this would be product-killing; in the Chinese context it has been merely a periodic press headache.</p>
+    <p><strong>UI bloat / ad surfaces.</strong> The default Android keyboard now surfaces a candidate-bar ad, a sticker tray, a mini-program tray, a voice button, an OCR button, a translate button, an AI assistant button, and an emoji picker. This is the inverse of a minimal keyboard. <span class="tag tag-likely">Likely</span> the UI bloat is the deliberate consequence of monetization KPIs from the Tencent business unit; the product team would prefer less clutter.</p>
+    <p><strong>International expansion.</strong> Sogou had a clear shot at being the global Chinese-typing keyboard for the 50M-strong overseas Chinese diaspora, plus Japanese (kana → kanji is structurally similar) and Korean. They shipped a Sogou English keyboard but never made the international push. Gboard now owns this.</p>
+    <p><strong>Hardware integration.</strong> Sogou shipped a couple of AI-translator hardware SKUs (Sogou Travel Translator, Sogou AI Recorder) in 2018–2019 that were modestly successful but never strategic. <span class="tag tag-analyst">Analyst view</span> The window to be the "keyboard hardware" company (the way Dyson is the fan company) closed when smartphone OEMs absorbed all input modalities.</p>
+    <p><strong>Search engine.</strong> Sogou Search lost the war to Baidu through the 2010s despite the input method's distribution. <a href="https://pandaily.com/tencent-completes-acquisition-of-sogou/">Tencent shut down Sogou Search after the 2021 take-private</a>. The lesson: distribution from a keyboard does not automatically convert to a search-engine moat — search has its own quality, indexing, and crawl-frequency demands.</p>
+
+    <h3>ERRC grid (Blue Ocean)</h3>
+    <table>
+      <thead><tr><th>Action</th><th>What Sogou should have done (or did)</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Eliminate</strong></td><td>Candidate-bar ads and the search-bar promo surface inside the keyboard. These erode the typing experience for a few RMB of CPM and accumulate user resentment over years.</td></tr>
+        <tr><td><strong>Reduce</strong></td><td>Default-on cloud prediction without prominent disclosure. A clearer privacy-mode selector at first launch would have neutralized most Citizen Lab criticism.</td></tr>
+        <tr><td><strong>Raise</strong></td><td>Dialect coverage and dialect ASR quality, especially for under-served regional speech (Hakka, Min, Wu sub-dialects). This is a genuine Sogou edge and could be widened further.</td></tr>
+        <tr><td><strong>Create</strong></td><td>A first-class developer SDK for the keyboard mini-program platform with revenue share, so third parties build apps with Sogou as the launcher. The current mini-program tray is partner-curated; opening it would create a network effect comparable to WeChat mini-programs.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="s7">
+    <h2><span class="num">07</span>Blind Spots</h2>
+    <p><span class="tag tag-analyst">Analyst view</span> <strong>The keyboard is the most powerful AI distribution surface in China and is being under-leveraged.</strong> Every Chinese WeChat message, every Weibo post, every search query passes through the keyboard. A keyboard-native LLM surface that ghostwrites, suggests, and translates in-context would be more useful and more habituating than any standalone chatbot. Sogou has launched 妙问 but it is still positioned as a feature; positioning it as <em>the</em> Tencent AI surface — co-equal with Yuanbao — would be more correct.</p>
+    <p><span class="tag tag-analyst">Analyst view</span> <strong>The under-15 generation is migrating to voice and stickers, not typing.</strong> Sogou's product surface is still oriented around pinyin. A keyboard-native sticker generator, AI emoji creator, and voice-first composition flow would be the natural defense; the current product treats stickers as a side tab.</p>
+    <p><span class="tag tag-analyst">Analyst view</span> <strong>The dataset is the asset that no one has properly capitalized.</strong> Sogou has the largest sample of Chinese-language typing behaviour in existence — pinyin sequences, mid-sentence corrections, what users abandon vs commit. This is the ideal training corpus for a Chinese-language LLM's instruction-following layer. It is unclear (publicly) whether Tencent's Hunyuan team has access to this or whether internal politics keep it siloed.</p>
+    <p><span class="tag tag-analyst">Analyst view</span> <strong>Regulatory risk on keystroke logging is rising.</strong> The PRC's 2021 PIPL and ongoing scrutiny of plaintext-data flows will eventually force Sogou into an end-to-end-encrypted on-device prediction mode for high-trust apps (banking, government). The product team should be building this preemptively, not reactively.</p>
+    <p><span class="tag tag-analyst">Analyst view</span> <strong>Bytedance's Doubao Keyboard is the credible attacker.</strong> Bytedance has the user-content moat (Douyin captions, Toutiao headlines) and the AI investment. For the first time since 2010, Sogou faces a competitor with comparable corpus assets and superior AI talent density. Sogou's defense will need to be a Tencent-level integration — WeChat-as-default-host — that Doubao cannot match.</p>
+  </section>
+
+  <section id="s8">
+    <h2><span class="num">08</span>Tailwinds, Luck &amp; Ecosystem Advantages</h2>
+    <p><strong>Microsoft's strategic distraction.</strong> Microsoft Pinyin had the team, the OS distribution, and a four-year head start. The Vista failure, the MSRA reorgs, and Microsoft's broader retreat from consumer software in China gave Sogou the opening. If Microsoft had defended pinyin the way Google defends Gboard, Sogou's window closes.</p>
+    <p><strong>UGC-driven Chinese web boom 2003–2010.</strong> Tieba, blogs, Renren, Douban produced a torrent of neologisms that made Sogou's web-crawl approach exponentially more valuable than it would have been in a more stable lexical environment. <span class="tag tag-likely">Likely</span> If Sogou had launched in a static-lexicon era it would have been a marginal improvement, not a winner-take-all.</p>
+    <p><strong>iOS opening up third-party keyboards (iOS 8, 2014).</strong> Pure exogenous gift. Sogou was ready with an iOS keyboard the week iOS 8 shipped.</p>
+    <p><strong>Tencent's WeChat dominance.</strong> WeChat does not ship a keyboard — by ecosystem decision, the keyboard is "above" WeChat. Sogou (now Tencent-owned) is therefore the de facto default keyboard for the dominant Chinese app, with no internal Tencent competitor.</p>
+    <p><strong>Failure of QQ Pinyin and Baidu Input.</strong> Both had institutional backing as good as Sogou's; both failed to close the gap. QQ Pinyin was absorbed in 2014; Baidu Input remains a distant second despite Baidu's distribution. <span class="tag tag-analyst">Analyst view</span> Product cultures matter — Sogou's input-method team was a tightly-led product org under Wang Xiaochuan, while QQ Pinyin and Baidu Input were one of dozens of products inside larger orgs.</p>
+    <p><strong>Naspers / South African capital and Charles Zhang's long patience.</strong> Sohu kept funding Sogou through years of unprofitability. Without that patient capital, the input method would not have had the runway to win.</p>
+  </section>
+
+  <section id="s9">
+    <h2><span class="num">09</span>Moats &amp; Defensibility</h2>
+    <p>Applying Hamilton Helmer's <em>7 Powers</em> framework:</p>
+    <table>
+      <thead><tr><th>Power</th><th>Applies?</th><th>How</th></tr></thead>
+      <tbody>
+        <tr><td>Scale economies</td><td><strong>Yes — strong.</strong></td><td>Cloud prediction quality scales with the number of users typing through the system. Each correction, each accepted candidate, each new-word adoption refines the lexicon and the ranking. A fresh competitor with 1% of Sogou's traffic has a 1%-quality prediction layer.</td></tr>
+        <tr><td>Network effects</td><td><strong>Yes — direct + indirect.</strong></td><td>Thesaurus marketplace is a true two-sided network (dictionary uploaders ↔ users). Mini-program tray is a developing two-sided network. Indirect network effects via OEM distribution: more users → more OEM pre-install deals → more users.</td></tr>
+        <tr><td>Counter-positioning</td><td><strong>Yes — historically.</strong></td><td>Microsoft Pinyin's business model could not justify a daily cloud-trained lexicon (no cloud infrastructure tied to Windows pinyin; no business model to monetize). Sogou's search-engine cost structure absorbed cloud prediction at zero marginal cost. Microsoft could not copy without reorganizing.</td></tr>
+        <tr><td>Switching costs</td><td><strong>Yes — moderate.</strong></td><td>Users sync custom vocabulary, frequently-used phrases, installed thesauri, and personalized prediction across devices. Migrating to another keyboard means re-training the lexicon and losing muscle memory.</td></tr>
+        <tr><td>Branding</td><td><strong>Yes — but commoditized.</strong></td><td>"Sogou Pinyin" is generic for "the keyboard" in China the way "Kleenex" is for tissue. Brand awareness is ~100% in target demographic but is not a premium-pricing brand — the product is free.</td></tr>
+        <tr><td>Cornered resource</td><td><strong>Yes — strong.</strong></td><td>The Sogou web crawl + Tencent's WeChat / Sogou Search / Weixin Search data + the keystroke-corpus from 500M MAU is a uniquely Chinese-language corpus no Western competitor can replicate (data localization laws) and no domestic competitor can match in breadth.</td></tr>
+        <tr><td>Process power</td><td><strong>Yes — central thesis.</strong></td><td>The compounding loop — crawl Chinese web → mine neologisms → ship lexicon update → users adopt → keystroke data feeds back → improve ranking — is the moat. Sogou has run this loop daily for 18 years; replicating it requires not just data but the operational tempo and the search-engine-team culture to run it.</td></tr>
+      </tbody>
+    </table>
+    <p>The Helmer-style summary: Sogou's defensibility is overwhelmingly <strong>Process power + Cornered resource + Scale economies</strong>, layered on a foundation of Tencent distribution. Switching costs and network effects are real but secondary. Counter-positioning was the entry wedge; it is now a historical artifact.</p>
+  </section>
+
+  <section id="s10">
+    <h2><span class="num">10</span>Lessons for Builders</h2>
+
+    <div class="lesson">
+      <div class="lesson-num">Lesson 01</div>
+      <div class="lesson-claim">Reframe the incumbent's problem as a different category of problem you happen to be already solving.</div>
+      <p>Microsoft Pinyin was an NLP-lexicography problem. Sogou reframed it as a search-retrieval problem. The reframing was not a metaphor — it was an architectural truth that gave Sogou a 10× advantage on freshness. When you are entering a market, look for a recategorization that lets you bring an asset the incumbent does not have.</p>
+    </div>
+
+    <div class="lesson">
+      <div class="lesson-num">Lesson 02</div>
+      <div class="lesson-claim">A side project on top of a losing product can be more valuable than the flagship.</div>
+      <p>Sogou Search lost decisively to Baidu. The input method, originally a side bet, became the company's only durable asset and the reason Tencent paid $3.5B. Allocate at least one engineering team to a non-obvious lateral product — the next CEO of your company may emerge from it.</p>
+    </div>
+
+    <div class="lesson">
+      <div class="lesson-num">Lesson 03</div>
+      <div class="lesson-claim">UGC dictionaries turn a closed lexicon into a network-effect product.</div>
+      <p>The 细胞词库 marketplace cost Sogou near-zero to operate and expanded the product into domains Sogou's own team would never have addressed (League of Legends item names, Cantonese place names). Look for places in your product where the long tail of user-generated content can fill a gap you cannot economically staff.</p>
+    </div>
+
+    <div class="lesson">
+      <div class="lesson-num">Lesson 04</div>
+      <div class="lesson-claim">Free, forever, no friction in the core flow buys default placement.</div>
+      <p>Sogou was free from day one, never monetized through the typing experience itself in the early years, and as a result won OEM pre-install deals that locked in its lead. If your product can be the default that users do not think about, you can monetize at the periphery for a generation.</p>
+    </div>
+
+    <div class="lesson">
+      <div class="lesson-num">Lesson 05</div>
+      <div class="lesson-claim">Cultural currency is a moat in fast-moving language environments.</div>
+      <p>In Chinese, where the meme cycle outruns dictionaries, the keyboard that knows yesterday's neologism wins the under-25 demographic. If your product operates in a fast-moving cultural surface (gaming, internet slang, fashion, finance), the freshness of your data is a structural advantage that compounds.</p>
+    </div>
+
+    <div class="lesson">
+      <div class="lesson-num">Lesson 06</div>
+      <div class="lesson-claim">The keyboard is a platform; treat input as a launcher.</div>
+      <p>Sogou's 2019 in-keyboard mini-program tray reframed the keyboard from a typing tool into an app launcher accessible from every text field. If your product is invoked from inside another product, ask whether it could host its own ecosystem rather than merely serve the host.</p>
+    </div>
+
+    <div class="lesson">
+      <div class="lesson-num">Lesson 07</div>
+      <div class="lesson-claim">Accept strategic investment that eliminates a competitor and brings distribution.</div>
+      <p>The 2013 Tencent investment was not merely capital — it killed QQ Pinyin and brought QQ-platform distribution. When a strategic investor offers terms that close down a credible competitor as part of the deal, the implicit value of the deal can exceed the headline cash multiple.</p>
+    </div>
+
+    <div class="lesson">
+      <div class="lesson-num">Lesson 08</div>
+      <div class="lesson-claim">Process power is built by running an operational loop faster than competitors for longer.</div>
+      <p>Sogou's daily crawl → lexicon → user-update → keystroke-feedback loop has run since 2006. There is no algorithmic secret a competitor cannot read about; the moat is the 18-year tempo. Build a daily loop that compounds, and time will become your moat.</p>
+    </div>
+
+    <div class="lesson">
+      <div class="lesson-num">Lesson 09</div>
+      <div class="lesson-claim">Distribution from a free utility does not automatically transfer to monetizable adjacent products.</div>
+      <p>Sogou had ~500M users typing every day; Sogou Search still lost to Baidu. The keyboard's distribution did not solve search's quality, freshness, and trust problems. When you adjacent-extend, the new product must win on its own merits — distribution buys you a first try, not a second-order moat.</p>
+    </div>
+
+    <div class="lesson">
+      <div class="lesson-num">Lesson 10</div>
+      <div class="lesson-claim">Survive long enough to be the AI distribution surface of the next era.</div>
+      <p>Sogou's 2026 position — the input layer of Chinese mobile, owned by Tencent, hosting Hunyuan-powered writing assistance — is more strategically valuable than any moment in its history. The lesson: durable distribution products that look mature can be repotentiated by a new technology wave. Stay alive; the surface you own may become the surface that matters.</p>
+    </div>
+  </section>
+
+  <footer class="sources">
+    <h2>Sources</h2>
+    <ol>
+      <li><a href="https://pandaily.com/tencent-completes-acquisition-of-sogou/">Tencent Completes Acquisition of Sogou — Pandaily</a></li>
+      <li><a href="https://www.reuters.com/article/idUSL4N2QZ0NI/">Tencent to take Sogou private in $3.5 billion deal — Reuters</a></li>
+      <li><a href="https://techcrunch.com/2013/09/16/tencent-takes-36-5-stake-in-sogou-for-448m-to-grow-its-search-business/">Tencent takes 36.5% stake in Sogou for $448M — TechCrunch</a></li>
+      <li><a href="https://www.reuters.com/article/idUSKBN1D90DW/">Sogou raises $585 million in NYSE IPO — Reuters</a></li>
+      <li><a href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&amp;CIK=0001712139">Sogou Inc. F-1 prospectus and 20-F filings — SEC EDGAR</a></li>
+      <li><a href="https://www.36kr.com/p/1721793179649">搜狗输入法的逆袭史 — 36Kr</a></li>
+      <li><a href="https://shurufa.sogou.com/">Sogou Input Method official site</a></li>
+      <li><a href="https://pinyin.sogou.com/dict/">Sogou Pinyin thesaurus repository (细胞词库)</a></li>
+      <li><a href="https://citizenlab.ca/">Citizen Lab — research on Chinese input method security</a></li>
+      <li><a href="https://www.economist.com/finance-and-economics/2007/02/01/in-search-of-q">In search of Q — The Economist (context on Chinese virtual currencies)</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Sogou_Pinyin">Sogou Pinyin — Wikipedia</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Sogou">Sogou Inc. — Wikipedia</a></li>
+      <li><a href="https://pandaily.com/sogou-launches-multilingual-input-2-0/">Sogou Launches Multilingual Input 2.0 — Pandaily</a></li>
+      <li><a href="https://a16z.com/when-one-app-rules-them-all-the-case-of-wechat-and-mobile-in-china/">When One App Rules Them All — a16z (context on Tencent ecosystem)</a></li>
+      <li><a href="https://daoinsights.com/news/wechat-vs-qq-why-do-chinese-people-use-both/">WeChat vs QQ — Daoinsights (context on input usage)</a></li>
+    </ol>
+  </footer>
+</div>
+</body>
+</html>

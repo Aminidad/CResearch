@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>360 Mobile Safe / Qihoo 360 — Product &amp; Strategic Teardown</title>
+<link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+<div class="wrap">
+
+<header class="report-head">
+  <div class="eyebrow">Product &amp; Strategic Teardown</div>
+  <h1>360 Mobile Safe / Qihoo 360 (360手机卫士)</h1>
+  <p class="subtitle"><em>The free-antivirus juggernaut that detonated China's paid-AV industry, won the desktop, lost the smartphone, and is now a fading consumer brand desperately reinventing itself as an enterprise-security and LLM company.</em></p>
+  <div class="meta">
+    <span><strong>Founded:</strong> Qihoo 360 — 2005 (Zhou Hongyi / 周鸿祎); 360 Mobile Safe — 2010</span>
+    <span><strong>HQ:</strong> Beijing</span>
+    <span><strong>Status:</strong> Public — 三六零安全科技 (SSE: 601360); NYSE: QIHU delisted 2016, A-share reverse-listed via Jiangnan Jiajie 2018</span>
+    <span><strong>Scale:</strong> ~500M MAU at peak across mobile + PC; revenue ~RMB 9B (2023) and falling</span>
+    <span><strong>Category:</strong> Consumer security utility → ad-supported portal → enterprise security + LLM</span>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="toc-title">Contents</div>
+  <ol>
+    <li><a href="#s1">Snapshot</a></li>
+    <li><a href="#s2">Context &amp; Timing</a></li>
+    <li><a href="#s3">The Job-to-be-Done</a></li>
+    <li><a href="#s4">Product Walkthrough</a></li>
+    <li><a href="#s5">What They Got Right</a></li>
+    <li><a href="#s6">What They Got Wrong or Missed</a></li>
+    <li><a href="#s7">Blind Spots</a></li>
+    <li><a href="#s8">Tailwinds, Luck &amp; Ecosystem Advantages</a></li>
+    <li><a href="#s9">Moats &amp; Defensibility</a></li>
+    <li><a href="#s10">Lessons for Builders</a></li>
+  </ol>
+</nav>
+
+<div class="callout">
+  <div class="callout-title">Note on confidence</div>
+  Primary sources are Qihoo 360's NYSE F-1 (March 2011) and 20-F filings (2011–2015), the 2016 take-private disclosure, the 2018 reverse-merger prospectus with Jiangnan Jiajie (江南嘉捷), and 601360 annual reports through 2023. Product detail is reconstructed from App Store listings, contemporaneous Pandaily / Caixin / 36Kr / Tech in Asia coverage, Zhou Hongyi's 2017 memoir <em>颠覆者</em> (Disruptor), and the public record of the 2010 3Q War — <strong>no live screenshots are included</strong>. Tags: <span class="tag tag-likely">Likely</span> = reasoned inference, <span class="tag tag-analyst">Analyst view</span> = author's opinion, <span class="tag tag-unknown">Unknown</span> = data gap.
+</div>
+
+<h2 id="s1"><span class="num">01</span>Snapshot</h2>
+
+<p>Qihoo 360 was founded in September 2005 by Zhou Hongyi (周鸿祎), a recent and bitter ex-president of Yahoo China who had sold his earlier company 3721 to Yahoo for ~US$120M and then left in a famously acrimonious exit. The original Qihoo product was an anti-spyware/anti-rogue-software tool (360安全卫士, "360 Safety Guard") aimed at cleaning up the same kind of browser-hijacking software that 3721 had been accused of installing — a deliberately ironic positioning. In 2008 Qihoo made the decision that defined the company: it launched 360杀毒 (360 Antivirus) and gave it away free, permanently, at a moment when Norton, Kaspersky, Trend Micro and domestic Rising (瑞星) and Jiangmin (江民) were charging RMB 200–400/year per license.<sup>[1][2][3]</sup> Within roughly 18 months the paid-AV market in China had collapsed.</p>
+
+<p>360 Mobile Safe (360手机卫士) launched in 2010 as the smartphone-era extension of the desktop franchise: an omnibus security utility bundling antivirus, junk-file cleaner, spam-call blocker, traffic monitor, battery manager, app permissions manager and — crucially — a bundled mobile app store and browser. At peak it claimed ~500M monthly active users across mobile and desktop, making 360 the third pillar of Chinese consumer internet alongside Baidu, Alibaba and Tencent (the "BAT" — though the joke at the time was BATQ).<sup>[4][5]</sup> Qihoo IPO'd on NYSE in March 2011 at US$14/share (US$1.86B valuation), peaked above US$100 in 2014, then took itself private in July 2016 at US$9.3B in what was at the time the largest Chinese ADR take-private deal in history.<sup>[6]</sup> In February 2018 it reverse-merged into Shanghai-listed elevator company Jiangnan Jiajie (江南嘉捷, since renamed 三六零) at an opening A-share market cap above RMB 400B (~US$60B+).<sup>[7]</sup></p>
+
+<p><span class="tag tag-analyst">Analyst view</span> 360 is the canonical Chinese case of a category-defining moat — branding as a security verb and threat-intel scale economies from 500M endpoints — that turned out to be entirely contingent on a single platform (Windows + open Android). The Windows era ended; Android consolidated around Huawei/Xiaomi/Oppo/Vivo who shipped their own security stacks pre-installed; and Apple never permitted third-party AV at all. 360's current market cap is roughly RMB 60–80B, down ~85% from the 2018 A-share peak. The 360-GPT pivot announced in 2023 reads less like a strategy than like a reflexive reach for the next narrative. The story here is the eight-year flameout of a moat that everyone, including Helmer-readers, would have rated as durable in 2014.</p>
+
+<h2 id="s2"><span class="num">02</span>Context &amp; Timing</h2>
+
+<h3>2005–2008: the rogue-software jungle</h3>
+
+<p>The Chinese desktop internet of 2005 was a Hobbesian nightmare for ordinary users. Internet Explorer 6 was dominant, browser hijackers were installed by every cracked software bundle, and a small industry — including Zhou Hongyi's own former company 3721 — made money installing "address-bar plugins" that were almost impossible to remove. Domestic AV (Rising, Jiangmin, Kingsoft) charged annual subscriptions but mostly addressed classical viruses, not the rogue-software/adware ecosystem that users actually experienced as "my computer is broken."<sup>[1][8]</sup> Zhou's insight, born of guilt and competitive spite, was that an unmet job — <em>"make my hijacked computer feel clean again"</em> — was sitting in plain sight beside a paid AV industry charging for the wrong job.</p>
+
+<h3>2008: the free-AV detonation</h3>
+
+<p>In July 2008 Qihoo launched 360 Antivirus and committed publicly to making it free forever, bundling it with the already-popular 360 Safety Guard. Kaspersky, then 360's licensed engine partner, severed the relationship in 2009; Qihoo replaced it with BitDefender's engine and continued.<sup>[2]</sup> Within roughly 18 months Rising's paid-AV revenue had collapsed, Jiangmin had effectively exited the consumer market, and Norton/Kaspersky's retail-box business in China was gone.<sup>[3]</sup> This was Helmer's <em>counter-positioning</em> in textbook form: incumbents could not match free without destroying their P&amp;L. 360 monetized the resulting installed base via a bundled browser (360安全浏览器), a navigation page (hao.360.cn) that sold search-box traffic to Baidu (and later to its own search), and a software/app store.</p>
+
+<h3>2010: the 3Q War</h3>
+
+<p>In September 2010, 360 launched 360隐私保护器 ("Privacy Protector"), a tool that publicly accused Tencent QQ of scanning users' hard drives. Tencent responded in November 2010 with the now-infamous "艰难的决定" ("a difficult decision") public letter announcing that QQ would refuse to run on any PC where 360 software was installed — the so-called 二选一 ("choose one of the two"). Within 72 hours, MIIT and the Ministry of Public Security mediated a forced reconciliation; both companies were sanctioned. The episode is the founding myth of Chinese antitrust thinking on platform behavior and made Zhou Hongyi a national figure — the brawler-CEO 红衣大叔 ("Uncle Red Shirt"), named for his trademark red polo shirts at every press event.<sup>[9][10]</sup> The strategic outcome was paradoxical: 360's user base actually grew during the standoff because users blamed Tencent for the forced choice, but Zhou had earned a personal enemy in Pony Ma that would matter a decade later when Tencent funded every 360 mobile competitor it could find.</p>
+
+<h3>2010–2013: the mobile pivot</h3>
+
+<p>360 Mobile Safe launched in 2010 as a direct port of the desktop franchise to Android, just as China's smartphone boom hit. Crucially, China had no Google Play — the Play Store was blocked from 2014 onward and effectively absent before — so Android in China was a Wild West of OEM stores, third-party stores (Baidu's 91 Wireless, Tencent's Yingyongbao, Wandoujia, and 360's own 360手机助手) and sideloaded APKs. In this environment a "security app" that also doubled as a curated app store was extraordinarily valuable. 360 Mobile Safe and 360 Mobile Assistant (360手机助手) together held the largest non-OEM mobile app distribution share in China for several years.<sup>[4][11]</sup></p>
+
+<h3>2014–2018: peak and the long migration home</h3>
+
+<p>Qihoo's NYSE-listed ADR peaked above US$100 in early 2014. By 2015 Zhou was publicly arguing that US public-market investors fundamentally undervalued Chinese internet companies and that A-share comparables (in particular, the absurd valuations being paid for shell-listed tech assets in Shenzhen) were 3–5x higher. In June 2016 Qihoo went private in a US$9.3B leveraged buyout led by Zhou and a consortium that included CITIC, Ping An and Sequoia Capital China.<sup>[6]</sup> In February 2018 the post-take-private entity reverse-merged into Shanghai-listed Jiangnan Jiajie (江南嘉捷电梯, an elevator company) and resumed trading under ticker 601360 at an opening market cap above RMB 400B — a roughly 4x markup over the take-private price in less than two years. It was, on paper, one of the most lucrative arbitrages in tech history.<sup>[7]</sup> Within three years the stock had lost roughly 80% of that value as the Chinese smartphone security market that anchored the valuation evaporated.</p>
+
+<h2 id="s3"><span class="num">03</span>The Job-to-be-Done</h2>
+
+<p>The honest JTBD for the desktop product was never really "protect me from malware." Most 360 users in 2008–2012 could not articulate the threat model and did not need to. The actual jobs, in order of weight:</p>
+
+<ol>
+  <li><strong>"Make my slow, hijacked, ad-laden computer feel new again."</strong> The flagship feature was 一键优化 ("one-click optimize") which closed startup items, cleared caches, and uninstalled adware — and ran a satisfying animation while doing it. The antivirus engine was almost incidental.</li>
+  <li><strong>"Tell me I'm safe."</strong> 360's UI was an anxiety-resolution machine: a giant green shield, a score out of 100, a clear "your computer is healthy" verdict. Users hired the product the way American suburbanites hire ADT signs — for the feeling, not the verified protection.</li>
+  <li><strong>"Give me a trusted place to download software."</strong> The 360 Software Manager (360软件管家) was, for an enormous segment of Chinese desktop users, the de facto Windows software repository — safer than Baidu search results, which would often serve trojan-laden installer pages.</li>
+</ol>
+
+<p>On mobile the JTBD shifted but inherited the same emotional logic:</p>
+
+<ol>
+  <li><strong>"Block telecom-fraud and harassment calls."</strong> 360 Mobile Safe built one of China's largest crowd-sourced spam-call databases — for a window of years, before WeChat displaced the phone call entirely, this was the killer feature.</li>
+  <li><strong>"Clean my phone."</strong> Junk-file cleaning, cache deletion, RAM "acceleration." The actual technical value of most of these on modern Android is between zero and negative, but the perceived value remained high through ~2018.<sup>[12]</sup></li>
+  <li><strong>"Give me an app store I trust more than a random sideload."</strong> Pre-OEM-store dominance, 360 Mobile Assistant was a genuine distribution channel.</li>
+</ol>
+
+<p><span class="tag tag-analyst">Analyst view</span> What 360 sold, in both eras, was peace of mind plus a sense of restored control over a hostile machine. The product's genius and its eventual problem were the same thing: it depended on the underlying platform being threatening and ungoverned. The moment Microsoft shipped Windows Defender as a default in Windows 8, the moment Xiaomi shipped MIUI's built-in "Security" app, the moment Apple refused to let third-party AV exist at all — the JTBD was being absorbed by the platform.</p>
+
+<h2 id="s4"><span class="num">04</span>Product Walkthrough</h2>
+
+<div class="callout">
+  <strong>No live screenshots.</strong> 360 Mobile Safe has been removed from the Apple App Store in international markets for years; the Android APK is region-locked. The walkthrough below is reconstructed from App Store archive pages, Pandaily / Caixin coverage 2014–2020, and the product's own marketing materials on weishi.360.cn.
+</div>
+
+<h3>Onboarding</h3>
+
+<p>The Android first-run experience was historically a textbook permissions-greedy onboarding: on install the app requested device admin, accessibility services, notification access, "draw over other apps," read SMS, read contacts, and read call log — a full set that, post-Android 6, required individual user grants. The justification screens used a fear-then-relief loop: a 5-second "scanning your phone" animation followed by a red-then-green verdict and a "你的手机存在 X 项风险" ("your phone has X risks") prompt with a single big blue 一键修复 ("one-click fix") button.<sup>[12][13]</sup></p>
+
+<h3>Primary surfaces</h3>
+
+<p>Home tab: a giant circular score gauge (0–100), one-tap "physical examination" (体检), and shortcuts to Cleanup / Acceleration / Antivirus / Anti-fraud. Secondary tabs: a news/portal feed (赚钱 / discovery), Tools (a grid of ~20 utilities including WiFi inspection, financial-app safe-deposit, photo restorer, parental controls), and Me. The "Tools" grid was the single most aggressive monetization surface in the app — many tools were thin wrappers that opened the bundled 360 Browser to a landing page or installed a partner app.</p>
+
+<h3>Nielsen heuristic verdicts</h3>
+
+<table>
+  <thead><tr><th>Heuristic</th><th>Verdict</th><th>Notes</th></tr></thead>
+  <tbody>
+  <tr><td>1. Visibility of system status</td><td>Strong</td><td>The score gauge and scan animations are the entire emotional backbone of the product.</td></tr>
+  <tr><td>2. Match between system &amp; real world</td><td>Mixed</td><td>"Risk" terminology is deliberately ambiguous — a cached file is rendered as a "risk" to drive a fix tap.</td></tr>
+  <tr><td>3. User control &amp; freedom</td><td>Weak</td><td>Disabling the app requires multiple confirmations; "active defense" services re-enable themselves; uninstall is materially harder than install. Classic dark-pattern territory.</td></tr>
+  <tr><td>4. Consistency &amp; standards</td><td>Mixed</td><td>Visual consistency is high within the app but it diverges aggressively from Android system patterns (custom dialogs, custom permission prompts).</td></tr>
+  <tr><td>5. Error prevention</td><td>Weak</td><td>"One-click clean" deletes files without granular review; users have reported deleted photos and broken third-party apps.<sup>[12]</sup></td></tr>
+  <tr><td>6. Recognition over recall</td><td>Strong</td><td>The shield/score/checkmark vocabulary is universally recognized in the Chinese consumer market.</td></tr>
+  <tr><td>7. Flexibility &amp; efficiency</td><td>Mixed</td><td>Power users get scheduling and exclusions; casual users get a single big button. Acceptable.</td></tr>
+  <tr><td>8. Aesthetic &amp; minimalist design</td><td>Weak</td><td>The Tools grid is a 4×5 carpet of partner placements; the news feed is mandatory; multiple persistent badges compete for attention. Maximalist.</td></tr>
+  <tr><td>9. Error recognition / recovery</td><td>Weak</td><td>Mis-cleaned files often cannot be restored; "trust this app" exclusions are buried.</td></tr>
+  <tr><td>10. Help &amp; documentation</td><td>Adequate</td><td>In-app help is searchable; the 360.cn community forum is large.</td></tr>
+  </tbody>
+</table>
+
+<p>Major design decision: 360 chose <em>theater over honesty</em>. The product is engineered to make users feel that something important is happening, then claim credit for resolving it. This is the same loop as a slot machine — variable reinforcement around a constructed anxiety. It worked enormously well when users had no alternative source of trust; it ages badly the moment users gain access to vendor-shipped security UI that does the same job without the upsell.</p>
+
+<h2 id="s5"><span class="num">05</span>What They Got Right</h2>
+
+<h3>Product execution</h3>
+
+<p><strong>The free-forever commitment was credible.</strong> Zhou Hongyi made the free pledge personally and publicly, repeatedly, on television. He understood that a hedged commitment ("free for a year") would have read as a promotional teaser; an unhedged one weaponized counter-positioning. Rising and Kaspersky could not respond without destroying their own P&amp;L. <span class="tag tag-likely">Likely</span> the bundled-browser and traffic-sale economics had been modeled in advance to make free viable, but the commitment itself was strategically aggressive.</p>
+
+<p><strong>The emotional UI was extraordinary for its era.</strong> The score gauge, the green shield, the satisfying "扫一扫" animation — these were Apple-grade interaction design in a Chinese desktop utility category that otherwise looked like 1998 shareware. The visual vocabulary was so strong that "360" became a generic verb in Chinese ("我360一下" = "let me run 360 on it"), the textbook indicator of branding power.</p>
+
+<p><strong>Crowd-sourced threat intel.</strong> 360 was the first Chinese consumer security vendor to operate as a data-collection platform: every installed client was a sensor reporting suspicious binaries, malicious URLs and spam phone numbers back to a central system. With 500M endpoints reporting in real time, the median 360 client knew about a new threat hours to days before any traditional AV vendor could ship a signature. This was real scale economies — until the platform changed.</p>
+
+<h3>Strategic execution</h3>
+
+<p><strong>The 3Q War was a win disguised as a loss.</strong> Yes, the regulators sanctioned both sides. Yes, Tencent gained a permanent grudge. But 360 came out of the November 2010 standoff with more users, more brand recognition, and a clear "rebel against the establishment" narrative that funded Zhou Hongyi's public persona for the next decade. It also probably accelerated the IPO timeline — Qihoo listed on NYSE in March 2011, four months after the war ended, at a comfortable premium.<sup>[6][9]</sup></p>
+
+<p><strong>The NYSE-to-A-share migration was masterfully timed.</strong> Take private at US$9.3B in mid-2016, when ADR sentiment was poor and US-China audit tensions were beginning. Reverse-merge into a sleepy A-share elevator company in February 2018, at the absolute peak of A-share appetite for tech narratives, opening at ~RMB 400B+. Whatever you think of the subsequent collapse, the four insiders who arbitraged that spread (Zhou Hongyi, CITIC, Ping An, Sequoia Capital China) made a generational return.<sup>[7]</sup></p>
+
+<p><strong>Verticalization beyond AV before it was forced.</strong> Through 2014–2018, 360 expanded into 360 Search (launched August 2012 as a direct attack on Baidu — at peak claimed ~30% PC search share<sup>[14]</sup>), 360 Browser, 360 Mobile Assistant, 360 Kids Watch (children's smartwatches — at one point the category leader in China), 360 IoT smart cameras, and 360 enterprise security. Most of these were strategic insurance against the inevitable erosion of the core. Several — kids watches, enterprise security — became real franchises.</p>
+
+<h2 id="s6"><span class="num">06</span>What They Got Wrong or Missed</h2>
+
+<p><strong>The biggest miss was platform dependency.</strong> 360 built a moat on Windows in 2008–2014 and assumed it would translate to Android. It did, for roughly five years. But where Microsoft eventually shipped Defender and quietly displaced 360 on PC, Android in China didn't have one Defender — it had four (MIUI Security, EMUI/HarmonyOS, ColorOS, Funtouch), each shipped pre-installed by an OEM with stronger device-level integration than any sideloaded app could match. By 2019, MIUI Security included a junk cleaner, virus scanner, anti-fraud call blocker, app permissions manager and battery optimizer — every single one of 360 Mobile Safe's headline features, pre-installed, integrated at the kernel level, and free.<sup>[15]</sup></p>
+
+<p><strong>The brand became toxic faster than the company recognized.</strong> By 2015–2016 "360" was synonymous in tech circles with permissions-greedy bloatware, dark patterns, and aggressive cross-promotion. Younger users — who had never lived through the 2008 rogue-software era — perceived the app as the very kind of software it had originally promised to clean up. <span class="tag tag-analyst">Analyst view</span> This is the same trajectory CCleaner traveled after Avast acquired it: a tool that began as the cleaner becomes the thing being cleaned up.</p>
+
+<p><strong>360 Search never broke Baidu.</strong> Launched August 2012, 360 Search briefly captured ~30% of PC search share by routing traffic from the 360 Browser default homepage. But Baidu held mobile search through its app and Android default placements, and PC search was a declining surface. 360 Search today is a small footnote.<sup>[14]</sup></p>
+
+<p><strong>The LLM pivot is late and unfocused.</strong> Zhou Hongyi has been one of China's most visible LLM evangelists since early 2023, but 360-GPT and the consumer 360智脑 product have neither the foundation-model talent of Baidu/ByteDance/Alibaba nor a clear distribution wedge that GPT-4o on WeChat doesn't already address better. <span class="tag tag-analyst">Analyst view</span> This reads as a brand-relevance maneuver, not a product strategy.</p>
+
+<h3>Blue Ocean ERRC grid (what 360 should have done circa 2016)</h3>
+
+<table>
+  <thead><tr><th>Move</th><th>What</th><th>Why</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Eliminate</strong></td><td>The Tools-tab partner-app carpet, the news feed inside a security app, and the dark-pattern uninstall flow.</td><td>These extracted last-decade revenue at the cost of brand toxicity that is now permanent.</td></tr>
+    <tr><td><strong>Reduce</strong></td><td>The number of consumer verticals (kids watch, smart camera, browser, search, app store, mobile safe, AI assistant). Pick three.</td><td>360 spent the 2014–2020 window spreading attention across ~15 product lines, none of which got the resourcing of a Xiaomi-class focused build.</td></tr>
+    <tr><td><strong>Raise</strong></td><td>The technical credibility of the threat-intel franchise — publish, open-source, court the security research community.</td><td>The 500M-endpoint dataset was a genuinely world-class asset. It was monetized as ads, not as a developer/enterprise platform.</td></tr>
+    <tr><td><strong>Create</strong></td><td>A serious, separately-branded enterprise-security business <em>much earlier</em>, before Sangfor (深信服), Qi-Anxin (奇安信, a 360 spinoff) and Topsec ate the market.</td><td>Qi-Anxin, spun out in 2019, is now worth roughly what consumer 360 is. The enterprise franchise was inside the building the whole time.</td></tr>
+  </tbody>
+</table>
+
+<h2 id="s7"><span class="num">07</span>Blind Spots</h2>
+
+<p><span class="tag tag-analyst">Analyst view</span> <strong>The CEO-as-brand trap.</strong> Zhou Hongyi's red-shirt brawler persona was an extraordinary marketing asset from 2010 to roughly 2016. After that it became a constraint: the company could not pivot to enterprise gravitas because its CEO was the most quotable Weibo populist in Chinese tech. Compare Lei Jun at Xiaomi, who deliberately re-engineered his public persona around earnest engineering after 2018. 360 never did the equivalent.</p>
+
+<p><span class="tag tag-analyst">Analyst view</span> <strong>Underinvestment in trust capital.</strong> A security company's most valuable balance-sheet item is user trust. Every dark-pattern uninstall flow, every news-feed surface, every bundled installer was a debit against that account. By the time the platform shifted to OEM-bundled security, 360 had no goodwill reserve to fall back on.</p>
+
+<p><span class="tag tag-analyst">Analyst view</span> <strong>The Tencent grudge cost more than visible.</strong> The 3Q War made Pony Ma a permanent adversary. Over the next decade Tencent funded or acquired stakes in nearly every 360-adjacent competitor (Kingsoft, Sogou, JD, Pinduoduo, Meituan) and effectively excluded 360 from the WeChat-mediated mobile ecosystem. 360 cannot, today, run a meaningful Mini-Program-equivalent inside the largest distribution surface in China. <span class="tag tag-likely">Likely</span> a significant fraction of 360's mobile decline traces to this.</p>
+
+<p><span class="tag tag-analyst">Analyst view</span> <strong>The A-share comp trade made the company unmanageable.</strong> Once 601360 opened at RMB 400B+ in February 2018, every operating decision had to defend a multiple that had no underlying business to justify it. <span class="tag tag-likely">Likely</span> the kids-watch / smart-camera / search / IoT spread was partly an attempt to construct a growth narrative consistent with the listed cap, rather than a coherent product strategy.</p>
+
+<h2 id="s8"><span class="num">08</span>Tailwinds, Luck &amp; Ecosystem Advantages</h2>
+
+<p><strong>Zhou's 3721 history was an unfair information advantage.</strong> Having built and sold the very kind of rogue browser-plugin company that 360 Safety Guard later cleaned up, Zhou knew exactly which monetization mechanisms were profitable and which signatures would catch them. The 2005–2008 "anti-rogue-software" product is unimaginable without that prior experience.</p>
+
+<p><strong>The Chinese smartphone era arrived without Google Play.</strong> 360 Mobile Safe and 360 Mobile Assistant were extraordinary beneficiaries of the absence of a single canonical Android store in China — a regulatory accident, not a strategic decision by Qihoo. When OEM stores eventually consolidated distribution post-2017, that tailwind reversed.</p>
+
+<p><strong>Caps regulator's willingness to mediate.</strong> The 3Q War was resolved by MIIT in a way that arguably benefited the smaller company. Had the same standoff happened in 2023 under tightened platform-economy rules, Tencent's "二选一" would have triggered a multi-hundred-million-RMB antitrust fine; 360 might still have lost the user-base battle.</p>
+
+<p><strong>The reverse-merger window of 2017–2018.</strong> China's A-share market had a brief, near-frenzied appetite for "returning Chinese tech" stories in 2017–2018, driven by national-champion narratives and easy retail money. The same transaction attempted in 2020 or later would have priced 360 at a fraction of RMB 400B.</p>
+
+<h2 id="s9"><span class="num">09</span>Moats &amp; Defensibility</h2>
+
+<table>
+  <thead><tr><th>Power (Helmer)</th><th>Applies?</th><th>How — and how it has eroded</th></tr></thead>
+  <tbody>
+    <tr><td>Scale economies</td><td>Once strong, now weak</td><td>500M endpoints generated genuinely superior threat intelligence circa 2012–2016. Endpoint share has since collapsed on mobile; OEM-shipped security apps now generate larger, fresher datasets on every Xiaomi/Huawei/Oppo device.</td></tr>
+    <tr><td>Network effects</td><td>Weak indirect</td><td>Crowd-sourced spam-call and malicious-URL databases improved with users — but this is a data-network effect, not a direct one, and it transferred poorly across the desktop-to-mobile boundary because the threat surfaces differ.</td></tr>
+    <tr><td>Counter-positioning</td><td>Decisive in 2008</td><td>The free-AV pledge was textbook counter-positioning: incumbents (Rising, Kaspersky, Norton retail) could not match without destroying their own P&amp;L. The advantage was structural and temporary; by 2014 Microsoft Defender had counter-counter-positioned 360 on the same logic.</td></tr>
+    <tr><td>Switching costs</td><td>Weak</td><td>Free utilities have minimal switching cost. The dark-pattern uninstall flow was an attempt to manufacture switching cost, which is a confession that there wasn't one.</td></tr>
+    <tr><td>Branding</td><td>Strong, now eroding</td><td>"360" as a verb in Chinese is a textbook brand-power outcome; the brand was so dominant that consumers asked for the product by company number. But brand equity for a security app erodes fast once perceived as bloatware, especially among Gen-Z users who never lived through the 2008 rogue-software era.</td></tr>
+    <tr><td>Cornered resource</td><td>Partial</td><td>Zhou Hongyi himself, in the 2008–2014 window, was a near-irreplaceable founder-asset: domain expert, public brawler, regulator-whisperer. No longer a moat — arguably now an active constraint on enterprise repositioning.</td></tr>
+    <tr><td>Process power</td><td>Weak</td><td>360's operational DNA is "ship more verticals, monetize each surface" rather than the deep, hard-to-copy operational excellence (Toyota / Amazon style) that defines this power. The result is a sprawl of mediocre verticals rather than a few dominant ones.</td></tr>
+  </tbody>
+</table>
+
+<p><span class="tag tag-analyst">Analyst view</span> 360 is the cleanest example in Chinese consumer tech of a stack of <em>real</em> Helmer powers — counter-positioning, scale economies, branding — that turned out to be jointly contingent on one platform configuration (open Windows + ungoverned Android in China). When the platform changed, all three powers eroded simultaneously, faster than any operating decision could compensate. The lesson is not that the moats were fake — they were real and they generated a US$60B paper valuation — but that platform-contingent moats decay at the speed of the platform, not the speed of the company.</p>
+
+<h2 id="s10"><span class="num">10</span>Lessons for Builders</h2>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 01</div>
+  <div class="lesson-claim">Counter-positioning is the most powerful move you can make against a paid incumbent — and the most temporary.</div>
+  <p>360's free-AV pledge in 2008 was a textbook execution of Helmer's counter-positioning: incumbents could not match without destroying their own P&amp;L. It worked. But the same logic applies when the platform itself counter-positions you — Microsoft Defender against 360, Xiaomi MIUI Security against 360 Mobile Safe. If your moat is "incumbents can't match my price," you must use the runway to build a second moat that doesn't depend on price.</p>
+</div>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 02</div>
+  <div class="lesson-claim">Theater scales until the audience matures.</div>
+  <p>360's "anxiety-resolution UI" — scan animation, red verdict, one-click fix, green shield — was a slot-machine loop that worked brilliantly when users couldn't evaluate the underlying technical claims. As OEM security UIs taught users what a real, integrated security flow looks like, 360's theater started reading as the bloatware it had originally promised to eliminate. Emotional design is real engineering; relying on it forever is not.</p>
+</div>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 03</div>
+  <div class="lesson-claim">Trust capital is a balance-sheet item — and the dark-pattern uninstall flow is a debit.</div>
+  <p>Every coercive permission prompt, every news-feed inside a security app, every bundled installer was a small withdrawal from 360's trust account. When the platform shifted, there was no balance left. If your product is a trust product, audit your monetization surfaces every quarter for trust-debits and treat them as the equivalent of high-interest debt.</p>
+</div>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 04</div>
+  <div class="lesson-claim">A brawler-CEO persona is a great launch tool and a terrible enterprise-sales tool.</div>
+  <p>Zhou Hongyi's red-shirt 红衣大叔 persona drove 360's consumer brand from 2010 to 2016. It is precisely the wrong persona to sell a million-RMB SOC contract to a state-owned bank. Spinning Qi-Anxin out in 2019 with its own quiet, technical leadership was the implicit acknowledgment of this — but it was done too late, after Sangfor and Topsec had already captured the deals.</p>
+</div>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 05</div>
+  <div class="lesson-claim">Platform-contingent moats decay at the speed of the platform.</div>
+  <p>360 had three real Helmer powers: counter-positioning, scale economies, branding. All three were contingent on open Windows in the desktop era and ungoverned Android in China. When OEMs absorbed the security stack and Microsoft shipped Defender, all three eroded in parallel. The lesson is to audit your moats for joint platform-dependency the way a portfolio manager audits a long book for shared factor exposure.</p>
+</div>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 06</div>
+  <div class="lesson-claim">A free product is not a free strategy.</div>
+  <p>"Free" worked for 360 in 2008 because the bundled-browser/traffic-resale economics had been quietly modeled in advance. Imitators who copied the free pledge without the secondary monetization architecture (Rising's eventual free pivot, several Korean and SE-Asian AV vendors who tried the same move) lost money and brand. If you adopt the surface gesture, model the secondary monetization first.</p>
+</div>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 07</div>
+  <div class="lesson-claim">Public-market arbitrage is real but it sets a valuation trap.</div>
+  <p>The NYSE-to-A-share migration was a generational financial win. But the resulting RMB 400B+ opening cap forced every subsequent product decision to defend a multiple no operating business could justify, producing the spray-and-pray vertical expansion of 2018–2022. If you arbitrage your way into a valuation, decide in advance whether you will manage to it or admit it down to operating reality. 360 did neither.</p>
+</div>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 08</div>
+  <div class="lesson-claim">The enterprise franchise was inside the consumer business the entire time.</div>
+  <p>The 500M-endpoint threat-intelligence dataset that 360 monetized as consumer ads was, technically, one of the best commercial security data assets in the world. Selling it as an enterprise SaaS / SOC product in 2014 — when AlienVault and CrowdStrike were closing seed and Series A — would have produced a different company. Qi-Anxin's eventual spinout in 2019 proved the asset; the timing proved the missed window.</p>
+</div>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 09</div>
+  <div class="lesson-claim">Earning a Tencent grudge has a present-value cost.</div>
+  <p>The 3Q War was a tactical win and a strategic mortgage. Over the following decade Tencent reliably funded 360's competitors, excluded 360 from WeChat-mediated distribution, and froze 360 out of the cross-investment networks that lifted Meituan, Pinduoduo and JD. If your strategy requires picking a fight with a hyperscaler, capitalize the long-term distribution cost into the decision.</p>
+</div>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 10</div>
+  <div class="lesson-claim">When the narrative ages out, "AI pivot" is the gravestone, not the resurrection.</div>
+  <p>360-GPT in 2023 is not a strategy; it is what a company does when its real strategy has run out. The signal of a successful late-stage reinvention is a quiet, focused, well-resourced bet in a single domain (NVIDIA into accelerated computing, Microsoft into cloud). 360's AI announcements have been loud, generalist, and Weibo-mediated — the exact opposite signature. The lesson for builders is that the gesture of pivoting is not the pivot.</p>
+</div>
+
+<footer class="sources">
+  <h2>Sources</h2>
+  <ol>
+    <li><a href="https://www.sec.gov/Archives/edgar/data/1509223/000119312511079762/df1a.htm">Qihoo 360 Technology Co. Ltd. — Form F-1, US SEC (March 2011)</a></li>
+    <li><a href="https://www.caixin.com/2010-05-18/100143732.html">"360的免费革命" — Caixin (May 2010)</a></li>
+    <li><a href="https://www.pandaily.com/qihoo-360-free-antivirus-china/">"How Qihoo 360 Killed Paid Antivirus in China" — Pandaily</a></li>
+    <li><a href="https://www.iresearch.com.cn/Detail/report?id=2015&isfree=0">iResearch — China Mobile Security Software Market Report (2014–2018 editions)</a></li>
+    <li><a href="https://www.36kr.com/p/1721787703297">"360手机卫士500M MAU背后" — 36Kr</a></li>
+    <li><a href="https://www.sec.gov/Archives/edgar/data/1509223/000119312516583028/d196045dsc13e3.htm">Qihoo 360 — Schedule 13E-3 (Take-Private), US SEC (June 2016)</a></li>
+    <li><a href="http://www.sse.com.cn/disclosure/listedinfo/announcement/c/2018-02-28/601360_20180228_1.pdf">江南嘉捷 / 三六零 — Reverse Merger Prospectus, SSE (February 2018)</a></li>
+    <li><a href="https://en.wikipedia.org/wiki/3721_Internet_Assistant">3721 Internet Assistant — Wikipedia background</a></li>
+    <li><a href="https://www.caixinglobal.com/2010-11-04/the-3q-war-explained-101040132.html">"The 3Q War Explained" — Caixin Global (November 2010)</a></li>
+    <li><a href="https://www.scmp.com/tech/article/3015820/how-tencent-qihoo-360-feud-shaped-chinas-internet">"How the Tencent–Qihoo 360 feud shaped China's internet" — SCMP</a></li>
+    <li><a href="https://www.techinasia.com/china-android-app-stores-2014">"The Wild West of China's Android app stores" — Tech in Asia (2014)</a></li>
+    <li><a href="https://www.zhihu.com/question/20146687">"360手机卫士到底做了什么" — Zhihu discussion thread</a></li>
+    <li><a href="https://shouji.360.cn/360mobilesafe/">360 Mobile Safe — official product page (shouji.360.cn)</a></li>
+    <li><a href="https://www.pandaily.com/why-qihoo-360-search-failed-baidu/">"Why 360 Search never broke Baidu" — Pandaily</a></li>
+    <li><a href="https://www.miui.com/security.html">MIUI Security — Xiaomi official documentation</a></li>
+    <li><a href="https://www.qianxin.com/about">Qi-Anxin (奇安信) — corporate background, the 2019 enterprise spinout from 360</a></li>
+    <li><a href="https://www.bloomberg.com/news/articles/2018-02-28/qihoo-360-soars-on-shanghai-debut-via-backdoor-listing">"Qihoo 360 Soars on Shanghai Debut" — Bloomberg (Feb 2018)</a></li>
+    <li><a href="https://www.caixinglobal.com/2023-04-11/zhou-hongyi-bets-360-on-ai-101040000.html">"Zhou Hongyi Bets 360 on AI" — Caixin Global (April 2023)</a></li>
+    <li><a href="https://book.douban.com/subject/27115749/">周鸿祎 — 《颠覆者:周鸿祎自传》(2017) — Douban entry</a></li>
+    <li><a href="http://www.sse.com.cn/disclosure/listedinfo/announcement/c/new/2024-03-30/601360_20240330_1.pdf">三六零 (601360) — 2023 Annual Report, SSE (March 2024)</a></li>
+  </ol>
+</footer>
+
+</div>
+</body>
+</html>
