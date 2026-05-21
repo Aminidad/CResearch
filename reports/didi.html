@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Didi Chuxing — Teardown</title>
+<link rel="stylesheet" href="assets/styles.css"></head><body>
+<div class="wrap">
+  <header class="report-head">
+    <div class="eyebrow">Product &amp; Strategic Teardown</div>
+    <h1>Didi Chuxing</h1>
+    <p class="subtitle">The super-app that won China's ride-hail war, then collided with Beijing.</p>
+    <div class="meta">
+      <span><strong>Founded:</strong> 2012</span>
+      <span><strong>HQ:</strong> Beijing</span>
+      <span><strong>Status:</strong> OTC (DIDIY) after 2021 NYSE delisting; HKEX listing in progress</span>
+      <span><strong>Scale:</strong> ~38.3M average daily transactions (Q3 2025), 2025 revenue RMB 226.7B</span>
+    </div>
+  </header>
+
+  <nav class="toc"><div class="toc-title">Contents</div><ol>
+    <li><a href="#s1">Snapshot</a></li>
+    <li><a href="#s2">Context &amp; Timing</a></li>
+    <li><a href="#s3">The Job-to-be-Done</a></li>
+    <li><a href="#s4">Product Walkthrough</a></li>
+    <li><a href="#s5">What They Got Right</a></li>
+    <li><a href="#s6">What They Got Wrong or Missed</a></li>
+    <li><a href="#s7">Blind Spots</a></li>
+    <li><a href="#s8">Tailwinds, Luck &amp; Ecosystem Advantages</a></li>
+    <li><a href="#s9">Moats &amp; Defensibility</a></li>
+    <li><a href="#s10">Lessons for Builders</a></li>
+  </ol></nav>
+
+  <section id="s1">
+    <h2><span class="num">01</span>Snapshot</h2>
+    <p>Didi Chuxing (滴滴出行) is China's dominant ride-hailing platform. Founded in 2012 by Cheng Wei, a former Alibaba sales manager, it began as a taxi-hailing app (Didi Dache) that paid drivers small subsidies to accept digital fares. Within four years it had absorbed its principal Chinese rival (Kuaidi Dache, 2015), acquired Uber's China operations (2016), and become a $35B-valued super-app spanning <strong>taxi, premium ride-hail, express, carpool (Hitch), designated driver (Daijia), freight, autonomous driving, EVs, and financial services</strong>.</p>
+    <p>Didi IPO'd on the NYSE on 30 June 2021 at $14/ADS, raising ~$4.4B. Two days later the Cyberspace Administration of China (CAC) opened a cybersecurity probe; within 48 hours the app was banned from Chinese app stores. By June 2022 Didi was delisted in New York, and in July 2022 it paid an RMB 8.026B (~$1.2B) fine. <a href="https://technode.com/2022/07/22/a-timeline-of-didi-and-its-year-long-cybersecurity-investigation/">[1]</a> By Q3 2025 the business had returned to GAAP profitability with average daily transactions of ~38.3M. <a href="https://finance.yahoo.com/news/didis-67-profit-surge-fuels-190352373.html">[2]</a></p>
+    <p>It is the canonical case study of <em>winning the market and losing the regulator</em>.</p>
+  </section>
+
+  <section id="s2">
+    <h2><span class="num">02</span>Context &amp; Timing</h2>
+    <p>Didi launched in September 2012 in Beijing with a simple insight: hailing a Beijing taxi at rush hour or in rain was effectively broken. Medallion supply was capped, dispatch was phone-based, and drivers cherry-picked passengers. Cheng Wei's first product was not a private-car platform like Uber, but a <em>taxi-summoning app</em>: small tips paid through Tencent's WeChat Pay nudged taxi drivers to accept fares they would otherwise ignore.</p>
+    <p>The market quickly bifurcated into two camps. Tencent backed Didi Dache; Alibaba backed Kuaidi Dache (founded the same year in Hangzhou). Between 2013 and 2014, both companies waged the now-legendary <strong>subsidy war</strong>: drivers and passengers received cash rebates per ride, funded by their backers. The two sides reportedly burned ~$700M combined before the war became existential for the BAT (Baidu/Alibaba/Tencent) parents. <a href="https://news.crunchbase.com/startups/how-didi-partnered-and-burned-its-way-to-market-leadership-in-china/">[3]</a></p>
+    <p>In <strong>February 2015</strong>, on the eve of Chinese New Year, Tencent's Pony Ma and Alibaba's Jack Ma agreed to merge the two combatants into Didi Kuaidi (rebranded Didi Chuxing in September 2015). Combined share &gt; 95% of taxi-hailing in China. <a href="https://english.ckgsb.edu.cn/knowledge/article/uber-didi-merger-ends-a-fierce-rivalry-for-market-share/">[4]</a></p>
+    <p>The merger was barely complete when <strong>Uber China</strong> arrived in force. Travis Kalanick personally led the assault, raising a dedicated $1.2B war chest and burning a reported $1B/year to win ~20% market share by 2016. <a href="https://stratechery.com/2016/didi-acquires-uber-china-why-uber-china-was-doomed-was-uber-china-worth-it-2/">[5]</a> Didi countered by raising a single $7B round in mid-2016 led by Apple ($1B), SoftBank, and China Life, capping a cumulative ~$10B raised between the two combatants. <a href="https://www.npr.org/2016/05/13/477974560/apple-invests-1-billion-in-chinese-ride-hailing-company-didi-chuxing">[6]</a></p>
+    <p>In August 2016, Uber sold its China operation to Didi for a ~17.7% economic stake (5.89% voting), and Didi invested $1B back into Uber. <span class="tag tag-analyst">Analyst view</span> The deal was a tacit admission by Kalanick that local-rival economics in China — combined with Tencent and Alibaba's superapp distribution — made organic victory impossible.</p>
+  </section>
+
+  <section id="s3">
+    <h2><span class="num">03</span>The Job-to-be-Done</h2>
+    <p>Christensen's framing forces precision. Didi serves multiple jobs across multiple segments — and the company's biggest strategic decisions have hinged on which job it prioritized at which moment.</p>
+    <table>
+      <thead><tr><th>Segment</th><th>Job</th><th>Old solution</th><th>Didi's solution</th></tr></thead>
+      <tbody>
+        <tr><td>Urban commuter, rush hour</td><td>"Help me reach my destination in the next 15 minutes when the street is full of empty cabs ignoring me."</td><td>Wave + pray; call dispatch (phone tree)</td><td>Didi Dache (taxi-hailing with WeChat tip)</td></tr>
+        <tr><td>Aspirational middle class</td><td>"Get me a better-than-taxi experience at a price I can justify."</td><td>Private hire (黑车) — informal, unsafe</td><td>Didi Express / Premier / Luxe</td></tr>
+        <tr><td>Drunk professional after a banquet</td><td>"Get me and my car home safely without losing my license."</td><td>Friend-of-friend favor; nothing</td><td>Didi Daijia (代驾, designated driver)</td></tr>
+        <tr><td>Cost-sensitive intercity traveler</td><td>"Get me from Beijing to Tianjin cheaper than rail."</td><td>Long-distance bus, illegal carpool</td><td>Didi Hitch (顺风车)</td></tr>
+        <tr><td>Small-shop owner</td><td>"Move this furniture across town today."</td><td>Call a guy with a van; haggle</td><td>Didi Freight (货运)</td></tr>
+      </tbody>
+    </table>
+    <p>The <strong>Daijia (designated driver)</strong> vertical is the most overlooked. China's drunk-driving laws are harsh — even minor BAC means license suspension and possible criminal liability. The traditional fix was an informal cottage industry of guys with foldable scooters who would drive you home in your own car for ~RMB 100. Didi Daijia, launched July 2015, formalized this into a tap-to-summon service that now operates in ~200 cities. <a href="https://en.wikipedia.org/wiki/DiDi">[7]</a> <span class="tag tag-likely">Likely</span> No Western ride-hail platform replicated this — Uber never had a designated-driver SKU at scale.</p>
+    <p><span class="tag tag-analyst">Analyst view</span> Didi's true JTBD insight was that <em>"get me where I need to go"</em> is not one job but a portfolio of jobs separated by income, sobriety, urgency, group size, and cargo. By owning all of them on one app, Didi converted single-purpose ride-hail into <em>ambient urban mobility</em>.</p>
+  </section>
+
+  <section id="s4">
+    <h2><span class="num">04</span>Product Walkthrough</h2>
+    <div class="callout"><strong>Methodology note:</strong> The Didi app is not available on Western app stores and requires a China-issued phone number to register. The walkthrough below synthesizes published reviews, App Store screenshots, 36Kr product breakdowns, and the company's own marketing materials. <span class="tag tag-unknown">Unknown</span> Some 2024–2025 UI changes may not be captured.</p></div>
+
+    <h3>Onboarding</h3>
+    <p>Login is phone-number + SMS OTP, gated by China real-name verification (实名认证) that ties the account to a national ID. Payment defaults to WeChat Pay or Alipay — both are typically already authorized for the user, so the time from app-install to first ride request is &lt;60 seconds. <span class="tag tag-likely">Likely</span> This is materially faster than the U.S. Uber onboarding, which requires manual credit-card entry.</p>
+
+    <h3>Core ride-hail flow</h3>
+    <ol>
+      <li>Home tab opens to a map centered on the user's pinned location, with a horizontal scroller of mobility verticals: 快车 (Express) / 优享 (Premier) / 出租车 (Taxi) / 拼车 (Carpool) / 豪华 (Luxe) / 顺风车 (Hitch) / 代驾 (Daijia) / 公交 (Bus).</li>
+      <li>The destination box auto-suggests recents and common POIs from the user's calendar/SMS context (Android only).</li>
+      <li>After selecting destination, the user sees a multi-tier price quote ("Express ¥24 · 5 min ETA / Premier ¥38 · 3 min ETA / Taxi metered ¥26 · 8 min ETA"). The user can <em>multi-select</em> tiers — Didi will dispatch whichever responds first.</li>
+      <li>Match: driver photo, plate, rating, and a single-tap "Share trip" that pushes a live link to a WeChat contact.</li>
+      <li>In-ride: emergency button (added post-2018 scandal), automatic trip recording, and real-time route deviation alerts to the rider.</li>
+      <li>Payment is automatic on arrival via stored Pay token.</li>
+    </ol>
+
+    <h3>Daijia (designated driver) flow</h3>
+    <p>Conceptually distinct: the user is summoning a driver to come to <em>them and their car</em>, not a vehicle. The flow:</p>
+    <ol>
+      <li>Switch to Daijia tab; the map shows nearby driver icons each with a small foldable-scooter glyph.</li>
+      <li>Pickup address defaults to GPS but is editable (banquet halls are often hard to GPS-pin).</li>
+      <li>The driver arrives on a foldable electric scooter that he stows in the user's trunk.</li>
+      <li>The driver enters the user's car. In-app insurance auto-binds for the ride. Distance + time are metered.</li>
+      <li>On arrival, driver unfolds scooter and rides to the next gig.</li>
+    </ol>
+
+    <h3>Nielsen's 10 heuristics — applied</h3>
+    <table>
+      <thead><tr><th>Heuristic</th><th>Didi's posture</th></tr></thead>
+      <tbody>
+        <tr><td>Visibility of system status</td><td>Strong. Real-time map, ETA, and driver progress bars. Post-2018 the trip-recording indicator is persistent.</td></tr>
+        <tr><td>Match between system and real world</td><td>Strong. Uses Chinese transport vocabulary (出租车 vs. 快车) familiar to all users.</td></tr>
+        <tr><td>User control &amp; freedom</td><td>Mixed. Cancellation is easy early; late cancellation triggers a fee. No good undo for accidentally selecting Luxe.</td></tr>
+        <tr><td>Consistency &amp; standards</td><td>Strong within ride-hail; weaker across verticals (Freight UI feels bolted on).</td></tr>
+        <tr><td>Error prevention</td><td>Improved post-2018: face-verification at driver login, audio recording, route-deviation alerts.</td></tr>
+        <tr><td>Recognition over recall</td><td>Strong. Recents, frequent POIs, and one-tap "home" / "work" shortcuts.</td></tr>
+        <tr><td>Flexibility &amp; efficiency</td><td>Power-user features (multi-tier dispatch, scheduled rides, corporate accounts) are first-class.</td></tr>
+        <tr><td>Aesthetic &amp; minimalist design</td><td>Weak. The home screen is a dense superapp grid — closer to Meituan than to Uber. <span class="tag tag-analyst">Analyst view</span> This is intentional for the Chinese market and would feel cluttered to Western users.</td></tr>
+        <tr><td>Help users recognize, diagnose, recover from errors</td><td>Adequate. Driver/route problems route to a chat-based support agent with mostly templated replies.</td></tr>
+        <tr><td>Help &amp; documentation</td><td>Adequate. FAQ buried; safety center prominent after 2018.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="s5">
+    <h2><span class="num">05</span>What They Got Right</h2>
+
+    <h3>Product execution</h3>
+    <ul>
+      <li><strong>Started with taxi-hail, not private-car.</strong> Unlike Uber, Didi did not try to create new supply on day one. It took the existing 1M+ Chinese taxi drivers and gave them an iPhone-shaped lead-gen tool. Supply was instant; the WeChat-tip mechanic created driver loyalty before any subsidy war began.</li>
+      <li><strong>WeChat Pay integration in 2013.</strong> Tencent backing meant Didi was the canonical "use case" Tencent used to onboard ~100M users to WeChat Pay. Payment was a feature, not friction.</li>
+      <li><strong>Multi-tier dispatch.</strong> Letting riders queue across Express + Taxi + Premier simultaneously matched the supply-side reality of fragmented Chinese mobility supply and reduced average match times below Uber's equivalents.</li>
+      <li><strong>Daijia as a category-creating vertical.</strong> A profitable, contribution-positive service with negligible Western analogue. Estimated to operate in ~200 cities. <a href="https://en.wikipedia.org/wiki/DiDi">[7]</a></li>
+      <li><strong>Post-2018 safety re-architecture.</strong> Persistent audio recording, face-ID driver login, one-tap emergency contact push, route-deviation alerts. This took 8+ months and Hitch was shut down for over a year. Painful but ultimately a moat: smaller rivals couldn't match the safety investment.</li>
+    </ul>
+
+    <h3>Strategic execution</h3>
+    <ul>
+      <li><strong>The Kuaidi merger (Feb 2015).</strong> Cheng Wei convinced both Tencent <em>and</em> Alibaba to merge their proxies — a feat of capital-allocation diplomacy that ended the subsidy hemorrhage and concentrated Chinese mobility under one cap table. <a href="https://technode.com/2015/02/14/didi-dache-and-kuaidi-dache-confirm-merger/">[8]</a></li>
+      <li><strong>Apple's $1B in May 2016.</strong> Strategic, not financial. Apple got a window into China auto/mobility data; Didi got a non-Chinese, non-VC anchor that signaled to Beijing that foreign capital approved of Didi over Uber. <a href="https://www.npr.org/2016/05/13/477974560/apple-invests-1-billion-in-chinese-ride-hailing-company-didi-chuxing">[6]</a> The political optics arguably mattered more than the cash.</li>
+      <li><strong>Acquiring Uber China (Aug 2016).</strong> Didi paid in equity (Uber took ~17.7% economic stake in Didi) rather than cash. Didi got a competitor's retreat and a board observer at its biggest global counterpart. <a href="https://stratechery.com/2016/didi-acquires-uber-china-why-uber-china-was-doomed-was-uber-china-worth-it-2/">[5]</a></li>
+      <li><strong>Cross-investing in global ride-hail.</strong> Didi at one point held stakes in Lyft, Grab, Ola, Careem, 99, and Taxify — a "United Nations of anti-Uber alliances" that hedged the global market without the operational cost of running it. <span class="tag tag-analyst">Analyst view</span> Most have since been written down, but the option value was real in 2015–2018.</li>
+      <li><strong>The 99 acquisition (Jan 2018).</strong> Bought Brazil's #1 ride-hail player for ~$1B — Didi's only durable foreign operating beachhead. <a href="https://techcrunch.com/2018/01/03/report-chinas-didi-to-buy-brazils-99-in-1b-deal-to-take-on-latin-america/">[9]</a></li>
+    </ul>
+  </section>
+
+  <section id="s6">
+    <h2><span class="num">06</span>What They Got Wrong or Missed</h2>
+
+    <h3>The 2018 Hitch murders</h3>
+    <p>Didi's Hitch carpool service (顺风车) was positioned as a "social" experience — drivers could see passenger photos, prior ratings, and even leave flirty comments. In May 2018 a flight attendant was raped and murdered by a Hitch driver in Zhengzhou. Three months later, on 24 August 2018, a 20-year-old surnamed Zhao was raped and murdered in Wenzhou by a Hitch driver — <em>a day after a different passenger had reported the same driver for harassment, with no action taken</em>. <a href="https://www.scmp.com/tech/article/2161341/didi-rocked-second-passenger-killing-three-months-despite-additional-security">[10]</a> Didi shut Hitch nationwide, fired the GM and the VP of customer service, and rebuilt the safety stack from scratch. <a href="https://www.caixinglobal.com/2018-08-27/didi-responsible-for-latest-killing-of-female-rider-government-says-101319141.html">[11]</a></p>
+    <p><span class="tag tag-analyst">Analyst view</span> The deeper failure was design: Hitch had been deliberately gamified as "social" because it drove engagement and supply. Didi optimized the carpool product for marketplace liquidity at the cost of passenger safety, and the system caught up to them.</p>
+
+    <h3>The July 2021 IPO and CAC probe</h3>
+    <p>Didi pushed its NYSE IPO through on 30 June 2021 despite — by multiple subsequent press reports — explicit warnings from the CAC to delay until a cybersecurity review could be completed. <a href="https://technode.com/2021/07/05/how-did-didi-get-in-trouble-with-data-regulators/">[12]</a> Within 48 hours of trading, the CAC announced a national-security probe; within 96 hours the app was removed from Chinese app stores (existing users could keep riding; no new installs). The stock cratered. Didi delisted from the NYSE in June 2022 and accepted an RMB 8.026B fine in July 2022. <a href="https://technode.com/2022/07/22/a-timeline-of-didi-and-its-year-long-cybersecurity-investigation/">[1]</a></p>
+    <p><span class="tag tag-analyst">Analyst view</span> The IPO timing was a strategic blunder of historic magnitude. SoftBank and other late-stage investors needed the liquidity; management bet that Beijing would not actively block a fait-accompli listing. They were wrong. The episode effectively ended the era of Chinese tech IPOs on U.S. exchanges and froze ~$80B of Didi's market cap.</p>
+
+    <h3>International (ex-Brazil)</h3>
+    <p>Didi expanded to Mexico (2018), Australia (2018), Chile/Colombia (2019), Japan (taxi only via SoftBank JV), and Costa Rica. Outside Brazil, none became a #1 market — Uber retained leadership in Mexico, and Didi's Japan footprint remains taxi-only. <a href="https://techcrunch.com/2018/01/03/report-chinas-didi-to-buy-brazils-99-in-1b-deal-to-take-on-latin-america/">[9]</a></p>
+
+    <h3>ERRC grid</h3>
+    <table>
+      <thead><tr><th>Action</th><th>What</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Eliminate</strong></td><td>Hitch's "social" UX (driver-visible passenger photos, comment threads)</td><td>It directly enabled predator selection. Re-launched with stripped-back, anonymized UI in 2019.</td></tr>
+        <tr><td><strong>Reduce</strong></td><td>Foreign-listed equity dependence; aggressive cross-border data flows</td><td>The IPO debacle showed that capital structure is a regulatory variable, not a financial one.</td></tr>
+        <tr><td><strong>Raise</strong></td><td>Driver vetting (criminal background, behavioral monitoring); in-trip recording</td><td>Post-2018 the bar moved from "ratings filter" to "active surveillance."</td></tr>
+        <tr><td><strong>Create</strong></td><td>An onshore-listed (HKEX), CAC-aligned data architecture; Robotaxi joint ventures with OEMs</td><td>Position Didi as a national-champion mobility-data platform, not a Cayman holdco.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="s7">
+    <h2><span class="num">07</span>Blind Spots</h2>
+    <ul>
+      <li><strong>Political naivete on the IPO.</strong> Cheng Wei is an ex-Alibaba sales manager, not a princeling. <span class="tag tag-likely">Likely</span> Didi misjudged how much "Common Prosperity" and data-sovereignty politics had shifted between 2020 (Ant Group halt) and mid-2021. The Ant precedent should have been read as a warning shot; instead it was read as Ant-specific.</li>
+      <li><strong>International expansion as portfolio, not operation.</strong> Didi's preferred international move was minority investment (Lyft, Grab, Careem, Ola). When it tried direct operation — Mexico, Australia, Japan — it learned that ride-hail localization is not capital-bound; it is government-relations and supply-acquisition bound. Brazil worked because it bought the incumbent (99).</li>
+      <li><strong>Autonomous-vehicle strategy is partnership-shaped, not vertically integrated.</strong> DiDi Autonomous Driving spun out and raised at a $1.1B valuation in 2021. <a href="https://www.robotics247.com/article/didi_autonomous_driving_to_raise_300m_bringing_valuation_to_1.1b">[13]</a> Compared to Waymo's vertical stack or Pony.ai/Tencent integration, Didi is a fleet operator that hopes to license self-driving — leaving the highest-margin layer to someone else. <span class="tag tag-analyst">Analyst view</span> This is the same mistake Uber arguably made.</li>
+      <li><strong>Hitch's UX was an institutional blind spot, not a product bug.</strong> The "social" framing came from senior product leadership. <span class="tag tag-likely">Likely</span> No one inside Didi had threat-modeled the platform against the worst 1% of male drivers.</li>
+      <li><strong>Data-as-asset framing.</strong> Pre-2021, Didi pitched its mobility data as a strategic resource (urban planning partnerships, traffic-control APIs). Post-2021, Beijing reframed that same data as a state asset that Didi merely custodied. The company had not seen this coming.</li>
+    </ul>
+  </section>
+
+  <section id="s8">
+    <h2><span class="num">08</span>Tailwinds, Luck &amp; Ecosystem Advantages</h2>
+    <ul>
+      <li><strong>Tencent + Alibaba dual backing.</strong> Almost no Chinese consumer company has been simultaneously embraced by both BAT giants. The Kuaidi merger forced this; it survived because Didi was strategic to both. Tencent provided WeChat Pay distribution; Alibaba provided Alipay distribution and Amap routing.</li>
+      <li><strong>Smartphone S-curve timing.</strong> Didi launched in late 2012 with Chinese 3G smartphone penetration crossing ~25% and WeChat at ~200M MAU. The next 36 months saw both metrics roughly triple. Didi rode the demand curve, not the other way around.</li>
+      <li><strong>Beijing's taxi medallion frustration.</strong> Beijing capped taxi licenses near 67,000 for over a decade while population doubled. The latent unmet hailing demand was enormous and politically tolerated because the alternative (more medallions) threatened existing operators. Didi monetized that gap with a digital layer that didn't require touching medallion politics.</li>
+      <li><strong>Travis Kalanick's distraction.</strong> By 2016 Uber HQ was managing a sexual-harassment crisis, an FTC probe, and a brewing Waymo lawsuit. Uber China's autonomy and resourcing degraded at exactly the moment Didi raised its $7B war chest. <span class="tag tag-analyst">Analyst view</span> Didi might still have won, but Uber's self-inflicted damage made the timeline shorter and the price (~17.7% equity) cheaper.</li>
+      <li><strong>Cheng Wei's Alibaba pedigree.</strong> Cheng worked under Wang Gang and operated in a sales-led culture that prized hand-to-hand combat with regional governments. <span class="tag tag-likely">Likely</span> This shaped Didi's willingness to operate in regulatory gray zones (e.g. private-car dispatch in cities where it was technically illegal) — a willingness Western VCs and U.S. competitors lacked.</li>
+    </ul>
+  </section>
+
+  <section id="s9">
+    <h2><span class="num">09</span>Moats &amp; Defensibility</h2>
+    <p>Hamilton Helmer's 7 Powers, applied honestly:</p>
+    <table>
+      <thead><tr><th>Power</th><th>Does Didi have it?</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>Scale economies</td><td><strong>Yes</strong></td><td>Fixed dispatch/ML/safety infra spread over ~38M daily transactions. Per-ride engineering cost is rounding error.</td></tr>
+        <tr><td>Network economies</td><td><strong>Yes — the core moat</strong></td><td>Liquidity flywheel: more drivers → shorter ETA → more riders → more drivers. The 95%+ post-merger share made it self-reinforcing and nearly impossible to attack city-by-city.</td></tr>
+        <tr><td>Counter-positioning</td><td><strong>Partial</strong></td><td>Didi's multi-tier dispatch (taxi + private-car on one screen) is awkward for any incumbent taxi-medallion operator to copy without cannibalizing themselves. Less defensible vs. another digital-native entrant.</td></tr>
+        <tr><td>Switching costs</td><td><strong>Weak</strong></td><td>Riders multi-home easily; drivers historically ran multiple apps. Loyalty is convenience-driven, not lock-in-driven.</td></tr>
+        <tr><td>Branding</td><td><strong>Moderate</strong></td><td>"Didi" is verbed in Mandarin ("叫个滴滴") the way "Uber" is in English. Damaged by 2018 scandals; partially repaired.</td></tr>
+        <tr><td>Cornered resource</td><td><strong>Partial</strong></td><td>Mobility-data trove (15M+ drivers, 8 years of trip data) is genuinely unique. But the 2021 CAC probe reframed this as a contingent license, not a property right.</td></tr>
+        <tr><td>Process power</td><td><strong>Yes</strong></td><td>Dispatch-matching ML, surge-pricing, multi-tier auction routing — these are operational secrets refined over ~10B rides. Hard to replicate from scratch.</td></tr>
+      </tbody>
+    </table>
+    <p><span class="tag tag-analyst">Analyst view</span> The 7 Powers table flatters Didi. The honest moat is one-and-a-half powers: a dominant network effect inside one country (China), reinforced by process power. Cornered resource is conditional on Beijing's continued tolerance. Outside China, Didi has none of these powers, which is why 99 (the only profitable foreign unit) is itself a network-effect monopoly purchased pre-built.</p>
+  </section>
+
+  <section id="s10">
+    <h2><span class="num">10</span>Lessons for Builders</h2>
+
+    <div class="lesson"><strong>1. Don't fight supply — borrow it first.</strong> Didi's pre-Uber genius was using existing taxi drivers as a zero-CAC supply layer. Private-car dispatch came after Didi already had liquidity. If your marketplace requires creating new supply on day one, you are entering on hard mode.</div>
+
+    <div class="lesson"><strong>2. Subsidy wars are a form of capital diplomacy.</strong> The Kuaidi war ended not when Didi won but when Tencent and Alibaba decided to stop bleeding each other. If your moat depends on a subsidy you cannot fund alone, your real competitor is your investor's patience.</div>
+
+    <div class="lesson"><strong>3. A super-app's home screen is a portfolio statement.</strong> Daijia and Freight don't share economics with ride-hail; they share a user. Multi-vertical from inside one app trades aesthetic minimalism for CAC amortization. Pick a side per market — the answer in China is different from the answer in San Francisco.</div>
+
+    <div class="lesson"><strong>4. Capital structure is a regulatory variable.</strong> Where you list, what currency you raise in, and whose pension funds own your free float are political facts, not financial ones. Didi learned this with a $1.2B fine and an $80B market-cap haircut.</div>
+
+    <div class="lesson"><strong>5. "Social" features in safety-critical marketplaces are a liability.</strong> Hitch's flirty UX existed because it juiced engagement. The post-2018 rebuild proved a marketplace can survive losing those features. Threat-model from the worst 1% of the supply side, not the median.</div>
+
+    <div class="lesson"><strong>6. International expansion via M&amp;A &gt; greenfield, almost always.</strong> Brazil (99) worked. Mexico, Australia, Japan did not. If you cannot acquire the incumbent network, your second-best move is usually to invest in them rather than fight them — Didi's stakes in Grab/Ola/Lyft were cheap optionality on a market it could not run directly.</div>
+
+    <div class="lesson"><strong>7. Network effects are local.</strong> Didi's near-monopoly in China bought it almost nothing in Brazil and zero in Mexico. Liquidity is a city-level phenomenon. Don't conflate national dominance with a transferable moat.</div>
+
+    <div class="lesson"><strong>8. When regulators warn you, the question is not "are they bluffing" — it is "what is the price of being wrong."</strong> The CAC asked Didi to delay. Didi calculated that listing first and apologizing later was tolerable. The price turned out to be the company's U.S. listing and roughly half of its valuation.</div>
+
+    <div class="lesson"><strong>9. Vertical integration on the picks-and-shovels of your future is rarely optional.</strong> Didi is letting OEM partners and the autonomous-driving spin-out own the highest-margin future layer of mobility. If self-driving works at scale, the platform that controls the autonomy stack — not the dispatch app — captures the rent.</div>
+
+    <div class="lesson"><strong>10. The boring vertical may be the most profitable one.</strong> Daijia is unsexy: a guy on a foldable scooter drives a drunk uncle home. It is also <span class="tag tag-likely">Likely</span> one of Didi's highest-margin verticals, with no Western analogue and almost no competitor. Look for the unsexy vertical your competitors are too cool to build.</div>
+  </section>
+
+  <footer class="sources">
+    <h2>Sources</h2>
+    <ol>
+      <li><a href="https://technode.com/2022/07/22/a-timeline-of-didi-and-its-year-long-cybersecurity-investigation/">TechNode — Timeline of Didi and its year-long cybersecurity investigation (Jul 2022)</a></li>
+      <li><a href="https://finance.yahoo.com/news/didis-67-profit-surge-fuels-190352373.html">Yahoo Finance / Bloomberg — Didi's 67% profit surge fuels HK comeback talk</a></li>
+      <li><a href="https://news.crunchbase.com/startups/how-didi-partnered-and-burned-its-way-to-market-leadership-in-china/">Crunchbase News — How Didi Partnered And Burned Its Way To Market Leadership</a></li>
+      <li><a href="https://english.ckgsb.edu.cn/knowledge/article/uber-didi-merger-ends-a-fierce-rivalry-for-market-share/">CKGSB Knowledge — Uber-Didi Merger Ends a Fierce Rivalry</a></li>
+      <li><a href="https://stratechery.com/2016/didi-acquires-uber-china-why-uber-china-was-doomed-was-uber-china-worth-it-2/">Stratechery (Ben Thompson) — Didi Acquires Uber China, Why Uber China Was Doomed</a></li>
+      <li><a href="https://www.npr.org/2016/05/13/477974560/apple-invests-1-billion-in-chinese-ride-hailing-company-didi-chuxing">NPR — Apple Invests $1 Billion in Chinese Ride-Hailing Company Didi Chuxing</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/DiDi">Wikipedia — DiDi</a></li>
+      <li><a href="https://technode.com/2015/02/14/didi-dache-and-kuaidi-dache-confirm-merger/">TechNode — Didi Dache and Kuaidi Dache Confirm Merger (Feb 2015)</a></li>
+      <li><a href="https://techcrunch.com/2018/01/03/report-chinas-didi-to-buy-brazils-99-in-1b-deal-to-take-on-latin-america/">TechCrunch — China's Didi to buy Brazil's 99 in $1B deal</a></li>
+      <li><a href="https://www.scmp.com/tech/article/2161341/didi-rocked-second-passenger-killing-three-months-despite-additional-security">SCMP — Didi rocked by second passenger killing in three months</a></li>
+      <li><a href="https://www.caixinglobal.com/2018-08-27/didi-responsible-for-latest-killing-of-female-rider-government-says-101319141.html">Caixin Global — Beijing Blasts Didi After Another Passenger Killed</a></li>
+      <li><a href="https://technode.com/2021/07/05/how-did-didi-get-in-trouble-with-data-regulators/">TechNode — How did Didi get in trouble with data regulators?</a></li>
+      <li><a href="https://www.robotics247.com/article/didi_autonomous_driving_to_raise_300m_bringing_valuation_to_1.1b">Robotics 24/7 — DiDi Autonomous Driving to Raise $300M at $1.1B valuation</a></li>
+      <li><a href="https://www.sec.gov/Archives/edgar/data/0001764757/000110465922054213/didi-20211231x20f.htm">SEC EDGAR — DiDi Global Inc. Form 20-F (FY2021)</a></li>
+      <li><a href="https://digichina.stanford.edu/work/forum-unpacking-the-didi-decision/">Stanford DigiChina — Forum: Unpacking the DiDi Decision</a></li>
+      <li><a href="https://fortune.com/2021/07/09/didi-ipo-stock-data-crackdown-china-wall-street-investors/">Fortune — How Didi's IPO debacle doomed China's love affair with Wall Street</a></li>
+      <li><a href="https://www.scmp.com/tech/big-tech/article/3158255/didi-delist-new-york-stock-exchange-and-plans-hong-kong-ipo">SCMP — Didi to delist from NYSE and plan Hong Kong IPO</a></li>
+    </ol>
+  </footer>
+</div></body></html>

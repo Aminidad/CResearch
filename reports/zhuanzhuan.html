@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zhuanzhuan — Product &amp; Strategic Teardown</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="report-head">
+  <div class="eyebrow">Product &amp; Strategic Teardown</div>
+  <h1>Zhuanzhuan (转转)</h1>
+  <p class="subtitle">How a 58.com spin-out tried to out-trust Xianyu by putting an inspection lab between buyers and sellers of used phones.</p>
+  <div class="meta">
+    <span><strong>Founded:</strong> 2015</span>
+    <span><strong>HQ:</strong> Beijing</span>
+    <span><strong>Parent:</strong> Spun out of 58.com / 58 Group; Tencent-backed</span>
+    <span><strong>Status:</strong> Private (merged with Found.com / 找靓机 in 2020)</span>
+    <span><strong>Scale:</strong> ~100M+ registered users (reported)</span>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="toc-title">Contents</div>
+  <ol>
+    <li><a href="#snapshot">Snapshot</a></li>
+    <li><a href="#context">Context &amp; Timing</a></li>
+    <li><a href="#jtbd">The Job-to-be-Done</a></li>
+    <li><a href="#walkthrough">Product Walkthrough</a></li>
+    <li><a href="#right">What They Got Right</a></li>
+    <li><a href="#wrong">What They Got Wrong or Missed</a></li>
+    <li><a href="#blind">Blind Spots</a></li>
+    <li><a href="#tailwinds">Tailwinds</a></li>
+    <li><a href="#moats">Moats</a></li>
+    <li><a href="#lessons">Lessons for Builders</a></li>
+  </ol>
+</nav>
+
+<section id="snapshot">
+<h2>1. Snapshot</h2>
+<p>Zhuanzhuan — literally "turn turn" or "transfer transfer" — is a Chinese C2C resale marketplace that, by 2017, had taken a contrarian bet against Alibaba's Xianyu: it would not be a friction-free peer-to-peer flea market. Instead, it would insert itself between buyer and seller, take physical possession of every used smartphone, grade it, and resell it with a warranty. The platform launched in late 2015 as an internal project at 58.com (the Craigslist-equivalent classifieds giant), spun out under its own brand, and in 2017 took a $200M investment from Tencent at a reported $1B+ valuation <a href="#s1">[1]</a>.</p>
+<p>The company's strategic identity is built on three observations: (1) used-electronics is the only resale category with enough unit price to support inspection logistics, (2) Xianyu's listings-only model leaves a trust gap that Chinese consumers experience as recurring loss, and (3) WeChat — once Tencent backed the bet — could distribute a mini-program at near-zero CAC. In September 2020 Zhuanzhuan completed a strategic merger with Found.com (找靓机), a refurbished-phone specialist, signaling a shift from horizontal C2C marketplace toward a vertically integrated used-phone operator <a href="#s2">[2]</a>. <span class="tag tag-analyst">Analyst-view</span> the merger is the clearest admission that the inspection model only pencils out at scale in a single, high-ASP vertical.</p>
+</section>
+
+<section id="context">
+<h2>2. Context &amp; Timing</h2>
+<p>By 2015, China's C2C resale market was structurally mispriced. Xianyu, launched 2014 by Alibaba off Taobao's identity graph, had captured the general "stuff you don't want anymore" use case with the speed and friction-cost of a classifieds app: list it, chat over IM, meet in person or ship at your own risk <a href="#s3">[3]</a>. Xianyu's supply-side flywheel was unmatched — every Taobao buyer had an account already — but its trust mechanics were thin: condition was self-described, photos were seller-supplied, and dispute resolution was reactive. For low-cost items (a used hairdryer, a textbook) this was fine. For a 2,000 RMB used iPhone it was a recurring source of complaints, knockoffs, and "the screen was fine when I shipped it" arbitration.</p>
+<p>Three vectors converged in 2015:</p>
+<ul>
+  <li><strong>58.com's classifieds incumbency was eroding.</strong> Mobile had disaggregated 58's horizontal listings business into vertical apps (Anjuke for housing, Lalamove for moving). Resale was an obvious vertical to spin out. <span class="tag tag-likely">Likely</span></li>
+  <li><strong>The smartphone replacement cycle was accelerating.</strong> By 2015 China was shipping ~430M smartphones a year, and the urban replacement cycle had compressed to ~18 months <a href="#s4">[4]</a>. That meant a structurally growing supply of two-year-old, still-valuable phones with no good liquidation channel beyond shady backstreet shops in Huaqiangbei.</li>
+  <li><strong>Tencent needed a Xianyu counter.</strong> Alibaba's lock on commerce was Tencent's most uncomfortable strategic asymmetry. Backing a credible C2C resale platform — and routing it through WeChat — was a relatively cheap defensive bet. The 2017 $200M check formalized that posture <a href="#s1">[1]</a>.</li>
+</ul>
+<p>Timing was good on the demand side (trust crisis + replacement cycle) and good on the distribution side (WeChat mini-programs launched January 2017, mid-stride with Zhuanzhuan's growth phase). It was unforgiving on the supply side: Xianyu's identity-graph head start was already two years compounded.</p>
+</section>
+
+<section id="jtbd">
+<h2>3. The Job-to-be-Done</h2>
+<p>For the price-sensitive Chinese consumer selling or buying a used smartphone, laptop, or camera, the job is: <em>"give me real condition information and protect me from fakes and lemons so I can transact without becoming a detective."</em></p>
+<p>Pre-Zhuanzhuan, this job was performed across a patchwork:</p>
+<ul>
+  <li><strong>Xianyu / Taobao listings</strong> — high liquidity, low trust. Buyer accepted condition risk.</li>
+  <li><strong>Baidu Tieba / specialist forums</strong> — slightly better trust via repeat reputation, very low liquidity, almost no consumer protection.</li>
+  <li><strong>In-person trades</strong> at Huaqiangbei-style electronics markets — direct inspection possible, but the buyer is a layperson facing a professional reseller.</li>
+  <li><strong>OEM trade-in</strong> programs — Apple Trade-In and equivalents existed but offered punitive valuations versus the C2C ceiling.</li>
+</ul>
+<p>Zhuanzhuan's positioning was that none of these solved the underlying job: <em>credible condition disclosure by a neutral third party</em>. The platform's central product artifact — a multi-page inspection report with standardized grading (typically across screen condition, body wear, battery health, network function, peripherals) — is a direct manifestation of that JTBD <a href="#s5">[5]</a>.</p>
+<div class="callout">
+<div class="callout-title">Functional vs. emotional job</div>
+<p>The <em>functional</em> job is grading. The <em>emotional</em> job, often louder for Chinese consumers burned by Taobao knockoffs, is "let me stop being the fool." Zhuanzhuan's inspection report is doing emotional work as much as informational work — it transfers the burden of trust from the buyer to an institution. <span class="tag tag-analyst">Analyst-view</span></p>
+</div>
+</section>
+
+<section id="walkthrough">
+<h2>4. Product Walkthrough</h2>
+<div class="callout">
+<div class="callout-title">Methodology note</div>
+<p>No live screenshots are reproduced here. The walkthrough below is reconstructed from published reviews on Pandaily and TechNode, App Store descriptions, and Found.com / Zhuanzhuan promotional materials circa 2019–2022 <a href="#s6">[6]</a><a href="#s7">[7]</a>. Specific flow details may have shifted; structural mechanics are stable.</p>
+</div>
+
+<h3>Seller flow ("Official Inspection" / 官方验机)</h3>
+<ol>
+  <li>Seller opens the Zhuanzhuan app or WeChat mini-program, picks a category (e.g., iPhone 13 Pro), and gets an estimated price range based on model + self-declared condition.</li>
+  <li>Seller chooses between "post-it-yourself" (C2C, no inspection, free, low fee) or "official inspection" (ship to Zhuanzhuan, get graded, listing auto-generated).</li>
+  <li>Selecting inspection triggers a free pickup logistics flow (SF Express or in-house). Device is shipped to a Zhuanzhuan inspection center.</li>
+  <li>Inspection (reportedly 30–70+ standardized checks) produces a grading report with photos, function tests, and a recommended listing price. Seller approves or rejects.</li>
+  <li>Listing goes live with the inspection report attached. On sale, Zhuanzhuan ships the device directly from its warehouse to the buyer and remits proceeds to the seller after a return window. <span class="tag tag-likely">Likely</span> the seller never sees the buyer.</li>
+</ol>
+
+<h3>Buyer flow</h3>
+<ol>
+  <li>Browse by category, filter by grade (e.g., 95-new, 9-new, 8-new — China's standard used-electronics grade ladder).</li>
+  <li>Tap a listing — see the inspection report inline (photos of every scuff, battery health %, function-by-function pass/fail).</li>
+  <li>Pay via WeChat Pay or Alipay; funds held in escrow.</li>
+  <li>Receive device; 7-day no-reason return window; warranty (typically 180 days on inspected devices) for functional defects.</li>
+</ol>
+
+<h3>Trade-in upgrade flow</h3>
+<p>Zhuanzhuan operates trade-in partnerships embedded in JD.com checkout and certain OEM channels: estimate your old device's value, lock the credit, then it's automatically deducted from your new-phone purchase. Old device ships back via the same logistics network. This is essentially the inspection flow with a JD shopping cart bolted to its output. <a href="#s8">[8]</a></p>
+
+<h3>WeChat mini-program entry</h3>
+<p>The WeChat mini-program is the highest-leverage acquisition surface. It removes the install step, inherits WeChat ID, and supports "share to chat" which is how Chinese listings spread socially (a seller forwards a listing to a buyer in a WeChat group). The mini-program is feature-light versus the native app — it focuses on search, listing view, and checkout — and intentionally so. <span class="tag tag-likely">Likely</span></p>
+
+<h3>Nielsen heuristic pass</h3>
+<div class="heuristic"><span class="h-num">H1. Visibility of system status</span> Inspection status (received / inspecting / report ready / listed / sold) is exposed as a tracked timeline — strong. Logistics tracking is inlined via SF Express. <span class="tag tag-likely">Likely</span></div>
+<div class="heuristic"><span class="h-num">H2. Match with the real world</span> The grade ladder (95新 / 9成新 / 8成新) maps directly to vocabulary Chinese consumers already use in physical second-hand markets. Strong.</div>
+<div class="heuristic"><span class="h-num">H3. User control and freedom</span> Seller can reject the inspection price; buyer has 7-day no-reason return. But once you've shipped your phone, reversing the decision is friction-heavy.</div>
+<div class="heuristic"><span class="h-num">H4. Consistency and standards</span> Grade definitions are platform-wide; this is the whole product. The biggest design win.</div>
+<div class="heuristic"><span class="h-num">H5. Error prevention</span> Pre-inspection price estimate manages seller expectations before they ship. Without it, downstream rejection rate would crater NPS.</div>
+<div class="heuristic"><span class="h-num">H6. Recognition rather than recall</span> Listings show the grade badge prominently; buyers don't need to remember what "8-new" implies — the inspection report is one tap away.</div>
+<div class="heuristic"><span class="h-num">H7. Flexibility and efficiency</span> Power sellers (small dealers using Zhuanzhuan as wholesale channel) can bulk-ship; novices get hand-held. <span class="tag tag-likely">Likely</span></div>
+<div class="heuristic"><span class="h-num">H8. Aesthetic and minimalist design</span> The app is information-dense in the Chinese super-app idiom — banners, badges, flash-sale strips. Western readers often read this as cluttered; for the target user, this is signal richness, not noise.</div>
+<div class="heuristic"><span class="h-num">H9. Help users recognize, diagnose, and recover from errors</span> Dispute flow is well-developed for inspected items (Zhuanzhuan is liable) and weaker for direct C2C listings — a deliberate channel-mix incentive. <span class="tag tag-analyst">Analyst-view</span></div>
+<div class="heuristic"><span class="h-num">H10. Help and documentation</span> Grade definitions and warranty terms are surfaced at the point of decision, not buried in a help center. Strong.</div>
+</section>
+
+<section id="right">
+<h2>5. What They Got Right</h2>
+
+<h3>Product wins</h3>
+<ul>
+  <li><strong>Inspection report as trust artifact.</strong> The single most important product decision. It is unforgeable by sellers, photographable, shareable in WeChat, and re-readable by buyers post-purchase. It turns "trust" from a feeling into a document. The report is the product.</li>
+  <li><strong>Neutral-party condition photos.</strong> Xianyu listings are full of selectively lit photos; Zhuanzhuan photos are taken by the same indifferent technician on the same lightbox. This is not a small detail — it converts the platform from a venue into an authority.</li>
+  <li><strong>Escrow built-in.</strong> No "trust the seller to ship after Alipay release" anxiety. Funds held by Zhuanzhuan until inspection confirms claims at the buyer end too.</li>
+  <li><strong>WeChat mini-program distribution.</strong> Friction-free entry into the largest social graph in China. For a marketplace with strong word-of-mouth (good price + good condition = forward to a friend), this is the right surface.</li>
+</ul>
+
+<h3>Strategic wins</h3>
+<ul>
+  <li><strong>Tencent backing.</strong> Capital plus WeChat distribution plus a defensive aligned-incentive against Alibaba. The 2017 round was probably worth more in distribution than dollars. <span class="tag tag-analyst">Analyst-view</span></li>
+  <li><strong>58.com legacy traffic.</strong> 58 Group could re-route classifieds resale searches into Zhuanzhuan, suppressing CAC versus a cold start. <span class="tag tag-likely">Likely</span></li>
+  <li><strong>Vertical focus on used phones.</strong> Smartphones are the only category where (a) ASPs justify inspection logistics, (b) standardized grading is technically possible, (c) replacement cycle creates a continuous supply. Zhuanzhuan chose the one vertical where Xianyu's model is structurally weakest — i.e., where buyers most want guarantees.</li>
+  <li><strong>Found.com merger (2020).</strong> Consolidated the refurbished-phone supply chain. Found brought operator-grade refurbishment capacity; Zhuanzhuan brought the consumer brand and capital. <a href="#s2">[2]</a></li>
+</ul>
+</section>
+
+<section id="wrong">
+<h2>6. What They Got Wrong or Missed</h2>
+
+<h3>ERRC grid (Eliminate / Reduce / Raise / Create)</h3>
+<div class="callout">
+<p><strong>Eliminate:</strong> The horizontal C2C ambition. Zhuanzhuan tried for years to be a Xianyu competitor across all categories. It should have abandoned that ambition earlier and become a vertical used-electronics operator from day one. The 2020 Found merger was a five-years-late acknowledgement. <span class="tag tag-analyst">Analyst-view</span></p>
+<p><strong>Reduce:</strong> Inspection cost per unit on low-ASP items. Inspecting a 300 RMB phone at 80 RMB unit cost is a margin-negative trade.</p>
+<p><strong>Raise:</strong> B2B / wholesale channel for inspected inventory. There's a structural buyer base — small repair shops, regional resellers — who would buy graded inventory in bulk. Zhuanzhuan partially built this but underweighted it relative to consumer marketing. <span class="tag tag-likely">Likely</span></p>
+<p><strong>Create:</strong> Recommerce-as-a-service: inspection + logistics offered to other marketplaces (JD, Pinduoduo, OEM trade-ins) as a white-label backend. Partially realized via the JD partnership but never positioned as the strategic core. <span class="tag tag-analyst">Analyst-view</span></p>
+</div>
+
+<ul>
+  <li><strong>Xianyu still ate the C2C general market.</strong> Despite Zhuanzhuan's trust advantages, Xianyu's identity-graph lock on the supply side made horizontal competition unwinnable. The everything-store flywheel beat the inspection moat outside electronics.</li>
+  <li><strong>Profitability struggles.</strong> Inspection at scale is a logistics business with marketplace margins; the unit economics are tight and easily eroded by free pickup, free returns, and warranty claims. Zhuanzhuan's path to profitability has been reported as repeatedly extended <a href="#s9">[9]</a>. <span class="tag tag-likely">Likely</span></li>
+  <li><strong>Found merger raised user-data dilution questions.</strong> Combining two user bases with different trust postures — Zhuanzhuan's C2C consumer base and Found's refurb-buyer base — created internal product positioning tension. <span class="tag tag-unknown">Unknown</span> whether retention compounded or fragmented post-merger.</li>
+  <li><strong>Inspection unit economics tough at low ASPs.</strong> A 30-point check on a flagship phone makes sense at ¥3,000+; the same check on a feature phone is loss-making. Zhuanzhuan never fully solved category-tiered inspection depth.</li>
+  <li><strong>Brand fragmentation.</strong> Zhuanzhuan (C2C), Found.com (refurb), plus various sub-brands for trade-in partnerships created consumer confusion about which surface to use for which job. <span class="tag tag-analyst">Analyst-view</span></li>
+</ul>
+</section>
+
+<section id="blind">
+<h2>7. Blind Spots</h2>
+<ul>
+  <li><strong>Non-electronics verticals where inspection matters differently.</strong> Furniture, baby gear, luxury handbags — categories where condition matters but standardized grading is harder. Zhuanzhuan's playbook (ship in, inspect, resell) doesn't translate to a sofa. But the underlying trust mechanic (third-party authentication) does. Competitors like Plum (luxury) and dedicated baby-resale apps captured these.</li>
+  <li><strong>OEM trade-in encroachment.</strong> Apple Trade-In, Huawei buyback, Xiaomi recycle — all expanded in 2019–2023. OEMs are willing to lose money on buybacks because it accelerates the upgrade cycle. They can outbid C2C platforms at the top of the price range, hollowing Zhuanzhuan's most-profitable segment. <a href="#s10">[10]</a></li>
+  <li><strong>International expansion absent.</strong> Back Market in Europe and Gazelle / Swappa in the US built credible recommerce franchises. Zhuanzhuan's playbook (inspection + grading + warranty) is more transportable than Xianyu's (identity graph). It chose not to attempt it. <span class="tag tag-analyst">Analyst-view</span></p></li>
+  <li><strong>Live commerce.</strong> Douyin and Kuaishou turned live-streaming into a primary commerce surface 2019–2023, including for used goods. Zhuanzhuan's experiments here have been modest. <span class="tag tag-likely">Likely</span></li>
+  <li><strong>Component-level recovery.</strong> A used phone's highest-value future is sometimes not as a used phone but as components (screen, camera module, battery). Zhuanzhuan touched this via its refurb operation but never built it into a strategic moat.</li>
+</ul>
+</section>
+
+<section id="tailwinds">
+<h2>8. Tailwinds</h2>
+<ul>
+  <li><strong>Tencent / 58.com capital and distribution.</strong> The 2017 $200M Tencent round, plus follow-ons, kept Zhuanzhuan well-capitalized through years of unprofitable scaling <a href="#s1">[1]</a>. Crucially, capital came bundled with WeChat distribution.</li>
+  <li><strong>Smartphone replacement cycle.</strong> 2015–2019 China was at peak replacement velocity — a structurally expanding pool of "still good" old phones. After 2020 the cycle elongated as innovation slowed, which is now a partial headwind.</li>
+  <li><strong>WeChat mini-program era (2017–2020).</strong> Mini-programs became the de facto app-distribution channel in China, and Zhuanzhuan was an early and aggressive adopter.</li>
+  <li><strong>Sustainability / circular-economy policy push.</strong> Chinese policy guidance from ~2020 onward has favored recommerce as part of carbon-neutrality framing, creating soft regulatory tailwinds.</li>
+  <li><strong>Consumer downturn (2022–2024).</strong> A weaker Chinese consumer leans into used goods. Used phone demand reportedly rose materially in this period <a href="#s11">[11]</a>.</li>
+</ul>
+</section>
+
+<section id="moats">
+<h2>9. Moats — Helmer's 7 Powers</h2>
+<div class="callout">
+<table style="width:100%; border-collapse:collapse; font-family:-apple-system,BlinkMacSystemFont,sans-serif; font-size:13px;">
+  <thead>
+    <tr style="border-bottom:1px solid var(--rule); text-align:left;">
+      <th style="padding:6px 8px;">Power</th><th style="padding:6px 8px;">Present?</th><th style="padding:6px 8px;">Notes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr style="border-bottom:1px solid var(--rule);"><td style="padding:6px 8px;">Scale economies</td><td style="padding:6px 8px;">Partial</td><td style="padding:6px 8px;">Inspection center fixed costs amortize over volume. Logistics density helps. Marketplace network effects exist but are weaker than Xianyu's.</td></tr>
+    <tr style="border-bottom:1px solid var(--rule);"><td style="padding:6px 8px;">Network economies</td><td style="padding:6px 8px;">Weak</td><td style="padding:6px 8px;">Liquidity matters, but buyers don't materially benefit from more buyers; sellers benefit from more buyers but supply is largely funneled through inspection regardless.</td></tr>
+    <tr style="border-bottom:1px solid var(--rule);"><td style="padding:6px 8px;">Counter-positioning</td><td style="padding:6px 8px;"><strong>Strong</strong></td><td style="padding:6px 8px;">Xianyu cannot mandate inspection without destroying its zero-friction supply incentive. This is the cleanest power Zhuanzhuan holds. <span class="tag tag-analyst">Analyst-view</span></td></tr>
+    <tr style="border-bottom:1px solid var(--rule);"><td style="padding:6px 8px;">Switching costs</td><td style="padding:6px 8px;">Weak</td><td style="padding:6px 8px;">Consumers will multi-home: list on Xianyu, sell to Zhuanzhuan if convenient, trade in at Apple. No lock-in.</td></tr>
+    <tr style="border-bottom:1px solid var(--rule);"><td style="padding:6px 8px;">Branding</td><td style="padding:6px 8px;">Moderate</td><td style="padding:6px 8px;">Within used-phones specifically, Zhuanzhuan + Found.com is a recognized trust brand. Outside electronics, brand equity thin.</td></tr>
+    <tr style="border-bottom:1px solid var(--rule);"><td style="padding:6px 8px;">Cornered resource</td><td style="padding:6px 8px;">Weak</td><td style="padding:6px 8px;">No exclusive supply, no proprietary tech. Inspection is replicable.</td></tr>
+    <tr><td style="padding:6px 8px;">Process power</td><td style="padding:6px 8px;"><strong>Emerging</strong></td><td style="padding:6px 8px;">Inspection-and-grade SOPs, logistics routing, dispute resolution playbooks, refurb operations (post-Found). Hard to replicate quickly; takes years to tune.</td></tr>
+  </tbody>
+</table>
+</div>
+<p>The thesis: Zhuanzhuan's durable moats are <strong>counter-positioning</strong> against Xianyu (the incumbent cannot copy the inspection model without breaking its own flywheel) and <strong>process power</strong> in inspection logistics. The rest of the table is thin. This is a real but narrow defensibility — it explains why Zhuanzhuan owns a defensible niche in used phones but never displaced Xianyu in C2C broadly.</p>
+</section>
+
+<section id="lessons">
+<h2>10. Lessons for Builders</h2>
+
+<div class="lesson"><span class="lesson-num">Lesson 1</span>
+<div class="lesson-claim">Trust-cost moats: a marketplace can build defensibility by absorbing a cost the incumbent refuses to pay.</div>
+<p>Xianyu won't absorb inspection cost because doing so destroys its supply-side flywheel (sellers want zero friction). Zhuanzhuan absorbs that cost as its core product. Anywhere an incumbent's business model structurally prevents them from solving a real user pain, there is a counter-positioning opening — but only if the pain is large enough to pay for the cost.</p></div>
+
+<div class="lesson"><span class="lesson-num">Lesson 2</span>
+<div class="lesson-claim">Vertical specialization beats horizontal in C2C resale.</div>
+<p>Generic resale belongs to whoever has the broadest identity graph (Alibaba in China, eBay/Facebook in the US). Vertical resale belongs to whoever owns the trust mechanism for that category. Zhuanzhuan's belated narrowing to phones-and-electronics was the right move; the lesson is to start narrow, not arrive there after five years.</p></div>
+
+<div class="lesson"><span class="lesson-num">Lesson 3</span>
+<div class="lesson-claim">The artifact <em>is</em> the trust.</div>
+<p>An inspection report is a re-readable, shareable, photographable document. A 5-star rating is not. Where possible, manifest trust as an artifact, not a score.</p></div>
+
+<div class="lesson"><span class="lesson-num">Lesson 4</span>
+<div class="lesson-claim">Distribution is a feature; pick your platform partner like you pick a co-founder.</div>
+<p>Tencent's $200M check mattered less than its WeChat distribution alignment. When evaluating strategic investors, weight distribution access as comparable in value to capital — sometimes higher.</p></div>
+
+<div class="lesson"><span class="lesson-num">Lesson 5</span>
+<div class="lesson-claim">Inspection-style models only work where ASPs cover unit cost; do not extend below that threshold.</div>
+<p>Zhuanzhuan's inspection of low-ASP categories was margin-negative theater. If your unit economic floor is ¥X, design the product so categories below ¥X are routed to a different (lighter) channel. Don't let brand consistency override unit economics.</p></div>
+
+<div class="lesson"><span class="lesson-num">Lesson 6</span>
+<div class="lesson-claim">Beware of OEMs entering your value chain from the top.</div>
+<p>Apple Trade-In, Huawei buybacks, Samsung recycling — OEMs are structurally happy to lose money on buybacks because it pulls the upgrade cycle forward. They will outbid a marketplace at the high end. Plan for the top of your price range to be eaten by OEM channels and design where you'll win in the middle.</p></div>
+
+<div class="lesson"><span class="lesson-num">Lesson 7</span>
+<div class="lesson-claim">Recommerce-as-a-service is often more defensible than the consumer brand.</div>
+<p>Inspection + logistics + warranty infrastructure could be sold to JD, Pinduoduo, OEMs as a white-label backend. The B2B version of a B2C operation often has better margins and stickier customers — a lesson Zhuanzhuan partly internalized but never centered.</p></div>
+
+<div class="lesson"><span class="lesson-num">Lesson 8</span>
+<div class="lesson-claim">Mergers acknowledge what strategy denied.</div>
+<p>The Found.com merger was a strategic admission that Zhuanzhuan should have been a phone refurbisher all along. When evaluating a merger, ask what it implicitly confesses about the prior thesis. If it confesses a lot, the strategy was wrong earlier than admitted.</p></div>
+
+<div class="lesson"><span class="lesson-num">Lesson 9</span>
+<div class="lesson-claim">Counter-positioning is not a permanent moat; it is a head start.</div>
+<p>Eventually Xianyu can spin out a separate trust-heavy product (Xianyu Optimal Selection / 闲鱼优品 is exactly this) without contaminating the parent. Counter-positioning buys time to build process power. If you don't compound process power during that window, you lose when the incumbent finally finds a structure that lets them copy you.</p></div>
+
+<div class="lesson"><span class="lesson-num">Lesson 10</span>
+<div class="lesson-claim">Standardize the vocabulary your users already use.</div>
+<p>The 95-new / 9-new / 8-new ladder was vernacular in Chinese physical resale markets long before Zhuanzhuan. Adopting the existing taxonomy — rather than inventing one — let users grasp grades instantly. The strongest taxonomies are the ones you didn't create.</p></div>
+
+</section>
+
+<footer class="sources">
+<h2>Sources &amp; References</h2>
+<ol>
+  <li id="s1">Reuters / TechNode reporting on Tencent's $200M investment in Zhuanzhuan, April 2017. https://www.reuters.com/article/tencent-zhuanzhuan-idUSL3N1HL2DC</li>
+  <li id="s2">Pandaily, "Zhuanzhuan and Found.com merge to form China's largest used phone trading platform," September 2020. https://pandaily.com/zhuanzhuan-and-found-com-merge/</li>
+  <li id="s3">Tech in Asia, profile of Xianyu (Idle Fish) and Alibaba's C2C resale strategy, 2016–2018. https://www.techinasia.com/alibaba-xianyu-secondhand</li>
+  <li id="s4">IDC China smartphone shipment data, 2015 annual report.</li>
+  <li id="s5">Zhuanzhuan App Store description and product pages, 2019–2022 archive snapshots.</li>
+  <li id="s6">Pandaily review of Zhuanzhuan UX and inspection flow, 2019.</li>
+  <li id="s7">TechNode, "How Zhuanzhuan competes with Xianyu," 2018.</li>
+  <li id="s8">JD.com trade-in program announcements; Zhuanzhuan partnership disclosures.</li>
+  <li id="s9">36Kr / Caixin reporting on Zhuanzhuan profitability and path-to-IPO commentary, 2020–2022.</li>
+  <li id="s10">Apple Trade-In China program; Huawei / Xiaomi buyback program reporting, 2020–2023.</li>
+  <li id="s11">Reuters / Bloomberg reporting on growth of China's used-phone market post-2022.</li>
+  <li>Helmer, Hamilton. <em>7 Powers: The Foundations of Business Strategy</em>, 2016.</li>
+  <li>Nielsen, Jakob. "10 Usability Heuristics for User Interface Design," Nielsen Norman Group.</li>
+  <li>Comparative context: Back Market (Europe), Gazelle / Swappa (US), Plum (China luxury resale), Xianyu / 闲鱼 (Alibaba).</li>
+</ol>
+</footer>
+
+</div>
+</body>
+</html>

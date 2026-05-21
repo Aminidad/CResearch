@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Modian (摩点) — Product &amp; Strategic Teardown</title>
+<link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+<div class="wrap">
+
+<header class="report-head">
+  <div class="eyebrow">Product &amp; Strategic Teardown</div>
+  <h1>Modian (摩点)</h1>
+  <p class="subtitle">China's fandom-native crowdfunding platform — how a niche ACG/idol/tabletop vertical out-survived the generalist Kickstarter clones, and why "campaign organizing" turned out to be the real product.</p>
+  <div class="meta">
+    <span><strong>Founded:</strong> 2014</span>
+    <span><strong>HQ:</strong> Beijing</span>
+    <span><strong>Status:</strong> Private (Tencent strategic investor, 2015)</span>
+    <span><strong>Scale:</strong> ~tens of millions of registered users <span class="tag tag-likely">Likely</span></span>
+    <span><strong>Verticals:</strong> Tabletop, anime figures, doujin, idol-fandom merch</span>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="toc-title">Contents</div>
+  <ol>
+    <li><a href="#snapshot">Snapshot</a></li>
+    <li><a href="#context">Context &amp; Timing</a></li>
+    <li><a href="#jtbd">The Job-to-be-Done</a></li>
+    <li><a href="#walkthrough">Product Walkthrough</a></li>
+    <li><a href="#right">What They Got Right</a></li>
+    <li><a href="#wrong">What They Got Wrong or Missed</a></li>
+    <li><a href="#blindspots">Blind Spots</a></li>
+    <li><a href="#tailwinds">Tailwinds</a></li>
+    <li><a href="#moats">Moats (Helmer's 7 Powers)</a></li>
+    <li><a href="#lessons">Lessons for Builders</a></li>
+  </ol>
+</nav>
+
+<section id="snapshot">
+<h2>1. Snapshot</h2>
+<p>Modian (摩点, pronounced "Mwo-dian," literally "moment point") is the dominant <em>fandom-native</em> crowdfunding platform in China. Founded in 2014 in Beijing and backed strategically by Tencent in 2015, it deliberately narrowed away from the hardware/gadget-led model of Kickstarter clones and anchored itself in the verticals mainstream e-commerce ignored: tabletop board games, anime figures &amp; garage kits, doujin (同人) self-publishing, original music albums, and — from ~2017 onward — idol-fandom merch and birthday-ad campaigns.<sup>[1][2]</sup></p>
+<p>The platform is best understood as a hybrid of three things at once: (i) a <em>Kickstarter-style</em> pledge engine; (ii) a <em>Bilibili-adjacent</em> ACG community surface (Bilibili itself uses Modian as a partner rail for some creator drives); and (iii) a <em>fandom-organizer toolkit</em> for fan clubs (粉丝后援会) running collective-spend campaigns — most visibly the K-pop/C-pop "subway-station birthday ad" campaigns for idols.<sup>[3]</sup></p>
+<p>Headline projects have included the <strong>"Three-Body" tabletop game</strong> (a multi-million-RMB campaign tied to the Liu Cixin IP), the <strong>Romance of the Three Kingdoms</strong> tabletop revival, repeated mega-funded doujin albums for Touhou and Vocaloid Chinese-circle creators, and many figure pre-orders that anchor the platform's GMV.<sup>[4][5]</sup> <span class="tag tag-likely">Likely</span></p>
+<p class="callout"><span class="callout-title">Thesis in one line.</span> Modian survived the Chinese crowdfunding extinction event (2014–2017) by treating crowdfunding as a <em>fandom-organizing</em> primitive rather than a <em>payment</em> primitive — and then by riding two waves (idol economy 2016–2020, tabletop renaissance 2018–) that the horizontal platforms could not serve without cultural fluency in ACG. The cost: it never broke out of niche, and its destiny is tied to the regulatory fate of the very fandom culture it serves.</p>
+</section>
+
+<section id="context">
+<h2>2. Context &amp; Timing</h2>
+<p><strong>The Chinese crowdfunding extinction event.</strong> Kickstarter launched in the US in 2009. By 2011, China had its first clone: <strong>Demohour (点名时间)</strong>, founded by former Innovation Works staffer Zhang You, explicitly modeled on Kickstarter. By 2014 — the year Modian was founded — Demohour had quietly pivoted away from rewards-based crowdfunding into pre-order e-commerce for smart hardware, effectively conceding that the Kickstarter model had not worked in China. Demohour shut down its crowdfunding business publicly in 2015.<sup>[6]</sup> The post-mortem reasons cited in Chinese tech press at the time: (i) lack of project-creator supply; (ii) hardware-skew that put it into direct competition with JD; (iii) no community that <em>cared</em> beyond the gadget itself.<sup>[7]</sup></p>
+<p><strong>The generalists' land grab.</strong> Into the vacuum stepped <strong>JD Zhongchou (京东众筹)</strong> in 2014 and <strong>Taobao Crowdfunding (淘宝众筹)</strong> in 2014 — both heavily hardware/IoT/gadget-skewed, both effectively pre-order channels for their parent e-commerce platforms, and both indifferent to non-hardware categories. Crowdfunding-as-marketing-stunt for Xiaomi-adjacent gadget brands became the dominant use case.<sup>[7]</sup></p>
+<p><strong>The Bilibili surge.</strong> Bilibili had crossed ~10M MAU by 2014 and was about to enter its 2015–2017 hypergrowth phase. The ACG (anime, comics, games) community it incubated — younger, more vertical-loyal, more willing to spend on cultural goods than the broader internet population — was visible to anyone watching, but no funding rail served it. Doujin authors funded printings via Taobao group buys; figure-makers used pre-order spreadsheets in QQ groups; tabletop designers had no path at all.<sup>[8]</sup></p>
+<p><strong>What Modian noticed.</strong> Modian's founder Huang Yi (黄胤) and team launched in early 2014 with a deliberate vertical narrowing: <em>cultural and creative</em> projects, not hardware. The initial categories were tabletop, anime/comics, music, film, and publishing. The bet — vindicated in retrospect — was that the unit economics of ACG fandom (high per-capita willingness to pay, low project sizes, very high project-to-funder affinity) were better suited to crowdfunding than gadgets were, and that the JD/Taobao platforms structurally couldn't serve those categories because their audience didn't live there.<sup>[1][2]</sup></p>
+<p><strong>Tencent invests, 2015.</strong> Tencent led/participated in a strategic round in 2015 (deal size publicly described in Chinese press as a Series A; exact figures not disclosed <span class="tag tag-unknown">Unknown</span>). Strategic value: IP-licensing access (Tencent's animation/comics/games arm), distribution into QQ/WeChat fandom groups, and — implicitly — regulatory cover.<sup>[2]</sup></p>
+</section>
+
+<section id="jtbd">
+<h2>3. The Job-to-be-Done</h2>
+<p>Modian is unusually clean as a two-sided JTBD case because both sides have <em>strong</em>, articulable jobs.</p>
+
+<h3>3.1 The fan side (consumer, 16–30, urban, ACG-fluent)</h3>
+<blockquote>"Let me organize my fandom community to fund the thing we collectively want — a doujin album, a figure run, a tabletop game from a designer we love, or a birthday subway-station ad for our idol — and let me see, on a public page, that other fans are putting their money where their fandom is."</blockquote>
+<p><em>Firing.</em> What the ACG fan is firing:</p>
+<ul>
+  <li><strong>Taobao group buys</strong> via spreadsheet — opaque, no escrow, organizer-runs-with-money risk.</li>
+  <li><strong>QQ-group / WeChat-group pre-orders</strong> — ditto, plus no public proof-of-demand.</li>
+  <li><strong>Kickstarter</strong> — geo/payment-blocked, no Chinese-language community, no creator-side rail for Chinese designers.</li>
+  <li><strong>JD/Taobao crowdfunding</strong> — wrong vibe, wrong inventory, wrong neighbors. A doujin artist's project on JD would sit next to a smart kettle.</li>
+</ul>
+<p>The emotional sub-job is the same one Kickstarter cracked in the US: <em>collective identity made tangible</em>. The pledge isn't a purchase, it's a vote of belonging.</p>
+
+<h3>3.2 The creator side (doujin author, figure sculptor, tabletop designer, fan-club organizer)</h3>
+<blockquote>"Let me pre-sell and validate demand for a niche cultural product that mainstream e-commerce ignores, take pre-payment so I can fund the print/mold/manufacturing run, and give my community a structured way to support me without me having to be a Taobao merchant."</blockquote>
+<p><em>Firing.</em> Self-funding (capital-constrained), bank loans (impossible for a doujin author), publisher advances (no Chinese tabletop publisher of scale in 2014), and group-buy organizing (operational nightmare, no payment rail).</p>
+
+<p class="callout"><span class="callout-title">Why the JTBD is sharper than Kickstarter's.</span> Kickstarter's JTBD is broad: "fund any creative project." Modian's is narrow and emotional: "organize my fandom around a thing." The narrower the JTBD, the more product can be wrapped around it — fan-club roles, voting on stretch goals, leaderboards of contributors, integration with idol-merch shipping logistics. Modian's product surface is shaped by this narrowing in ways Kickstarter's never was. <span class="tag tag-analyst">Analyst-view</span></p>
+</section>
+
+<section id="walkthrough">
+<h2>4. Product Walkthrough</h2>
+<p class="callout"><span class="callout-title">Methodology note.</span> No live screenshots. The Modian app and web product are geo-fenced behind Chinese phone-number registration; the public web pages (zhongchou.modian.com) render usable but partial data outside China. The walkthrough below is reconstructed from 36Kr / Pandaily / KrAsia / Tech in Asia reviews, Bilibili and Zhihu community write-ups of specific campaigns, press coverage of the Three-Body tabletop and idol-birthday-ad campaigns, and Modian's own published creator-guide documentation. Specific UI claims are tagged. <span class="tag tag-likely">Likely</span></p>
+
+<h3>4.1 The project page (pledge flow)</h3>
+<p>The canonical project page is a long vertical scroll that opens with a hero video / image, the headline goal (¥X raised of ¥Y target, % progress, backer count, days remaining), and a stack of reward tiers (档位) listed top-to-bottom in ascending pledge value. Each tier names what physical/digital good the backer receives and, for ACG projects, often what <em>fandom-recognition</em> token (credit in the doujin's afterword, name engraved on the figure base, signed postcard, livestream-Q&amp;A access). Stretch goals (解锁目标) appear inline — additional content unlocks when the project crosses ¥1.5×, ¥2×, etc. of the original goal.<sup>[9]</sup></p>
+<ul class="heuristic">
+  <li><strong>H1 Visibility of system status:</strong> Persistent progress bar and countdown timer; updates feed shows project milestones in chronological order.</li>
+  <li><strong>H2 Match with real world:</strong> Reward tiers use ACG-native naming (e.g., "本命套餐" / "ultimate-bias bundle" for top idol-fandom tiers) — colloquial, not e-commerce-flat.</li>
+  <li><strong>H4 Consistency:</strong> All campaigns use the same scaffold (hero / story / tiers / stretch goals / updates / comments) — cross-project comparison is trivial, as on Kickstarter.</li>
+  <li><strong>H6 Recognition over recall:</strong> Backer count and "friends who backed" widgets surface social proof inline rather than requiring a separate community lookup.</li>
+</ul>
+
+<h3>4.2 The fan-club organizing tools (粉丝后援会 toolkit)</h3>
+<p>This is the part that has no clean Kickstarter analogue. For idol-fandom and large-doujin-circle campaigns, Modian exposes a sub-product set used by the organizer (typically a volunteer fan-club admin, not the artist):</p>
+<ul>
+  <li><strong>Group-spend rooms.</strong> A campaign can be "claimed" by a designated fan-club account; that account gets analytics on which sub-fan-clubs are contributing how much (city chapters, CP factions, etc.), enabling internal competitive dynamics.<sup>[3]</sup></li>
+  <li><strong>Voting / poll modules.</strong> Backers vote on stretch-goal variants (which song goes on the bonus album, which subway station gets the birthday ad, which figure pose ships). This converts the donation into a participation right. <span class="tag tag-likely">Likely</span></li>
+  <li><strong>Leaderboards / contributor walls.</strong> Public ranking of top backers, with avatars and badge tiers. This is the gamification primitive that doesn't exist on Kickstarter.</li>
+  <li><strong>Disclosure / accountability ledger.</strong> Fan-club campaigns are expected to post line-item receipts after the campaign — how much went to the ad agency, how much to printing, how much to logistics. Modian standardized the template, which materially reduced organizer-runs-with-money fraud in fandom circles.<sup>[3]</sup></li>
+</ul>
+<ul class="heuristic">
+  <li><strong>H3 User control &amp; freedom:</strong> Organizer can re-route undershoot funds with backer vote (rather than only "refund or proceed").</li>
+  <li><strong>H7 Flexibility &amp; efficiency:</strong> Power organizers (a fan-club admin running her tenth campaign) can clone prior campaign settings.</li>
+  <li><strong>H10 Help &amp; documentation:</strong> Modian publishes an editorial creator-guide covering pricing, manufacturing, logistics, customs (for figure imports) — explicit operational scaffolding.</li>
+</ul>
+
+<h3>4.3 The doujin / figure pre-order flow</h3>
+<p>For physical-goods campaigns (the bulk of GMV), Modian functions as a hybrid crowdfunding-plus-pre-order rail. The creator sets a minimum order quantity (MOQ) implicit in the funding goal — e.g., ¥80,000 funds the mold for a 1/7-scale figure run of 500 units at ¥160 marginal cost. Once funded, Modian holds payment, the creator manufactures (typically 3–9 months for figures, 1–3 months for doujin print), and Modian's logistics partner ships. For figure projects specifically, Modian offers an in-house QC step (开箱检查) before fulfillment — a response to the chronic counterfeit/defect problem in the Chinese figure market.<sup>[10]</sup></p>
+
+<h3>4.4 The idol birthday-ad campaign flow</h3>
+<p>From ~2017, a distinct campaign archetype emerged: fan clubs raising money to buy outdoor advertising (subway-station wraps, building LEDs, taxi-rooftop screens) celebrating an idol's birthday or debut anniversary. Modian built a dedicated flow:</p>
+<ul>
+  <li><strong>Ad-inventory marketplace.</strong> Curated list of bookable outdoor media (Beijing Line 10 wraps, Shanghai Lujiazui LEDs) with template pricing.</li>
+  <li><strong>Campaign-to-media routing.</strong> Funded campaigns automatically route to partner ad agencies that handle execution.</li>
+  <li><strong>Photo-proof artifact.</strong> Post-execution, photos of the live ad are uploaded to the campaign page — the closing artifact that completes the fan-club's accountability loop.<sup>[3]</sup></li>
+</ul>
+<p>This vertical was a meaningful share of Modian campaign volume from 2018–2021. <span class="tag tag-likely">Likely</span> The 2021 "Qing Lang" (清朗) crackdown on fandom culture (§6) compressed it sharply.</p>
+
+<h3>4.5 The Bilibili integration</h3>
+<p>Bilibili links to Modian campaign pages from creator videos and from some official PGC properties; Bilibili UP-masters routinely host Modian drives for their own merch and content projects. The integration is partner-level, not equity-level (Bilibili invested in some crowdfunding plays separately, but Modian remained Tencent-aligned). <span class="tag tag-likely">Likely</span><sup>[8]</sup></p>
+
+<ul class="heuristic">
+  <li><strong>H5 Error prevention:</strong> Project-creation flow gates the launch on identity verification, business-license upload (for commercial projects), and IP-rights declarations.</li>
+  <li><strong>H8 Aesthetic &amp; minimalist design:</strong> Project pages are content-heavy but ACG-coded — visually closer to a doujinshi cover than to a Kickstarter page. Cultural fit matters.</li>
+  <li><strong>H9 Help users recover from errors:</strong> Refund flows exist but, per community reports, are slow and skewed toward keeping the creator whole. <span class="tag tag-unknown">Unknown</span> — needs first-party data.</li>
+</ul>
+</section>
+
+<section id="right">
+<h2>5. What They Got Right</h2>
+
+<h3>5.1 Product wins</h3>
+<ul>
+  <li><strong>Vertical narrowing on ACG/fandom.</strong> Day-one decision not to chase hardware. This let Modian be the <em>only</em> place that felt culturally right for a doujin author or a tabletop designer, and made the JD/Taobao alternatives effectively non-substitutes in the user's mind, not just feature-inferior ones.</li>
+  <li><strong>Fan-club organizing tools beyond funding.</strong> The leaderboard, voting, and accountability-ledger modules turned crowdfunding from a payment event into a season-long community event. This is the most underappreciated product decision: Modian built the <em>meta-product</em> around the campaign, not just the campaign itself.</li>
+  <li><strong>Bilibili-adjacent positioning.</strong> Modian never tried to be Bilibili; it became the natural funding rail <em>for</em> Bilibili-native creators. The free-distribution flywheel of Bilibili video → Modian campaign → backer-share-back-to-Bilibili was effectively unpaid CAC.</li>
+  <li><strong>Operational scaffolding for physical goods.</strong> Manufacturing partners, customs guidance, figure QC, fulfillment — the unglamorous operational layer that Kickstarter never built and that has been the source of half of Kickstarter's reputational damage (delayed/undelivered projects).</li>
+</ul>
+
+<h3>5.2 Strategic wins</h3>
+<ul>
+  <li><strong>Tencent capital + IP optionality, 2015.</strong> Beyond cash, Tencent gave Modian (i) licensed-IP access (Tencent Animation, Tencent Games, China Literature properties available for tabletop / figure adaptations), (ii) WeChat distribution into private fandom groups, and (iii) regulatory comfort — a Tencent-backed entity is meaningfully less likely to be summarily shut down than an independent one.<sup>[2]</sup></li>
+  <li><strong>Anchoring on tabletop and doujin where no one else cared.</strong> Tabletop in China was a sub-million-unit market in 2014. Doujin had no legitimate distribution. Modian was the only player willing to be small in those categories long enough for them to grow into it.</li>
+  <li><strong>Riding the 2016–2020 idol-economy boom.</strong> The post-<em>Produce 101</em> Chinese idol surge (Wang Yibo, Cai Xukun, NINE PERCENT, etc.) created a fandom-organizing demand surge that Modian was uniquely positioned to capture. By 2019–2020, idol-fandom campaigns were a material share of platform GMV.<sup>[3]</sup> <span class="tag tag-likely">Likely</span></li>
+  <li><strong>Becoming the de facto Chinese-tabletop launchpad.</strong> Once the Three-Body and Three Kingdoms-scale projects landed on Modian, Chinese tabletop designers had a default Schelling point. The platform now incumbents a category that didn't exist a decade ago.</li>
+</ul>
+</section>
+
+<section id="wrong">
+<h2>6. What They Got Wrong or Missed</h2>
+
+<h3>6.1 Never scaled to mainstream consumer awareness</h3>
+<p>Modian remains a thing that ACG-fluent young Chinese know intimately and the rest of the country has never heard of. The deliberate vertical narrowing (a product win, §5) is also the strategic ceiling. Mass-consumer crowdfunding — household-goods, gadget, design-product — flows through JD/Taobao, and Modian never tried to break in. Whether they <em>should</em> have is debatable: the JD/Taobao alternatives have also not made crowdfunding a meaningful business line.</p>
+
+<h3>6.2 Profitability at niche scale</h3>
+<p>Take rates on rewards-based crowdfunding are typically 5–8% of pledged amount; figure/doujin marginal economics include manufacturing and fulfillment that compress further. At niche scale, fixed-cost coverage is hard. Modian has not publicly disclosed profitability; the lack of an IPO filing through 2024 is suggestive. <span class="tag tag-unknown">Unknown</span> — would need Tencent-investee financials or a future S-1.</p>
+
+<h3>6.3 The 2021 idol-fandom crackdown ("Qing Lang Action," 清朗行动)</h3>
+<p>In mid-2021, the CAC's "Qing Lang" campaign explicitly targeted fan-club organizing, idol-data manipulation, and what the regulator called "irrational fandom consumption" (饭圈乱象). Specific measures relevant to Modian: bans on minor-funded fan campaigns, restrictions on "集资" (collective fundraising) by fan clubs, prohibition of ranked-leaderboard mechanics that drove competitive spending, and platform liability for fan-club-account organizing.<sup>[11]</sup> The idol-birthday-ad vertical compressed materially; some Modian product surfaces (leaderboards in fandom campaigns) were quietly de-emphasized.</p>
+<p>This is the strategic equivalent of SoYoung's NHC ad crackdown: a previously-roaring revenue line, structurally tied to a category the regulator decided was harmful, dropped fast.</p>
+
+<h3>6.4 Over-dependence on mega-projects</h3>
+<p>Single campaigns like Three-Body Tabletop or Romance of Three Kingdoms generate headline GMV and platform PR, but they also concentrate operational risk. A high-profile delivery failure on a mega-project — figure quality, tabletop misprint, late shipment — would damage the platform reputationally more than ten smaller failures combined. <span class="tag tag-analyst">Analyst-view</span></p>
+
+<h3>6.5 Bilibili builds its own creator-funding tools</h3>
+<p>From 2019, Bilibili rolled out a series of creator monetization features — <em>Charge</em> (充电, Patreon-style recurring support), official merch storefronts (会员购), and direct UP-master sponsorship rails. Each of these chipped at a use case that Modian had implicitly owned. The relationship moved from frictionless partner to ambiguous frenemy. Modian never had an equivalent of "creator subscriptions" of its own to defend.<sup>[8]</sup></p>
+
+<h3>6.6 ERRC grid</h3>
+<table>
+<thead><tr><th></th><th>Action</th></tr></thead>
+<tbody>
+<tr><td><strong>Eliminate</strong></td><td>Leaderboard mechanics that draw "irrational fandom" regulatory attention; over-reliance on idol-birthday-ad vertical; opaque post-funding refund handling.</td></tr>
+<tr><td><strong>Reduce</strong></td><td>Concentration risk on mega-IP projects; dependence on Bilibili-sourced creator traffic; manual operational load on small-creator campaigns.</td></tr>
+<tr><td><strong>Raise</strong></td><td>Creator-side tooling (manufacturing-partner directory, logistics SaaS); international diaspora reach (Chinese-speaking ACG fans overseas, esp. SEA &amp; NA); QC depth on figure/tabletop deliveries; transparent platform-level accountability dashboards.</td></tr>
+<tr><td><strong>Create</strong></td><td>Recurring-support product (Patreon-style) for serialized doujin and tabletop campaigns; IP-licensing marketplace (Tencent properties → indie tabletop designers); cross-border fulfillment for Chinese-IP tabletop into US/EU; AI-art rights/disclosure layer (see §7).</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="blindspots">
+<h2>7. Blind Spots</h2>
+<ul>
+  <li><strong>International ACG fandom.</strong> The Funko / Kickstarter-tabletop / Makuake-figure markets in NA, EU, Japan are large, hard-currency, and culturally adjacent. A Chinese tabletop designer with a Three Kingdoms game has obvious appeal to a US tabletop audience; Modian has never built the cross-border rail (multi-currency pledging, English-language listing, US/EU fulfillment partners). The window is being filled by Gamefound and BackerKit on the tabletop side, and Makuake on the JP side. <span class="tag tag-analyst">Analyst-view</span></li>
+  <li><strong>The AI-generated fanwork era.</strong> Doujin and fan-art crowdfunding face a rights/authenticity question Modian has not publicly answered: how do you handle a campaign for an AI-generated doujin? AI-assisted? AI-trained-on-the-original-rightsholder? This is the next legitimacy crisis in the category. Kickstarter quietly tightened AI disclosure in 2023; Modian's policy is unclear. <span class="tag tag-unknown">Unknown</span></li>
+  <li><strong>Declining birth rate &amp; fandom-graduation.</strong> Modian's core 16–30 demographic is China's smallest cohort in living memory and getting smaller. Each idol generation also "graduates" its fanbase — the 2017 NINE PERCENT fans are now 26–32 and have other things to spend on. Modian needs either generation-renewal (capture the next teen cohort) or cohort-aging (build products that hold the fan from 16 to 36). <span class="tag tag-analyst">Analyst-view</span></li>
+  <li><strong>Owhat and the Weidian fandom-merch grey market.</strong> <strong>Owhat (聚有戏 / owhat.cn)</strong> emerged as a direct fan-club-organizing competitor with a more aggressive lean into idol-merch and a slightly more permissive content stance. Meanwhile, fan clubs default to <strong>Weidian (微店)</strong> — a WeChat-native long-tail commerce platform — for merch drops that don't fit Modian's structured campaign format. Modian sits awkwardly between the two: more legitimate than Weidian, less idol-native than Owhat.<sup>[12]</sup> <span class="tag tag-likely">Likely</span></li>
+  <li><strong>The fan-economy-as-infrastructure question.</strong> Modian's most defensible asset (the campaign-organizer relationships and operational playbook) is also its most invisible. There's no obvious path to productizing it as B2B SaaS — fan-club admins want a community, not a tool.</li>
+</ul>
+</section>
+
+<section id="tailwinds">
+<h2>8. Tailwinds (2014–2021)</h2>
+<ul>
+  <li><strong>Bilibili's ACG growth.</strong> Bilibili went from ~10M MAU (2014) to ~300M MAU (2021), and every increment of that growth deepened the addressable pool of Modian-shaped creators and backers.<sup>[8]</sup></li>
+  <li><strong>Tencent strategic capital.</strong> Beyond the 2015 round, Tencent's broader ACG bets (China Literature, Tencent Animation, Honor of Kings IP) gave Modian a steady pipeline of IP-anchored campaigns that smaller competitors could not source.<sup>[2]</sup></li>
+  <li><strong>The 2015–2020 Chinese idol-economy boom.</strong> Post-<em>Produce 101</em> Chinese idol culture created tens of fan clubs of meaningful size; the collective-fundraising mechanic for birthday ads, debut celebrations, and chart-pushing became a multi-hundred-million-RMB activity at peak.<sup>[3]</sup></li>
+  <li><strong>Doujin culture import from Japan.</strong> Comiket-style doujin conventions in China (Comicup in Shanghai, scale grew through 2010s) created a creator pipeline that needed funding infrastructure. Modian was the only legitimate one.</li>
+  <li><strong>The global tabletop renaissance.</strong> Kickstarter tabletop crossed ~$200M/year globally by 2018; Chinese designers wanted in, and Modian was the local rail. Three-Body Tabletop crystallized the category as Chinese-mainstream-credible.<sup>[4]</sup></li>
+  <li><strong>Mobile payments rails.</strong> WeChat Pay + Alipay made pledge-and-escrow native from day one — a structural advantage over US/EU equivalents that still wrestled with card chargebacks.</li>
+</ul>
+</section>
+
+<section id="moats">
+<h2>9. Moats — Helmer's 7 Powers</h2>
+<table>
+<thead><tr><th>Power</th><th>Relevance to Modian</th><th>Strength</th></tr></thead>
+<tbody>
+<tr><td><strong>Scale economies</strong></td><td>Some in editorial and category-ops staff per campaign, but most cost scales with project count, not with platform GMV. No meaningful fixed-cost leverage.</td><td>Weak</td></tr>
+<tr><td><strong>Network economies</strong></td><td>Two-sided: more backers attract more creators and vice versa, but the network is <em>category-local</em> (the tabletop network and the idol-fandom network barely overlap). Modest.</td><td>Modest</td></tr>
+<tr><td><strong>Counter-positioning</strong></td><td>JD/Taobao crowdfunding could not become Modian without cannibalizing their hardware-pre-order model and their mass-consumer brand. Bilibili could (and has, partially) — but a vertical funding rail isn't core to Bilibili's video-ad P&amp;L. Originally strong; eroding as Bilibili adds Charge/storefronts.</td><td>Moderate, eroding</td></tr>
+<tr><td><strong>Switching costs</strong></td><td>Low for backers (a pledge is episodic). Moderate for fan-club organizers (their campaign history and contributor ledger lives on Modian). Moderate for creators (manufacturing-partner integrations).</td><td>Modest</td></tr>
+<tr><td><strong>Branding</strong></td><td>"摩点" is generic for "Chinese ACG crowdfunding" within the niche; nearly invisible outside it. Strong-within-niche.</td><td>Moderate (within niche)</td></tr>
+<tr><td><strong>Cornered resource</strong></td><td><em>The community-trust artifact + fandom-organizer relationships.</em> A decade of dated, photo-rich, campaign-by-campaign trust accumulation with the same several hundred core fan-club admins and several thousand recurring creators. Replicating this from scratch is a 5+ year exercise even at infinite spend. The most durable Modian asset.</td><td>Strong (within niche)</td></tr>
+<tr><td><strong>Process power</strong></td><td><em>The campaign-operation playbook.</em> How to scope a Three-Body-scale tabletop campaign, manage stretch-goal communication, route ad inventory for a birthday campaign, run QC on a figure run, handle a doujin printing partner. This is internalized institutional knowledge with no public substitute.</td><td>Strong</td></tr>
+</tbody>
+</table>
+<p>Net read: Modian's two real powers are <strong>cornered resource</strong> (community trust + organizer relationships) and <strong>process power</strong> (campaign-operation playbook). Network effects are modest, scale economies negligible. This is a defensible <em>niche</em> business, not a defensible <em>mass</em> business — and the moat profile (relational, operational) doesn't scale outward to broader consumer crowdfunding. The strategic question is whether the niche grows fast enough to keep them interesting to Tencent and to retain talent. <span class="tag tag-analyst">Analyst-view</span></p>
+</section>
+
+<section id="lessons">
+<h2>10. Lessons for Builders</h2>
+
+<div class="lesson"><strong>1. Narrow-vertical beats horizontal in passion-economy marketplaces.</strong> Demohour tried to be Chinese Kickstarter for everything and died; JD/Taobao crowdfunding tried to be Kickstarter-as-hardware-channel and became inert pre-order skins; Modian narrowed to ACG/fandom and lived. When the JTBD is emotional, the substitutes are culturally specific, so the platform has to be culturally specific too.</div>
+
+<div class="lesson"><strong>2. The campaign-organization meta-product is more valuable than the payment-rail product.</strong> Stripe will sell you payments. Kickstarter sells you a pledge engine. Modian's real product is the leaderboards, voting, accountability ledgers, and fan-club admin tooling around the campaign. <em>The transaction is the cheapest part; the orchestration is the moat.</em></div>
+
+<div class="lesson"><strong>3. Two-sided JTBDs with strong articulation on both sides are rarer than they look — and worth waiting for.</strong> Modian's creator JTBD ("validate niche demand without becoming a Taobao merchant") and fan JTBD ("organize my community around the thing we love") are independently strong. Most marketplace pitches have one strong and one weak side. If you can find both, the GTM writes itself.</div>
+
+<div class="lesson"><strong>4. Strategic capital from a category-aligned giant beats more capital from a generalist VC.</strong> Tencent gave Modian IP access, WeChat distribution, and regulatory cover that 5× the cash from a tier-1 VC could not have bought. In China especially, the platform you sit next to matters more than the dollars in the bank.</div>
+
+<div class="lesson"><strong>5. The horizontal super-app will eventually enter your vertical. Plan the operational moat.</strong> Same lesson as SoYoung. Modian's defense against Bilibili's encroachment is the operational layer (manufacturing partners, QC, fulfillment, fan-club admin tooling) that Bilibili would have to staff a separate org to replicate. Feed-ranking does not deliver a figure.</div>
+
+<div class="lesson"><strong>6. In a regulated-adjacent vertical, do not let any single sub-vertical exceed ~25% of revenue.</strong> The 2021 idol-fandom crackdown is the lesson. Modian's birthday-ad business was great until it wasn't. A platform with five idol-economy-sized revenue legs can absorb one going to zero; a platform with one cannot.</div>
+
+<div class="lesson"><strong>7. Crowdfunding without operational scaffolding is just preorder-with-extra-steps.</strong> Kickstarter's reputational decay through the 2010s was almost entirely about undelivered projects. Modian's investment in manufacturing partners, customs guidance, and figure QC is unglamorous but is the difference between a crowdfunding platform and a campaign-themed payment processor.</div>
+
+<div class="lesson"><strong>8. Cornered-resource moats in cultural categories take 5+ years and cannot be capital-accelerated.</strong> Modian's defensibility is a decade of relationships with a few thousand creators and a few hundred fan-club admins. You cannot hire your way to that artifact. Builders in similar categories (knitting, model trains, ham radio, classical-music chamber groups, indie tabletop in any non-English market) should expect a 5-year defensibility-build before the moat is visible.</div>
+
+<div class="lesson"><strong>9. Cross-border is the obvious next chapter, and the obvious failure mode for Chinese platforms.</strong> Chinese tabletop and figure IP increasingly has Western fans. Modian has never built the bilingual / multi-currency / international-fulfillment rail. Whether they can — or whether Gamefound and Makuake eat the cross-border layer — is the most-watchable open question.</div>
+
+<div class="lesson"><strong>10. Watch for the regulatory pivot in any "fandom" business.</strong> Anywhere fandom turns into <em>collective spend</em>, regulators eventually notice. The Chinese 2021 crackdown will rhyme — in different shape — wherever fan-economies become socially salient (K-pop in Korea, V-tubers in Japan, idol-streaming in SEA). The platforms that survive are the ones whose product can be retuned away from "competitive collective spend" into "creator support" overnight.</div>
+</section>
+
+<footer class="sources">
+<h2>Sources</h2>
+<ol>
+  <li>Modian corporate background, 36Kr founder profile of Huang Yi, 2015–2016.</li>
+  <li>Coverage of Tencent's strategic investment in Modian, Chinese tech press (36Kr, Sina Tech), 2015; deal size not publicly disclosed.</li>
+  <li>KrAsia / Pandaily / Sixth Tone coverage of Chinese idol fan-club fundraising, including subway-ad birthday campaigns, 2018–2021.</li>
+  <li>Press coverage of the "Three-Body" tabletop crowdfunding campaign on Modian (Chinese tech and entertainment press, 2020–2022).</li>
+  <li>Coverage of Romance-of-Three-Kingdoms tabletop revival campaigns and large doujin/music projects on Modian, Bilibili community write-ups.</li>
+  <li>"Demohour shuts down crowdfunding," Tech in Asia / 36Kr, 2015; retrospectives on Chinese Kickstarter clones.</li>
+  <li>"Why Crowdfunding Didn't Work in China," Tech in Asia and KrAsia analyses, 2015–2017; coverage of JD Zhongchou and Taobao Crowdfunding category mix.</li>
+  <li>Bilibili annual reports and 20-F (NASDAQ: BILI); coverage of Bilibili Charge (充电) and 会员购 product launches.</li>
+  <li>Modian creator-guide documentation and project-page UX as described in Pandaily / 36Kr reviews and Bilibili UP-master campaign write-ups.</li>
+  <li>Community write-ups (Zhihu, Bilibili) on Modian figure-project QC and fulfillment workflows.</li>
+  <li>Cyberspace Administration of China, "Qing Lang Action" (清朗行动) notices, 2021; Sixth Tone, SCMP, and Reuters coverage of the fandom-economy crackdown.</li>
+  <li>Coverage of Owhat (聚有戏) and Weidian (微店) in the Chinese fandom-commerce stack, 36Kr and Sixth Tone, 2019–2022.</li>
+  <li>Comparative reference: Kickstarter, Indiegogo, Makuake, Gamefound, BackerKit product documentation and category reports.</li>
+</ol>
+</footer>
+
+</div>
+</body>
+</html>

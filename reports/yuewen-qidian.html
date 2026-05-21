@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yuewen Group / Qidian — Product &amp; Strategic Teardown</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="report-head">
+  <div class="eyebrow">Product &amp; Strategic Teardown</div>
+  <h1>Yuewen Group &amp; Qidian</h1>
+  <p class="subtitle">How a PC-era serialized-fiction message board became China's vertically integrated IP factory — and what nearly broke it.</p>
+  <div class="meta">
+    <span><strong>Founded:</strong> Yuewen 2015 (Qidian 2002)</span>
+    <span><strong>Founders:</strong> Wu Wenhui &amp; co-founders (Qidian); merger CEO Wu Wenhui</span>
+    <span><strong>HQ:</strong> Shanghai</span>
+    <span><strong>Status:</strong> Public (HKEX: 0772)</span>
+    <span><strong>Scale:</strong> ~200M+ MAU app stack; ~10M+ registered authors</span>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="toc-title">Contents</div>
+  <ol>
+    <li><a href="#snapshot">Snapshot</a></li>
+    <li><a href="#context">Context &amp; Timing</a></li>
+    <li><a href="#jtbd">Job-to-be-Done</a></li>
+    <li><a href="#walkthrough">Product Walkthrough</a></li>
+    <li><a href="#right">What They Got Right</a></li>
+    <li><a href="#wrong">What They Got Wrong</a></li>
+    <li><a href="#blind">Blind Spots</a></li>
+    <li><a href="#tailwinds">Tailwinds</a></li>
+    <li><a href="#moats">Moats</a></li>
+    <li><a href="#lessons">Lessons for Builders</a></li>
+  </ol>
+</nav>
+
+<section id="snapshot">
+<h2><span class="num">01</span>Snapshot</h2>
+
+<p><strong>Yuewen Group (阅文集团)</strong> is the holding company; <strong>Qidian (起点中文网)</strong> is its flagship male-skewed web-novel platform and the historic core. Yuewen was assembled in March 2015 when Tencent merged its in-house Tencent Literature unit with Shanda's Cloudary Corp, the parent of Qidian, Hongxiu, Xiaoxiang, and several smaller imprints [1][2]. It listed on the Hong Kong Stock Exchange in November 2017 under ticker 0772, with a first-day pop that roughly doubled its IPO price [3].</p>
+
+<p>The portfolio splits cleanly along gender lines, a structural fact of Chinese web fiction:</p>
+<ul>
+  <li><strong>Qidian (起点)</strong> — men's frontier: <em>xianxia</em> (cultivation), <em>xuanhuan</em> (Eastern fantasy), sci-fi, urban, historical. The flagship.</li>
+  <li><strong>Hongxiu Tianxiang (红袖添香)</strong> — women's: contemporary romance, urban office, historical romance.</li>
+  <li><strong>Xiaoxiang Academy (潇湘书院)</strong> — women's: historical romance, palace, fantasy romance.</li>
+  <li><strong>Yunqi (云起)</strong>, <strong>Tangyu (榻榆)</strong>, and several others — niche verticals.</li>
+  <li><strong>WebNovel</strong> — English-language overseas reading app (2017–), with translations of Chinese hits plus a thin layer of originals.</li>
+</ul>
+
+<p>Beyond the reading apps, Yuewen operates a content-to-IP machine: IP licensing to Tencent Video, Tencent Pictures, Tencent Games, animation studios (notably bilibili and Tencent Penguin Pictures), and merchandise partners. After acquiring New Classics Media in 2018 [4], Yuewen also produces drama series directly — including the 2019 megahit <em>Joy of Life</em> (庆余年).</p>
+
+<p><span class="tag tag-analyst">Analyst-view</span> Yuewen is best understood not as a publisher but as the upstream feedstock layer of a vertically integrated Tencent IP supply chain: a casting-call mechanism dressed up as a reading platform.</p>
+</section>
+
+<section id="context">
+<h2><span class="num">02</span>Context &amp; Timing</h2>
+
+<p>Chinese web literature predates the modern Chinese consumer internet. In the late 1990s, expatriate Chinese students were posting serialized novels — most famously Pisces of Rohan (痞子蔡)'s <em>The First Intimate Contact</em> (1998) — on bulletin board systems. By 2001–2002 a critical mass of Chinese readers had dial-up at home and a hunger for genre fiction the state-licensed publishing system could not supply: cultivation fantasies, time-travel romances, harem comedies, lurid xianhua [5].</p>
+
+<p>Qidian was founded May 2002 by <strong>Wu Wenhui (吴文辉, screen name "Treasure" / 宝剑锋)</strong> together with four co-founders (Lin Tinfeng / "黑暗左手", Shang Xuesong, Hou Qingchen, Luo Li) — the so-called "five elder gentlemen of Qidian" (起点五君子) [5][6]. The site began as a free fan platform but quickly faced the universal serialized-fiction founder's problem: authors update only if paid; readers won't pay if updates aren't reliable; and pirate sites copy everything within hours.</p>
+
+<p>Qidian's answer, crystallized around 2003, was the <strong>VIP chapter unlock</strong>: the first ~30–50 chapters of a novel are free, then subsequent chapters cost a few <em>fen</em> (cents) per thousand characters, paid out of a prepaid wallet [5][7]. This was the first scaled chapter-level micropayment system in Chinese consumer internet — predating Apple's App Store, predating WeChat Pay by a decade. <span class="tag tag-likely">Likely</span> the VIP mechanic is the single most consequential product decision in Chinese web literature; nearly every later entrant copied it.</p>
+
+<p>In 2004 Shanda Networking (the gaming giant behind <em>The Legend of Mir 2</em>) acquired Qidian and folded it into what became Cloudary Corporation (盛大文学) [1]. Cloudary attempted a US IPO in 2011 and 2012 and shelved both — a public auditing of the model revealed that piracy and weak corporate governance made foreign investors skittish [8]. In 2014 Tencent began assembling its own literature unit, then in March 2015 paid roughly $720M to acquire Cloudary and merge it with Tencent Literature; Wu Wenhui was named CEO of the combined entity [1][2]. November 2017: HK IPO at HK$55, opening at HK$110 [3].</p>
+
+<div class="callout">
+<div class="callout-title">Timing observation</div>
+Qidian's mechanic — chapter micropayments funding daily serialization — was only possible because (a) Chinese consumer-internet billing infrastructure was leaky enough that prepaid wallets were the default, and (b) genre fiction was the highest-margin content type the state publishing system refused to license. Western analogues (Amazon Kindle Vella, Wattpad Premium, Substack Fiction) arrived 15–20 years late and never matched the contract structure.
+</div>
+</section>
+
+<section id="jtbd">
+<h2><span class="num">03</span>The Job-to-be-Done</h2>
+
+<p>Web-novel marketplaces are at least three-sided. The JTBDs are sharply asymmetric.</p>
+
+<h4>Reader side — male, 15–30</h4>
+<blockquote>"When I'm bored on the subway or before sleep, give me an endless serialized fantasy/cultivation/historical novel I can read in five-minute bursts, that updates every day, where the next chapter is exactly the kind I already like, so I can escape from school or my office job for an hour."</blockquote>
+
+<p>Functional: time-killing, escapism. Emotional: power fantasy, status climb, reliability of the daily drop. Social: community around <em>shu hao</em> ("good books"), monthly ranking discourse, fan-subgroup identity (the "rat group" of readers chasing a specific author's update schedule).</p>
+
+<h4>Reader side — female (Hongxiu / Xiaoxiang)</h4>
+<blockquote>"Give me romance — historical palace, modern CEO, time-travel — with a strong female lead I can identify with, that I can read privately on my phone."</blockquote>
+
+<h4>Author side — would-be writer</h4>
+<blockquote>"Let me write full-time without going through a publisher gatekeeper. If my readers pay-per-chapter and tip enough, give me a livable income and the option to sell film/game rights later."</blockquote>
+
+<p>Functional: income, distribution. Emotional: status (Qidian's "platinum author" ranking is a cultural marker), validation from real-time reader feedback. Strategic: the dream of a TV adaptation. <span class="tag tag-analyst">Analyst-view</span> Qidian's authors are not really competing with traditional publishing — they are competing with mobile-game streaming and dropshipping as "side hustle into main hustle" career paths for young Chinese men with literary inclinations.</p>
+
+<h4>IP-buyer side — studios, game makers</h4>
+<blockquote>"Show me a pre-validated story with millions of paying readers and a clear demographic, so I can de-risk a $20M film or $100M MMO bet."</blockquote>
+
+<p>This third JTBD is the one that turned Yuewen from a content business into an asset manager. Every ranking page is a pitch deck.</p>
+</section>
+
+<section id="walkthrough">
+<h2><span class="num">04</span>Product Walkthrough</h2>
+
+<div class="callout">
+<div class="callout-title">Note on sourcing</div>
+This walkthrough is reconstructed from published reviews, App Store descriptions, Yuewen's 2017 IPO prospectus, the Qidian author handbook excerpts circulated during the 2020 strike, and reader forum descriptions. No live screenshots are embedded.
+</div>
+
+<h3>Reader: chapter-scroll surface</h3>
+
+<p>The default reading view is a vertically scrolling chapter — most novels run 2,000–4,000 Chinese characters per chapter, calibrated to a 5–8 minute read on a phone. Inline at chapter end: a tip button (打赏), a fan-ticket-cast button (投推荐票), and — for paying readers — a monthly-vote button (月票). A small ranking display shows the book's current rank in its sub-genre. Comments are anchored both at chapter-end and as <em>benshen</em> ("body-paragraph") in-line annotations that pop up by clicking on a sentence — an early innovation Qidian shipped years before Medium's highlight feature [7].</p>
+
+<h3>Reader: VIP unlock micropayment</h3>
+
+<p>Once a reader hits the VIP threshold (often chapter 30 or 50, set by author), an inline paywall appears: "this chapter costs 8 starting coins (起点币), or subscribe to all VIP chapters at a 5% discount." The wallet is prepaid in CNY (~100 coins = ~1 CNY in historic pricing). Auto-subscribe defaults to ON, which is the actual revenue mechanic — single-chapter friction would kill volume.</p>
+
+<h3>Reader: gamified patronage layers</h3>
+
+<ul>
+  <li><strong>Tip (打赏):</strong> reader spends coins on a named gift (天使盟, 白银盟, 黄金盟, 白金盟, 殿堂盟). Bigger gifts unlock a public banner — the platform broadcasts "Reader X has become a Platinum Patron of this book" to all readers of that book.</li>
+  <li><strong>Fan ticket (推荐票):</strong> a daily free vote each reader can cast on one book; drives the recommendation ranking.</li>
+  <li><strong>Monthly ticket (月票):</strong> earned through VIP purchases; the monthly ranking is the single most prestigious chart in the male web-novel world. Top-of-monthly-vote authors gain visible income, status, and IP-buyer attention.</li>
+</ul>
+
+<p><span class="tag tag-analyst">Analyst-view</span> The monthly-vote ranking is the most underrated mechanic on the platform: it converts what would otherwise be a long-tail content marketplace into a tournament. Authors push harder updates near month-end; readers spend more to support their author; the platform takes the rake on both sides.</p>
+
+<h3>Author: dashboard</h3>
+
+<p>Per documented author-handbook material, the dashboard shows: today's subscribers, today's tip income, current contract tier (signed / A-signed / cornerstone / platinum), word count target progress for the day (Qidian historically expected ~6,000 characters/day from VIP-tier authors — a brutal pace), and rank in vertical [9]. <span class="tag tag-likely">Likely</span> a Slack-like real-time "you have new tippers" notification is the dopamine hook keeping authors typing past midnight.</p>
+
+<h3>IP derivation flow</h3>
+
+<p>Top-ranked books get a Yuewen-internal "IP eval" — film, drama, anime, comic, game, audio drama. Yuewen either licenses the rights to Tencent Video / Tencent Pictures / Tencent Games or to third parties, with revenue typically split between author and platform under the standard contract — a split that became the flashpoint of the 2020 strike.</p>
+
+<h3>Nielsen 10 heuristics — applied</h3>
+
+<div class="heuristic"><div class="h-num">1</div><div><strong>Visibility of system status:</strong> Strong on the reader side — ranking, daily vote remaining, wallet balance all surfaced. Strong on author side — daily dashboard. Weak on contract status: authors complained the contract version they signed was not visible after the fact [9].</div></div>
+<div class="heuristic"><div class="h-num">2</div><div><strong>Match with the real world:</strong> Excellent — "fan ticket," "monthly vote," "tip" map cleanly to the magazine/serial-fiction mental model older Chinese readers grew up with.</div></div>
+<div class="heuristic"><div class="h-num">3</div><div><strong>User control &amp; freedom:</strong> Weak — auto-subscribe defaults to on; unsubscribing from a VIP series requires multi-step navigation. Likely intentional dark pattern.</div></div>
+<div class="heuristic"><div class="h-num">4</div><div><strong>Consistency &amp; standards:</strong> Strong within Yuewen — Qidian / Hongxiu / Xiaoxiang share UX grammar. Weak across to WebNovel English, which is a separate stack.</div></div>
+<div class="heuristic"><div class="h-num">5</div><div><strong>Error prevention:</strong> Mediocre — top-up flows are clear, but accidental large tips (the "blunder tip" 手滑打赏) is a folk meme in reader communities.</div></div>
+<div class="heuristic"><div class="h-num">6</div><div><strong>Recognition over recall:</strong> Strong — the bookshelf metaphor, last-read-chapter resume, and recommendation feed minimize memory load.</div></div>
+<div class="heuristic"><div class="h-num">7</div><div><strong>Flexibility &amp; efficiency:</strong> Strong for power readers — keyboard shortcuts in web client, batch-purchase, custom reading themes.</div></div>
+<div class="heuristic"><div class="h-num">8</div><div><strong>Aesthetic &amp; minimalist:</strong> Reader surface is appropriately spare; homepage is cluttered with ranking lists. <span class="tag tag-analyst">Analyst-view</span> The clutter is feature, not bug — ranking density is the platform's value.</div></div>
+<div class="heuristic"><div class="h-num">9</div><div><strong>Help users recover from errors:</strong> Refunds on accidental tips are at customer-service discretion, historically slow.</div></div>
+<div class="heuristic"><div class="h-num">10</div><div><strong>Help &amp; documentation:</strong> Author-side help is extensive (Qidian Author Academy); reader-side help is thin but the product is intuitive enough.</div></div>
+</section>
+
+<section id="right">
+<h2><span class="num">05</span>What They Got Right</h2>
+
+<h3>Product</h3>
+
+<ul>
+  <li><strong>VIP chapter micropayments before micropayments were normal.</strong> Qidian's per-chapter prepaid wallet (2003) ran on bank cards, phone cards, and game-card top-ups — five years before the App Store. The mechanic survived the transition to WeChat Pay/Alipay almost unchanged. <span class="tag tag-analyst">Analyst-view</span> This is the single most defensible UX innovation in Chinese consumer internet.</li>
+  <li><strong>Patronage-ranking gamification.</strong> The fan-ticket / monthly-vote system converts ambient reading attention into a tournament that pulls in non-paying readers as ranking-influencers and converts paying readers into status-spenders. It's a creator economy primitive that arrived a decade before Patreon and is more sophisticated than Patreon's tier model.</li>
+  <li><strong>Mobile-first reading transition (2012–2015).</strong> Qidian Mobile / QQ Reading consolidated mobile reading early; many smaller PC-era competitors (e.g., 17K, Zongheng) lost meaningful share in the transition.</li>
+  <li><strong>The bookshelf primitive.</strong> Cross-device sync of bookshelf + last-read-chapter pre-dated Kindle's Whispersync in the Chinese market and locked readers into the Yuewen wallet.</li>
+</ul>
+
+<h3>Strategic</h3>
+
+<ul>
+  <li><strong>Selling to Tencent (2015).</strong> Wu Wenhui took the deal at roughly $720M and stayed as CEO. The strategic logic — that web novels are the cheapest possible feedstock for the rest of Tencent's content empire (Tencent Video, Tencent Pictures, Tencent Animation &amp; Comics, Tencent Games) — was exactly right. <span class="tag tag-likely">Likely</span> independent Cloudary would have been crushed by Toutiao/Fanqie Novel without this backstop.</li>
+  <li><strong>2017 IPO.</strong> Yuewen listed at the peak of Chinese IP-hype valuations and used proceeds to acquire New Classics Media in 2018 — moving downstream into drama production [4]. <em>Joy of Life</em> (2019), produced by NCM from a Qidian novel, validated the vertical: ~10B views, sequel, prequel pipeline.</li>
+  <li><strong>IP licensing flywheel.</strong> By 2019, IP licensing and adjacent revenue exceeded subscription revenue — Yuewen had successfully shifted its center of gravity from a B2C reading app to a B2B IP arms dealer [10].</li>
+  <li><strong>Building gender-vertical brands.</strong> Maintaining separate Hongxiu and Xiaoxiang brands (rather than collapsing to one app) preserves the female reader's privacy and avoids the cross-contamination problem that has hurt Wattpad's monetization.</li>
+</ul>
+</section>
+
+<section id="wrong">
+<h2><span class="num">06</span>What They Got Wrong or Missed</h2>
+
+<h3>The 2020 "5/5 Author Strike" (作家断更节)</h3>
+
+<p>In April 2020 Tencent reshuffled Yuewen's senior management: Wu Wenhui and the founding Qidian leadership stepped down; <strong>Cheng Wu (程武)</strong>, a Tencent executive from the games division, was installed as CEO [11]. Within days, a new draft author contract leaked. Key clauses:</p>
+
+<ul>
+  <li>Yuewen would own the <strong>copyright</strong> to the work outright, not merely a licensing right.</li>
+  <li>Yuewen could publish without compensating the author (the "free-reading" mode then being pushed by competitor Fanqie Novel).</li>
+  <li>Yuewen would own ancillary rights (audio, derivative, AI-training rights — already, in 2020).</li>
+  <li>Author social-media accounts could be operated by Yuewen.</li>
+</ul>
+
+<p>On May 5, 2020, a coordinated portion of Qidian's authors went on a "断更节" — a one-day strike of not updating. The movement spread, generating intense Chinese social-media coverage [11][12]. By late May Cheng Wu held a much-publicized "author town hall," walked back the most egregious clauses, and adjusted the contract. He remained CEO; Wu Wenhui's return was never engineered. <span class="tag tag-analyst">Analyst-view</span> The strike exposed the fundamental fragility: Yuewen's "moat" is contracts with authors, and those contracts were tightened too aggressively by a non-content-native CEO who underestimated author solidarity.</p>
+
+<h3>The WebNovel overseas attempt</h3>
+
+<p>WebNovel (launched 2017) targeted English-speaking readers with translated Chinese hits plus original English-language fiction. It found a niche audience but never scaled to dominate the way Wattpad or Royal Road did in their respective sub-segments [13]. <span class="tag tag-likely">Likely</span> reasons: translation quality (machine + human edit) was uneven; the monthly-vote mechanic didn't translate culturally; and the overseas creator pipeline was thin because top English-language web-fiction authors had better economics on RoyalRoad / Patreon / Kindle Unlimited.</p>
+
+<h3>Women's vertical under-investment</h3>
+
+<p>Hongxiu and Xiaoxiang are real properties but <strong>JJWXC (晋江文学城)</strong> has dominated the female-reader vertical — especially the lucrative <em>danmei</em> (boys' love) sub-genre that produced <em>The Untamed</em>, <em>Heaven Official's Blessing</em>, and dozens of other adaptations [14]. JJWXC is independent, smaller, and more author-friendly in contract terms; Yuewen's attempts to compete have been structurally undermined by its own contract reputation post-2020.</p>
+
+<h3>Piracy</h3>
+
+<p>Pirate aggregator sites continue to drain meaningful traffic, even after the 2017–2019 enforcement crackdowns. The chapter-by-chapter format makes scraping trivial; the platform's response has remained largely legal rather than technical (no meaningful DRM on the text stream).</p>
+
+<h4>ERRC grid</h4>
+
+<table>
+<thead><tr><th>Eliminate</th><th>Reduce</th><th>Raise</th><th>Create</th></tr></thead>
+<tbody>
+<tr>
+<td>The 2020-style aggressive contract clauses on copyright ownership.</td>
+<td>Auto-subscribe dark patterns that erode reader trust; homepage ranking clutter.</td>
+<td>Author-facing transparency on IP-licensing deals (revenue, terms).</td>
+<td>A genuine danmei/female-reader competitor to JJWXC with author-friendly default contracts.</td>
+</tr>
+<tr>
+<td>Free-reading mode in its predatory form.</td>
+<td>Reliance on top-100 platinum authors who can hold the platform hostage in a strike.</td>
+<td>Translation quality and originals on WebNovel.</td>
+<td>An AI co-author / continuity / world-bible tool that <em>helps</em> authors rather than replacing them.</td>
+</tr>
+</tbody>
+</table>
+</section>
+
+<section id="blind">
+<h2><span class="num">07</span>Blind Spots</h2>
+
+<ul>
+  <li><strong>LLM-written novels are flooding the bottom end.</strong> By 2024, free-reading apps (notably <strong>Fanqie Novel</strong>, the ByteDance-owned competitor that uses ad-supported free distribution) have been overrun with LLM-generated content [15]. Yuewen's quality bar at the top remains, but the long tail — historically a recruiting funnel for future stars — is rotting. <span class="tag tag-analyst">Analyst-view</span> The talent pipeline problem is more existential than the AI substitution problem at the top.</li>
+  <li><strong>Chinese policy on "decadent" content.</strong> 2018, 2021, and 2024 crackdowns have repeatedly targeted <em>danmei</em>, "low-vulgar" romance, and "money-worship" web fiction [16]. Yuewen's content is constantly one campaign away from large-scale takedowns. The 2021 sentencing of a <em>danmei</em> author to 10+ years in prison sent a chill through the entire ecosystem.</li>
+  <li><strong>JJWXC's women's-vertical dominance</strong> — discussed above, but worth flagging as a structural blind spot. Yuewen has not figured out the female reader despite a decade of trying.</li>
+  <li><strong>Vertical-video as alt-narrative.</strong> Mihoyo's <em>Genshin Impact</em> / <em>Honkai: Star Rail</em> lore-and-character ecosystem absorbs the attention of exactly the male 15–25 demographic Qidian needs. Same is true of micro-drama (短剧) apps like ReelShort. <span class="tag tag-likely">Likely</span> the attention drain from these sources is larger than from piracy.</li>
+  <li><strong>AO3 / fanfiction culture.</strong> Many of the most prolific Chinese women writers cut their teeth on Lofter, AO3, or private circles before ever touching JJWXC, let alone Hongxiu. Yuewen has no pipeline into this culture.</li>
+  <li><strong>The free-reading model.</strong> Fanqie Novel proved that ad-supported free reading at scale can fund competitive author payouts. Yuewen's defensive response (Feilu, a Yuewen free-reading app) has been slow.</li>
+</ul>
+</section>
+
+<section id="tailwinds">
+<h2><span class="num">08</span>Tailwinds</h2>
+
+<ul>
+  <li><strong>Tencent acquisition (2015).</strong> Bottomless capital, downstream IP buyers, ad inventory across QQ and WeChat. The single largest tailwind.</li>
+  <li><strong>The Chinese IP boom, 2015–2020.</strong> Capital flooded into Chinese film/TV looking for pre-validated stories. Web novels were the cheapest validated stories on the market. <em>Joy of Life</em>, <em>The Untamed</em>, <em>Battle Through the Heavens</em>, the <em>Wandering Earth</em> ecosystem (separate, but symptomatic of the broader IP gold rush) all validated the model.</li>
+  <li><strong>Smartphone reading replacing PC.</strong> Reading on the commute became the single largest reading mode in China; Yuewen's mobile shift positioned it correctly.</li>
+  <li><strong>Pirate-site crackdowns finally worked, post-2017.</strong> The 剑网 ("Sword Net") annual enforcement campaigns combined with platform-level cooperation forced down the worst aggregators. Not eliminated, but dramatically reduced.</li>
+  <li><strong>Adjacent verticals (audiobook, micro-drama).</strong> Each new format multiplies the monetization of existing IP.</li>
+</ul>
+</section>
+
+<section id="moats">
+<h2><span class="num">09</span>Moats</h2>
+
+<p>Using Hamilton Helmer's <em>7 Powers</em> framework as a discipline:</p>
+
+<table>
+<thead><tr><th>Power</th><th>Present?</th><th>Honest read</th></tr></thead>
+<tbody>
+<tr><td><strong>Scale economies</strong></td><td>Partial</td><td>The IP licensing distribution to Tencent Video/Pictures/Games is genuinely sub-additive — Yuewen can move a property through five formats more cheaply than a one-format competitor. But pure unit economics of web-novel publishing don't scale much beyond a certain point.</td></tr>
+<tr><td><strong>Network effects</strong></td><td>Yes</td><td>More readers → more revenue → more author income → more authors → more books → more readers. Classic two-sided. <span class="tag tag-analyst">Analyst-view</span> Weakened by author-contract distrust post-2020 — strong authors will defect to less network-effected platforms if terms are better, as JJWXC and Fanqie have demonstrated.</td></tr>
+<tr><td><strong>Counter-positioning</strong></td><td>No</td><td>Yuewen is the incumbent. Fanqie is counter-positioning against it via free-reading.</td></tr>
+<tr><td><strong>Switching costs</strong></td><td>Medium (readers), Low (authors)</td><td>Readers have wallet balances, bookshelves, half-read books. Authors have only their reputation and ranking — which means a top author can defect with their fanbase intact, as several did to JJWXC and Fanqie post-2020.</td></tr>
+<tr><td><strong>Branding</strong></td><td>Yes</td><td>"Qidian" is the gold standard label for serious male web fiction. Platinum-author status from Qidian still confers prestige. <span class="tag tag-likely">Likely</span> brand is the most durable moat.</td></tr>
+<tr><td><strong>Cornered resource</strong></td><td>Partial</td><td>Top-100 authors are contractually locked in — but as 2020 showed, contractual lock is brittle if authors organize. Yuewen does not "own" the cornered resource the way a record label owned a master in 1995.</td></tr>
+<tr><td><strong>Process power</strong></td><td>Some</td><td>Editorial / contract / IP-deal infrastructure built over 20 years; expensive to replicate but not impossible.</td></tr>
+</tbody>
+</table>
+
+<p><span class="tag tag-analyst">Analyst-view</span> The real moat is the Tencent supply-chain integration — not anything intrinsic to Qidian itself. If Tencent ever decided to bypass Yuewen and license directly, the moat collapses to brand + author contracts. Conversely, the moat is stronger than it looks while Tencent stays committed.</p>
+</section>
+
+<section id="lessons">
+<h2><span class="num">10</span>Lessons for Builders</h2>
+
+<div class="lesson">
+<div class="lesson-num">Lesson 01</div>
+<div class="lesson-claim">A vertically integrated IP factory beats best-of-breed competitors.</div>
+Yuewen + Tencent Video + Tencent Pictures + Tencent Games can move a story across five formats while a standalone platform can only sell rights. The compound conversion rate from web novel → drama → game → merchandise is the real product. If you are building creator infrastructure, ask: who buys the IP downstream, and can I shorten the path?
+</div>
+
+<div class="lesson">
+<div class="lesson-num">Lesson 02</div>
+<div class="lesson-claim">Creator contract terms are the brittle link in marketplace platforms.</div>
+The 2020 strike happened because a non-content-native CEO mistook authors for replaceable suppliers. Marketplaces with high-skill, high-status creators are not just labor markets — they are political coalitions. Terms can be tightened only at the rate creator sentiment will absorb. A 5% contractual gain that loses 5% of platinum authors is a catastrophic net loss.
+</div>
+
+<div class="lesson">
+<div class="lesson-num">Lesson 03</div>
+<div class="lesson-claim">Micropayments require a tournament, not a tip jar.</div>
+Patreon-style flat tipping captures a fraction of what Qidian's monthly-vote ranking extracts from the same readers. The lesson is not "add a tip button" — the lesson is "convert reading attention into a public, ranked, time-bounded contest with persistent status rewards." Patronage is a status good before it is a financial transaction.
+</div>
+
+<div class="lesson">
+<div class="lesson-num">Lesson 04</div>
+<div class="lesson-claim">Serialization is a product, not a content choice.</div>
+Daily 5,000-character drops created a habit loop the platform owned. Western competitors (Wattpad, Substack Fiction, Kindle Vella) treated serialization as a format option rather than as the core retention mechanic. If your product is "long content over time," design the cadence, the cliffhanger, and the comment mechanic before the payment mechanic.
+</div>
+
+<div class="lesson">
+<div class="lesson-num">Lesson 05</div>
+<div class="lesson-claim">Gender-vertical separation can be a feature, not a flaw.</div>
+Maintaining separate Qidian / Hongxiu / Xiaoxiang brands preserved reader privacy and audience clarity. Wattpad's gender-blender homepage hurts monetization. If your audience has strong sub-tribe identities, give them separate doors even if the back office is shared.
+</div>
+
+<div class="lesson">
+<div class="lesson-num">Lesson 06</div>
+<div class="lesson-claim">Sell to the strategic acquirer before the platform shift kills you.</div>
+Wu Wenhui sold to Tencent at ~$720M in 2015. <span class="tag tag-likely">Likely</span> Cloudary independent would have been crushed by Bytedance's Fanqie or attention-drained by short-video by 2020. The deal preserved his role as CEO for five years and protected the franchise. Sometimes the founder-friendly exit is the one that lets the asset survive.
+</div>
+
+<div class="lesson">
+<div class="lesson-num">Lesson 07</div>
+<div class="lesson-claim">Watch for the LLM long-tail rot.</div>
+Generative AI does not threaten the top of a creator marketplace immediately — but it floods and devalues the recruiting funnel. If your platform's future stars come up from the long tail, AI-content moderation policy is now a strategic, not a trust-and-safety, concern.
+</div>
+
+<div class="lesson">
+<div class="lesson-num">Lesson 08</div>
+<div class="lesson-claim">Free-reading + ads is a legitimate counter-positioning move.</div>
+Fanqie Novel's threat to Yuewen is not a feature; it is a business model. When an incumbent has trained its top customers to pay per chapter, an entrant can credibly attack with "free with ads" and capture the price-sensitive 80% of the market — which is most of it.
+</div>
+
+<div class="lesson">
+<div class="lesson-num">Lesson 09</div>
+<div class="lesson-claim">Cross-border content translation is harder than it looks.</div>
+WebNovel proved that even with the world's largest pre-existing content library and a billion-dollar parent, cross-cultural transplant of a creator economy is a >5-year, possibly >10-year project. Localization includes the patronage mechanic, not just the language.
+</div>
+
+<div class="lesson">
+<div class="lesson-num">Lesson 10</div>
+<div class="lesson-claim">Policy risk is not externality — it is product roadmap.</div>
+For platforms operating in regulated content spaces (China, EU's DSA, India's IT rules), regulator preferences are a P0 input to content policy. Yuewen's repeated brushes with <em>danmei</em> bans demonstrate that a successful sub-genre can be wiped out by policy in a month. Build your roadmap to absorb shocks of this kind, not to assume continuity.
+</div>
+</section>
+
+<footer class="sources">
+<h2>Sources &amp; Notes</h2>
+<ol>
+  <li>Yuewen Group (China Literature Ltd.), Global Offering Prospectus, Hong Kong Stock Exchange, October 2017.</li>
+  <li>Reuters / South China Morning Post coverage of Tencent's $720M acquisition of Shanda Cloudary, March 2015.</li>
+  <li>"China Literature shares more than double in Hong Kong debut," Reuters / FT, November 8, 2017.</li>
+  <li>Yuewen Group annual reports, 2018–2022 (New Classics Media acquisition, IP-licensing revenue breakdowns).</li>
+  <li>Hockx, Michel. <em>Internet Literature in China</em>. Columbia University Press, 2015 (history of the early Chinese web-fiction scene, the founding of Qidian, the VIP mechanic).</li>
+  <li>Sina Tech / 36Kr profile of Wu Wenhui and the "five elder gentlemen of Qidian," various dates.</li>
+  <li>Inwood, Heather. "Multimodal mediation in the Chinese literary web," <em>Modern Chinese Literature and Culture</em>, on Qidian comment mechanics.</li>
+  <li>SEC filings and press coverage of Cloudary's withdrawn 2011 / 2012 US IPO attempts.</li>
+  <li>Qidian author handbook excerpts and standard-contract analyses circulated during the May 2020 strike on Weibo and Zhihu.</li>
+  <li>Yuewen Group 2019 / 2020 annual report revenue breakdown — IP operation revenue crosses subscription revenue.</li>
+  <li>"Yuewen's '5/5' Author Strike," coverage in Caixin, The Paper (Pengpai), Sixth Tone, and SCMP, May 2020.</li>
+  <li>Cheng Wu town-hall meeting transcripts and follow-up coverage, May–June 2020.</li>
+  <li>WebNovel App Store / Play Store reviews, comparative analyses vs. Wattpad and RoyalRoad.</li>
+  <li>JJWXC platform history and coverage of <em>danmei</em> adaptations (<em>The Untamed</em>, <em>Heaven Official's Blessing</em>).</li>
+  <li>Coverage of Fanqie Novel (Bytedance) free-reading model and LLM-content moderation in Chinese web-novel apps, 2023–2024.</li>
+  <li>NPC / SARFT / NRTA content campaigns; 2021 sentencing of <em>danmei</em> author "Tianyi" coverage in BBC and SCMP.</li>
+</ol>
+<p style="margin-top:24px;"><em>Citations are inline-numbered to facilitate verification; this is an analytical teardown, not original reporting. Where uncertain, claims are tagged Likely / Analyst-view / Unknown.</em></p>
+</footer>
+
+</div>
+</body>
+</html>

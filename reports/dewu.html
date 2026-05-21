@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dewu (Poizon) — Product &amp; Strategic Teardown</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="report-head">
+  <div class="eyebrow">Product &amp; Strategic Teardown</div>
+  <h1>Dewu (得物 / Poizon)</h1>
+  <p class="subtitle">How a sub-forum of a basketball BBS became the world's largest sneaker resale marketplace by welding authentication, fintech UX, and male-coded community into one app.</p>
+  <div class="meta">
+    <span><strong>Founded</strong> 2015 (as "Du" inside Hupu)</span>
+    <span><strong>Spun out</strong> 2018</span>
+    <span><strong>HQ</strong> Shanghai</span>
+    <span><strong>Parent</strong> Shanghai Shizhuang (Hupu lineage)</span>
+    <span><strong>Status</strong> Private; DST / Sequoia / Tencent-backed; ~$10B valuation (2021)</span>
+    <span><strong>Scale</strong> ~100M MAU range</span>
+  </div>
+</header>
+
+<!-- ============ 1. SNAPSHOT ============ -->
+<h2><span class="num">1.</span> Snapshot</h2>
+
+<p>Dewu — branded internationally as <em>Poizon</em>, a phonetic play on the Chinese name 得物 ("Dé wù", "obtained goods") — is China's dominant sneaker and streetwear resale marketplace. Its core innovation was not the bid/ask order book, which it borrowed from StockX, but the decision to physically intermediate every transaction: every pair of Air Jordans, every Supreme box logo hoodie, every Rolex sold on the platform flows through a Dewu authentication center where in-house inspectors verify the item, attach a numbered green tag, and only then forward it to the buyer. The green tag became the trust artifact that allowed a generation of Chinese sneakerheads to buy hyped resale stock at scale without the fake-product anxiety that defines Taobao.</p>
+
+<p>The second act was content. Dewu is not a marketplace bolted onto a feed; the feed is the marketplace. Each product page carries a live price chart (fintech-grade), a buy/sell ask/bid spread, and a feed of users wearing the item in the wild — a fit-pic engine welded directly to the listing. The result is a flywheel where shopping creates content, content drives demand, and demand thickens the order book.</p>
+
+<p>Dewu sits inside Shanghai Shizhuang Information Technology, the same corporate family as Hupu, the male-skewing Chinese sports forum founded by Cheng Hangqi. <span class="tag tag-likely">Likely</span> Hupu's 16-30 male sneakerhead user base was the cold-start fuel — a closed-loop content community handed to a transactional marketplace, which is a luxury most consumer startups never get. <span class="tag tag-analyst">Analyst view</span> Dewu is one of the cleanest examples of "community-as-distribution" in Chinese consumer internet, comparable in mechanic (if not category) to how Xiaohongshu graduated lifestyle posts into e-commerce.</p>
+
+<!-- ============ 2. CONTEXT & TIMING ============ -->
+<h2><span class="num">2.</span> Context &amp; Timing</h2>
+
+<p>Three waves crested simultaneously between 2015 and 2018, and Dewu surfed all of them.</p>
+
+<p><strong>Wave 1: The global sneaker-as-asset moment.</strong> Nike's relaunch of the Yeezy Boost 350 with Kanye West in 2015, the regularization of weekly SNKRS drops, and the cultural conversion of Air Jordan retros into investable goods made sneakers a tradable asset class. StockX launched in Detroit in February 2016 on exactly this thesis — that hyped sneakers needed a transparent order book like equities (Tech in Asia, KrAsia coverage of resale wave). GOAT had launched in 2015. The category had product-market fit globally; China was a white-space.</p>
+
+<p><strong>Wave 2: The Hupu male community matured.</strong> Hupu (虎扑) had spent a decade aggregating Chinese male sports fans — NBA-obsessed, status-conscious, brand-aware. By 2015 the "sneaker identification" sub-board (鉴定区) inside Hupu was already a high-velocity feed of users posting photos and asking veterans whether their pickup was real. Dewu was launched <em>as that sub-board's natural successor</em>: take the rejected-fakes-on-Taobao pain, productize the authentication that Hupu mods were already doing for free, and charge for it. <span class="tag tag-likely">Likely</span> Cheng Hangqi's strategic insight was less "let's copy StockX" and more "we already have the buyers and the authenticators; we just need the rails."</p>
+
+<p><strong>Wave 3: Guochao (国潮) and the fashion-isation of Chinese youth identity.</strong> From 2018 onward, the "Chinese national tide" movement made streetwear culturally central for urban Gen-Z. Li-Ning's 2018 NYFW show, Anta's acquisitions, and the broader fusion of luxury, hip-hop, and Chinese-design aesthetics gave Dewu more SKUs to clear than just American sneakers. The category expanded into trading cards, luxury watches, designer handbags, and beauty — all categories where authenticity is the bottleneck.</p>
+
+<p>Add a fourth, structural enabler: WeChat Pay and Alipay had collapsed the friction of micropayments by 2017, which is what makes a roughly ¥30-100 authentication fee per transaction economically tenable. Without ubiquitous mobile rails, the inspection-fee business model would have been a finance-team migraine.</p>
+
+<div class="callout">
+<div class="callout-title">Why this timing window mattered</div>
+<p>StockX's bid/ask innovation was 18 months old, hyped sneaker supply was peaking, Hupu's community was at maximum density, and guochao was repricing the cultural ceiling. Dewu got perhaps a 12-24 month window to lock in liquidity before Alibaba's Idle Fish (闲鱼) and Nice (Nice App) could respond at scale. They used it.</p>
+</div>
+
+<!-- ============ 3. JOB TO BE DONE ============ -->
+<h2><span class="num">3.</span> The Job-to-be-Done</h2>
+
+<p>The archetypal Dewu user is a 16-30 year old Chinese male in a Tier-1 or Tier-2 city, with disposable income disproportionate to his salary (often subsidized by parents or savings), for whom sneakers are simultaneously identity expression, social currency among male peers, and — increasingly — speculative asset. His JTBD reads:</p>
+
+<blockquote>"Let me buy authentic hyped sneakers and streetwear at the fair market price without getting faked, and let me show off what I own to people whose opinion I care about."</blockquote>
+
+<p>Pre-Dewu, his options were all broken in distinct ways:</p>
+
+<ul>
+<li><strong>Taobao</strong> — vast selection, but the fake rate on hyped SKUs was widely understood to be punishing. Even legitimate-looking listings could ship "莆田" (Putian) replicas, and the buyer had no neutral arbiter.</li>
+<li><strong>Weidian / WeChat group sellers</strong> — relationships-based, but pricing was opaque, trust was personal, and a single bad actor could vanish.</li>
+<li><strong>In-person sneaker events</strong> — high trust, high inconvenience, geographically gated to a handful of cities, and inventory was thin.</li>
+<li><strong>Cross-border buying via daigou</strong> — high authenticity, high price, slow, and increasingly squeezed by customs reform.</li>
+</ul>
+
+<p>Layered under the literal JTBD is a status-job: <span class="tag tag-analyst">Analyst view</span> the dominant emotional driver isn't "buy shoes" but "be seen as someone who knows the right shoes." Dewu's feed solves that explicitly. The functional job (don't get faked) is the wedge; the emotional job (be a sneakerhead in good standing) is the retention engine. The social job (show off, get props from other men who know) is what makes the app daily-open rather than transactional.</p>
+
+<!-- ============ 4. PRODUCT WALKTHROUGH ============ -->
+<h2><span class="num">4.</span> Product Walkthrough</h2>
+
+<div class="callout">
+<div class="callout-title">Note on sourcing</div>
+<p>This walkthrough is descriptive, based on published reviews (Pandaily, 36Kr, KrAsia, Tech in Asia, app-store screenshots, and Hupu commentary), not on live captures. Specific UI details may have shifted between app versions. <span class="tag tag-unknown">Unknown</span> some flows are reconstructed from secondary sources.</p>
+</div>
+
+<h3>4.1 The listing &amp; price-chart product page</h3>
+<p>A product page on Dewu opens not on a hero shot but on a <strong>price chart</strong>. The Air Jordan 1 "Chicago" 2022 retro has a candlestick-ish line showing the resale price over 30/90/365 days, the volume of transactions per day, and the current best bid (highest someone will pay) and best ask (lowest someone will sell). Below the chart are size-specific sub-markets — a US 9.5 trades at a different price than a US 11, and Dewu surfaces this. Below that, a feed of user fit-pics wearing the shoe.</p>
+
+<p>This is fintech UX applied to a fashion item. A buyer can hit "Buy Now" at the lowest ask, or place a bid below market and wait. A seller can hit "Sell Now" at the highest bid, or list at an ask above market. The order book is real.</p>
+
+<h3>4.2 The authentication flow (the green-tag moment)</h3>
+<p>When a transaction matches, the seller ships the item to a Dewu warehouse (typically in Shanghai or one of several regional centers). There, in-house authenticators — many drawn from the Hupu sneaker-ID community where they built reputation for free — inspect the item: stitching, box label, midsole texture, smell, weight, packaging tape, font kerning on the tongue label. If the item passes, Dewu attaches a numbered green plastic tag through the laces (or equivalent for non-shoe categories), seals the package, and ships it to the buyer. If it fails, the seller is debited and penalized.</p>
+
+<p>The green tag is doing enormous work: it is a <strong>trust artifact</strong>. Owners photograph the tag still attached and post it in the feed as proof of legitimacy. The tag has become a meme — a status signal in its own right. <span class="tag tag-analyst">Analyst view</span> this is a masterclass in turning an operational cost (inspection) into a marketing surface (verified status). Compare it to StockX's "Verified" hangtag, which has the same function but never escaped the box; Dewu's green tag is openly worn.</p>
+
+<h3>4.3 The community feed</h3>
+<p>Tab over from "Mall" to "Community" and Dewu becomes a fit-pic Instagram clone. Users post outfits, hauls, unboxings — each item tagged with a direct deep-link to its product page and live price. A post about "what I wore today" is one tap from buying the same shoe. <span class="tag tag-likely">Likely</span> this is where Dewu's session length advantage over StockX comes from: StockX is a tool you visit to transact; Dewu is a feed you open daily.</p>
+
+<h3>4.4 Heuristic evaluation (Nielsen's 10)</h3>
+
+<div class="heuristic"><span class="h-num">H1</span> <strong>Visibility of system status.</strong> The order-status pipeline ("seller shipped → arrived at authentication → passed inspection → shipped to you") is exposed step-by-step, mirroring Cainiao/SF Express tracking conventions Chinese users already trust. Strong.</div>
+
+<div class="heuristic"><span class="h-num">H2</span> <strong>Match between system and the real world.</strong> Uses sneaker-culture vocabulary ("出价" bid, "求购" want-to-buy, "现货" in-stock, "鉴别" authentication). Maps onto how Hupu users already talked. Strong.</div>
+
+<div class="heuristic"><span class="h-num">H3</span> <strong>User control and freedom.</strong> Bids can be canceled within a window; orders cannot easily be canceled after the seller ships, which is structurally necessary but occasionally a friction point in user reviews.</div>
+
+<div class="heuristic"><span class="h-num">H4</span> <strong>Consistency and standards.</strong> The price-chart pattern is identical across categories: sneakers, watches, bags, beauty. Reusing one UX primitive across SKUs lowers learning cost.</div>
+
+<div class="heuristic"><span class="h-num">H5</span> <strong>Error prevention.</strong> Size selection forces buyers through a measurement confirm step on first purchase. Reduces the "wrong size" return spike. Strong.</div>
+
+<div class="heuristic"><span class="h-num">H6</span> <strong>Recognition over recall.</strong> The "recently viewed" rail, plus price-drop alerts on watched items, make the watchlist a recognition primitive rather than a memory test.</div>
+
+<div class="heuristic"><span class="h-num">H7</span> <strong>Flexibility and efficiency.</strong> Power users (resellers running 50+ listings) can use a seller dashboard; novices get a guided flow. Two-tier UI works.</div>
+
+<div class="heuristic"><span class="h-num">H8</span> <strong>Aesthetic and minimalist design.</strong> Mixed. The product page is information-dense by design (charts, sizes, fit-pics, related styles) which Western audiences sometimes describe as cluttered, but matches Chinese mobile-commerce density expectations.</div>
+
+<div class="heuristic"><span class="h-num">H9</span> <strong>Help users recognize, diagnose, and recover from errors.</strong> Failed authentications surface a reason code to the seller. Buyer-side issues route into a chat-first customer service that mirrors Taobao conventions.</div>
+
+<div class="heuristic"><span class="h-num">H10</span> <strong>Help and documentation.</strong> Embedded "how authentication works" explainers, plus the community itself functions as documentation. The Hupu inheritance shows.</div>
+
+<!-- ============ 5. WHAT THEY GOT RIGHT ============ -->
+<h2><span class="num">5.</span> What They Got Right</h2>
+
+<h3>5.1 Product wins</h3>
+<ul>
+<li><strong>Authentication built into the UX, not bolted on.</strong> StockX added authentication as an operational service behind the curtain. Dewu surfaced it: the green tag, the inspection-step in the order tracker, the user-uploaded "show me your tag" feed. Trust became a visible feature.</li>
+<li><strong>Price charts as fintech UX.</strong> Treating sneakers like stocks gave power users a reason to open the app daily even when they weren't buying — to "check the market." This is a habit-forming primitive Idle Fish never had.</li>
+<li><strong>Outfit-sharing feed welded to listings.</strong> Every fit-pic is a one-tap deep-link to a live bid/ask. Content directly produces transactions. <span class="tag tag-analyst">Analyst view</span> this is the most-copied feature in Chinese marketplace design post-2020.</li>
+<li><strong>The green tag as totem.</strong> Few operational artifacts get culturally adopted as status objects. The green tag is up there with the Hermès orange box in its category.</li>
+</ul>
+
+<h3>5.2 Strategic wins</h3>
+<ul>
+<li><strong>Riding off Hupu's male community.</strong> Hupu pre-supplied buyers, sellers, and crucially authenticators. <span class="tag tag-likely">Likely</span> this collapsed Dewu's first-18-months CAC to near zero. The Hupu mobile app even cross-linked to Dewu for years.</li>
+<li><strong>Brand partnerships.</strong> Dewu worked Adidas, Nike, Supreme, and luxury houses to source first-hand drops directly — not just resale. This blurred the line between primary and secondary market, gave brands a controlled channel into Gen-Z China, and let Dewu lock in supply.</li>
+<li><strong>Capital quality.</strong> DST Global, Sequoia, and Tencent led successive rounds, culminating in a roughly $10B valuation by 2021 (per multiple media reports). Tencent's strategic stake also implied WeChat-rail goodwill.</li>
+<li><strong>GMV outpacing StockX.</strong> By 2020-2021 industry estimates put Dewu's annualized sneaker GMV materially above StockX's global figure, despite operating in one country. The China sneaker-resale market was simply that hot. <span class="tag tag-unknown">Unknown</span> exact GMV is not publicly reported.</li>
+<li><strong>Operating leverage from the Hupu IPO ecosystem.</strong> Hupu's repeated attempts to list publicly (Shanghai STAR, Hong Kong) kept investor attention on the broader group and validated the parent.</li>
+</ul>
+
+<!-- ============ 6. WHAT THEY GOT WRONG OR MISSED ============ -->
+<h2><span class="num">6.</span> What They Got Wrong or Missed</h2>
+
+<h3>6.1 Speculation, regulator pressure, and the "sneaker financialization" backlash</h3>
+<p>In 2019 and again in 2020-2021, the People's Bank of China and the Shanghai branch of the central bank issued warnings about sneaker speculation, naming the resale platforms (including Dewu) and citing concerns about "fried shoes" (炒鞋) becoming a quasi-financial product trading at multiples of retail. Dewu was forced to add cooldown periods, remove certain index-style price visualizations on the most volatile SKUs, and add risk disclaimers (KrAsia, Pandaily coverage; PBoC notices). <span class="tag tag-analyst">Analyst view</span> the same fintech UX that drove engagement (the price chart, the order book) is also what made the regulator nervous. They walked a line, but the financialization narrative has not gone away.</p>
+
+<h3>6.2 Underserving women</h3>
+<p>Dewu inherited Hupu's male-coded DNA, and despite growing categories like beauty and handbags, the brand and feed still skew male. Xiaohongshu sits across the table as the female-coded equivalent (lifestyle + community + commerce), and Dewu has not credibly cracked Xiaohongshu's territory. <span class="tag tag-likely">Likely</span> tens of billions of RMB in women's-fashion resale GMV remain on the table.</p>
+
+<h3>6.3 Brand pushback</h3>
+<p>Not every brand wants a thriving secondary market. Some luxury houses view resale platforms as cannibalizing primary-market pricing power. Dewu's authentication operations have been challenged by brands disputing specific calls (a few public spats between Dewu authenticators and brand reps occurred). Each dispute chips at the trust artifact.</p>
+
+<h3>6.4 Fake reviews and manipulation incidents</h3>
+<p>Media reports (36Kr, Pandaily) have flagged community-side issues: paid posts, "wash-trading" style behavior on illiquid SKUs, and counter-fakes that slipped through authentication. Each incident is individually small; cumulatively they erode the green-tag premium.</p>
+
+<h3>6.5 ERRC grid (Blue Ocean)</h3>
+<table style="width:100%; border-collapse:collapse; margin:16px 0; font-size:15px;">
+<tr><th style="text-align:left; border-bottom:1px solid var(--rule); padding:6px;">Eliminate</th><th style="text-align:left; border-bottom:1px solid var(--rule); padding:6px;">Reduce</th></tr>
+<tr><td style="padding:6px; vertical-align:top;">Index-style speculation visualizations on most-volatile SKUs; the most aggressive "fried shoes" framing</td><td style="padding:6px; vertical-align:top;">Reliance on Hupu-male brand voice as the category broadens to women's beauty and luxury</td></tr>
+<tr><th style="text-align:left; border-bottom:1px solid var(--rule); padding:6px;">Raise</th><th style="text-align:left; border-bottom:1px solid var(--rule); padding:6px;">Create</th></tr>
+<tr><td style="padding:6px; vertical-align:top;">Direct brand partnerships for primary drops; transparency around authentication failure rates</td><td style="padding:6px; vertical-align:top;">A credible women's-streetwear vertical; cross-border outbound (Poizon for SEA / NA diaspora)</td></tr>
+</table>
+
+<!-- ============ 7. BLIND SPOTS ============ -->
+<h2><span class="num">7.</span> Blind Spots</h2>
+
+<h3>7.1 International expansion has stalled</h3>
+<p>Dewu launched <em>Poizon</em> as an international brand around 2020-2021, with an English-language app targeting Southeast Asia and overseas Chinese. Traction has been modest relative to the domestic juggernaut. <span class="tag tag-likely">Likely</span> the moat (Hupu community + Chinese authenticator labor pool) doesn't travel. StockX, GOAT, and eBay's recently-bought StockX-likes have stronger ex-China brand equity.</p>
+
+<h3>7.2 Brand re-commerce is eating the moat</h3>
+<p>Nike has invested in its own re-commerce and refurb (Nike Refurbished), and Adidas has played with similar. If brands themselves intermediate the resale channel, the third-party authenticator's value proposition narrows. <span class="tag tag-analyst">Analyst view</span> this is a 5-10 year structural threat, not a 1-year one, but Dewu's roadmap should already be pricing it in.</p>
+
+<h3>7.3 The post-hype-cycle question</h3>
+<p>What happens when Air Jordans stop trading at 3x retail? The 2022-2024 cooling of the global sneaker resale market — StockX layoffs, Yeezy dissolution, Travis Scott AJ1 prices collapsing from peak — shows that hype is mean-reverting. Dewu's GMV in pure sneaker categories has reportedly softened (Pandaily, 36Kr). The diversification into watches, bags, cards, and beauty is the answer, but those categories have different unit economics and different competitive sets. <span class="tag tag-unknown">Unknown</span> whether the bid/ask + authentication model travels as cleanly to luxury watches (where each piece is more unique and harder to standardize).</p>
+
+<h3>7.4 Women's market opportunity</h3>
+<p>Already flagged. The gap between Dewu's male MAU and the natural addressable market for authenticated women's fashion resale (handbags, jewelry, beauty) is enormous. Whether Dewu can rebrand sufficiently to capture it without a sub-brand is open.</p>
+
+<!-- ============ 8. TAILWINDS ============ -->
+<h2><span class="num">8.</span> Tailwinds</h2>
+
+<ul>
+<li><strong>The Hupu community gift.</strong> A pre-built, high-density male sneakerhead audience handed to Dewu at launch. Few startups get this.</li>
+<li><strong>Tencent / Sequoia / DST capital.</strong> Both the dollars and the strategic optionality (Tencent payments, Tencent traffic, Sequoia portfolio synergies).</li>
+<li><strong>Drop culture timed to Chinese sneakerheads.</strong> SNKRS launches, Yeezy regional allocations, and Supreme NY-Tokyo drops have been increasingly choreographed to Chinese demand. Brand attention is a tailwind.</li>
+<li><strong>WeChat Pay / Alipay micropayment rails.</strong> Make the per-transaction inspection fee invisible. In a card-not-present world, this would be a finance nightmare.</li>
+<li><strong>Guochao &amp; Chinese designer streetwear.</strong> Expanded the SKU universe beyond Western-only sneakers.</li>
+<li><strong>Mobile-first commerce conventions.</strong> Chinese users tolerate dense product pages, livestream commerce, and feed-commerce hybrids that Western users still find disorienting. Dewu's UX is native to this convention.</li>
+</ul>
+
+<!-- ============ 9. MOATS ============ -->
+<h2><span class="num">9.</span> Moats — Helmer's 7 Powers</h2>
+
+<table style="width:100%; border-collapse:collapse; margin:16px 0; font-size:15px;">
+<tr>
+  <th style="text-align:left; border-bottom:1px solid var(--rule); padding:6px;">Power</th>
+  <th style="text-align:left; border-bottom:1px solid var(--rule); padding:6px;">Dewu's position</th>
+</tr>
+<tr><td style="padding:8px; border-bottom:1px solid var(--rule);"><strong>Scale economies</strong></td><td style="padding:8px; border-bottom:1px solid var(--rule);">Moderate. Authentication center fixed costs amortize over higher volume. Per-unit inspection cost decreases with scale.</td></tr>
+<tr><td style="padding:8px; border-bottom:1px solid var(--rule);"><strong>Network effects</strong></td><td style="padding:8px; border-bottom:1px solid var(--rule);"><strong>Strong.</strong> Two-sided bid/ask liquidity. The deepest order book wins, and Dewu has the deepest order book in China by an order of magnitude. Also a content network effect: more users wearing X drives demand for X.</td></tr>
+<tr><td style="padding:8px; border-bottom:1px solid var(--rule);"><strong>Counter-positioning</strong></td><td style="padding:8px; border-bottom:1px solid var(--rule);">Moderate. Taobao/Idle Fish cannot credibly compete on authentication without cannibalizing Taobao's "self-service" model. This is a structural blocker for the incumbent.</td></tr>
+<tr><td style="padding:8px; border-bottom:1px solid var(--rule);"><strong>Switching costs</strong></td><td style="padding:8px; border-bottom:1px solid var(--rule);">Light. Users can list cross-platform. Buyers shop on price. Mitigated by community lock-in and watchlist history.</td></tr>
+<tr><td style="padding:8px; border-bottom:1px solid var(--rule);"><strong>Branding</strong></td><td style="padding:8px; border-bottom:1px solid var(--rule);"><strong>Strong domestically.</strong> The green tag is brand-as-trust-artifact. Weak internationally.</td></tr>
+<tr><td style="padding:8px; border-bottom:1px solid var(--rule);"><strong>Cornered resource</strong></td><td style="padding:8px; border-bottom:1px solid var(--rule);"><strong>Strong.</strong> (a) The Hupu community pipeline of trained authenticators, (b) direct brand partnerships with Nike/Adidas/Supreme for primary supply, (c) the cultural meaning loaded into the green tag.</td></tr>
+<tr><td style="padding:8px;"><strong>Process power</strong></td><td style="padding:8px;"><strong>Strong.</strong> The authentication workflow is hard-won institutional knowledge: how to spot a Putian fake, how to scale inspector training, how to keep false-positive rates below community-tolerable thresholds. This is the moat.</td></tr>
+</table>
+
+<p><span class="tag tag-analyst">Analyst view</span> The combination of <strong>process power</strong> (the authentication operation) + <strong>cornered resource</strong> (Hupu community + brand relationships) + <strong>network effects</strong> (order-book liquidity) is the durable triangle. None of the three alone would be enough; together they explain why Idle Fish, Nice, Get (毒 competitors) have never closed the gap.</p>
+
+<!-- ============ 10. LESSONS FOR BUILDERS ============ -->
+<h2><span class="num">10.</span> Lessons for Builders</h2>
+
+<div class="lesson"><span class="lesson-num">1</span>
+<div class="lesson-claim">Transactional marketplace + content community is greater than the sum of its parts.</div>
+<p>Dewu's central design choice — to put fit-pics on product pages and product pages in fit-pics — turns content into liquidity and liquidity into content. Pure marketplaces (StockX) are tools; pure content (Hupu sneaker board) doesn't monetize cleanly; the fusion compounds. <span class="tag tag-analyst">Analyst view</span> this is the single most-copied design pattern in Chinese consumer internet since 2019, and Western marketplaces still under-build it.</p>
+</div>
+
+<div class="lesson"><span class="lesson-num">2</span>
+<div class="lesson-claim">Make trust a visible feature, not a backend service.</div>
+<p>StockX authenticates; Dewu authenticates <em>and shows you</em>. The green tag, the inspection step in the order tracker, and the user-posted "look at my tag" content turn a cost center into a marketing surface. If trust is your wedge, exhibit it.</p>
+</div>
+
+<div class="lesson"><span class="lesson-num">3</span>
+<div class="lesson-claim">Borrow your cold-start from an adjacent community you already own.</div>
+<p>Dewu didn't bootstrap from zero — it harvested Hupu's sneaker subforum. If you can identify an adjacent community with the right users and route them into a transactional product, you skip 18 months of CAC.</p>
+</div>
+
+<div class="lesson"><span class="lesson-num">4</span>
+<div class="lesson-claim">Fintech UX makes commerce sticky.</div>
+<p>Price charts, bid/ask spreads, and watchlists give power users a reason to open the app daily when they're not buying. If your category has price variance, surface it.</p>
+</div>
+
+<div class="lesson"><span class="lesson-num">5</span>
+<div class="lesson-claim">Counter-position against the incumbent's business model, not their feature set.</div>
+<p>Taobao couldn't add Dewu-style authentication without cannibalizing its self-serve listing model. Dewu didn't out-feature Taobao; it picked a stance Taobao structurally could not copy. Find the move your incumbent cannot make.</p>
+</div>
+
+<div class="lesson"><span class="lesson-num">6</span>
+<div class="lesson-claim">A physical artifact can carry brand more than any marketing campaign.</div>
+<p>The green tag did more for Dewu's brand than any TV spend ever could. Look for the physical (or digital) object your transaction creates and ask whether it can become a status item.</p>
+</div>
+
+<div class="lesson"><span class="lesson-num">7</span>
+<div class="lesson-claim">Watch the regulator before they watch you.</div>
+<p>The financialization of sneakers drew PBoC attention. Dewu had to retroactively dampen its own most engaging UX. If your product crosses into quasi-financial territory, anticipate the cooling-period requirement rather than respond to it.</p>
+</div>
+
+<div class="lesson"><span class="lesson-num">8</span>
+<div class="lesson-claim">Hype cycles are mean-reverting; diversify the SKU universe before the peak.</div>
+<p>Dewu's expansion into watches, bags, cards, and beauty was started while sneakers were still hot. Categories that share the authentication primitive can absorb the GMV when the hero category cools.</p>
+</div>
+
+<div class="lesson"><span class="lesson-num">9</span>
+<div class="lesson-claim">Don't assume your moat travels.</div>
+<p>Hupu doesn't exist in Jakarta. The cornered resource that built the home market may not exist abroad — and "international expansion" can quietly become a years-long money sink. Pressure-test which moat components are geography-specific.</p>
+</div>
+
+<div class="lesson"><span class="lesson-num">10</span>
+<div class="lesson-claim">Gendered communities are easier to start in and harder to expand from.</div>
+<p>Hupu's male DNA was rocket fuel for cold-start and a ceiling for the women's-fashion vertical. The same focus that makes a community dense at launch can constrain its TAM at scale. Plan the rebrand before you need it.</p>
+</div>
+
+<hr style="margin: 40px 0; border: none; border-top: 1px solid var(--rule);">
+
+<p style="font-size: 13px; color: var(--muted); font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;"><strong>Sources &amp; further reading:</strong> Hupu corporate history and Cheng Hangqi profiles (36Kr); Dewu funding round coverage in DST Global, Sequoia China, and Tencent reporting (Tech in Asia, KrAsia, Pandaily); PBoC Shanghai branch "fried shoes" risk notices 2019-2021; StockX / GOAT category comparisons (Bloomberg, Business of Fashion); Dewu/Poizon app-store reviews and Reddit r/Sneakers community discussion of the green tag; Nike Refurbished / brand re-commerce coverage (Vogue Business). All citations are summary references; specific GMV and MAU figures are not officially disclosed by Shanghai Shizhuang and are estimated ranges from third-party coverage.</p>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Chunyu Yisheng (春雨医生) — Product &amp; Strategic Teardown</title>
+<link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+<div class="wrap">
+
+<header class="report-head">
+  <div class="eyebrow">Product &amp; Strategic Teardown</div>
+  <h1>Chunyu Yisheng (春雨医生)</h1>
+  <p class="subtitle">The app that taught Chinese consumers to pay a stranger doctor on their phone — and then watched the insurers and e-commerce giants take the market.</p>
+  <div class="meta">
+    <span><strong>Founded:</strong> 2011</span>
+    <span><strong>Founder:</strong> Zhang Rui (张锐), ex-Netease COO</span>
+    <span><strong>HQ:</strong> Beijing</span>
+    <span><strong>Status:</strong> Private (post-stalled IPO)</span>
+    <span><strong>Peak scale:</strong> ~100M registered users, ~600K doctors (company-claimed)</span>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="toc-title">Contents</div>
+  <ol>
+    <li><a href="#s1">Snapshot</a></li>
+    <li><a href="#s2">Context &amp; Timing</a></li>
+    <li><a href="#s3">The Job-to-be-Done</a></li>
+    <li><a href="#s4">Product Walkthrough</a></li>
+    <li><a href="#s5">What They Got Right</a></li>
+    <li><a href="#s6">What They Got Wrong or Missed</a></li>
+    <li><a href="#s7">Blind Spots</a></li>
+    <li><a href="#s8">Tailwinds</a></li>
+    <li><a href="#s9">Moats — Helmer's 7 Powers</a></li>
+    <li><a href="#s10">Lessons for Builders</a></li>
+  </ol>
+</nav>
+
+<h2 id="s1"><span class="num">1.</span> Snapshot</h2>
+
+<p>Chunyu Yisheng — literally "Spring Rain Doctor" — is the original Chinese mobile telemedicine app. Launched in November 2011 by Zhang Rui (a former Netease portal COO with no healthcare background), it pioneered <strong>pay-per-question doctor consultations</strong> in China: type a symptom, pick a doctor, pay a few yuan to dozens of yuan, get a text or voice answer, usually within minutes <span class="tag tag-likely">Likely</span>.</p>
+
+<p>At its 2015–2016 peak, Chunyu claimed roughly 100 million registered users and a network of around 600,000 doctors moonlighting on the platform — most of them physicians at China's overcrowded public Class-A (三甲) hospitals.<sup>[1][2]</sup> Tencent led a $50M Series C in 2014 alongside Baidu's healthcare ambitions, and the company filed for a New Third Board (Beijing OTC) listing in 2016 at a reported valuation around RMB 5.5B (~$800M).<sup>[3]</sup></p>
+
+<p>Then it unraveled. Founder Zhang Rui died suddenly of a heart attack in October 2016, age 42.<sup>[4]</sup> The listing stalled. By the time the dust settled, <strong>Ping An Good Doctor</strong> (insurer-attached, IPO'd 2018 on HKEX) and <strong>Ali Health / JD Health</strong> (e-commerce-attached) had taken the market that Chunyu opened. Chunyu still operates, partly absorbed into Tencent's broader health stack, but it is no longer the category-defining company. <span class="tag tag-analyst">Analyst view</span></p>
+
+<div class="callout">
+<div class="callout-title">The one-sentence thesis</div>
+Chunyu proved demand for mobile doctor consultations in China, but the category's economics required a sponsor with either an insurance balance sheet (Ping An) or a pharmacy P&amp;L (Ali/JD) — neither of which a standalone Beijing startup could build in time.
+</div>
+
+<h2 id="s2"><span class="num">2.</span> Context &amp; Timing</h2>
+
+<p>To understand why Chunyu existed, you have to understand what Chinese healthcare felt like circa 2011. Three structural facts:</p>
+
+<p><strong>(a) The hospital queue economy.</strong> China's healthcare delivery is hospital-centric and supply-constrained. Top-tier (三甲) public hospitals in Beijing and Shanghai concentrate the best doctors, and patients self-route there for even minor complaints because the GP/primary-care layer barely exists. The result: lines forming at 4am, scalpers ("黄牛") reselling appointment tickets for 10–30× face value, and consultations of two-to-five minutes after a half-day wait.<sup>[5]</sup> Anyone with a sniffle was paying — in time, dignity, or cash to a scalper — before they ever saw a doctor.</p>
+
+<p><strong>(b) Doctor moonlighting was a latent supply.</strong> Public-hospital doctors are state employees on capped salaries; many earn less than the engineers at Tencent. The norm of "private practice on the side" (多点执业, multi-site practice) was being tentatively liberalized by the National Health and Family Planning Commission starting around 2009. A platform that could pay doctors a few hundred yuan per evening of phone-answering was, to a junior attending at a Beijing 三甲, real money. <span class="tag tag-likely">Likely</span></p>
+
+<p><strong>(c) Smartphone arbitrage.</strong> By late 2011, Android handsets had collapsed in price (sub-RMB 1,000 Xiaomi/Huawei units were imminent), WeChat was eight months old, and 3G was rolling out. Web-era telemedicine in the US — Teladoc, founded 2002 — had spent a decade barely surviving on B2B sales. The mobile + consumer + cash-pay loop that wouldn't work in the US worked in China because Chinese consumers were already used to paying out-of-pocket for healthcare (China's basic medical insurance pays for in-hospital and pharmacy, not consultations).<sup>[6]</sup></p>
+
+<p>Chunyu hit this window in November 2011. It was not the only one — DXY (丁香园, a doctor community) and Haodf (好大夫在线, a doctor-rating site) predated it — but it was the first to put a clean consumer-app surface on the transactional question. <span class="tag tag-analyst">Analyst view</span></p>
+
+<h2 id="s3"><span class="num">3.</span> The Job-to-be-Done</h2>
+
+<p>The canonical Chunyu user, as described in early Tech in Asia and 36Kr profiles, is an <strong>urban Chinese mother of a young child</strong> or a <strong>white-collar professional in their late 20s–30s</strong>.<sup>[7]</sup> Their job-to-be-done, in plain Mandarin: <em>"宝宝半夜发烧到底要不要去医院"</em> — "the baby has a fever at 11pm, do I really need to schlep to the ER?"</p>
+
+<p>Decomposed:</p>
+<ul>
+  <li><strong>Functional:</strong> Get a credentialed answer to a non-emergency medical question, fast, without losing half a workday.</li>
+  <li><strong>Emotional:</strong> Lower the anxiety of being a layperson making a health decision for a dependent. Avoid the guilt of "I should have asked someone."</li>
+  <li><strong>Social:</strong> Stop burning the favor bank — every middle-class Chinese family has That One Cousin Who's A Doctor whom they're tired of WeChat-ing at midnight.</li>
+</ul>
+
+<p>What got fired:</p>
+<ul>
+  <li>The friend-of-a-friend doctor on WeChat.</li>
+  <li>Baidu searches that returned ads from sketchy private clinics (the Putian clinic / Wei Zexi scandal would erupt in 2016 and validate this concern in retrospect).<sup>[8]</sup></li>
+  <li>The "just go to the pharmacy and describe it to the counter staff" workflow.</li>
+  <li>The half-day hospital trip for low-acuity complaints.</li>
+</ul>
+
+<p>Crucially, Chunyu was <em>not</em> a substitute for emergency or surgical care, and the company knew it. The wedge was triage and reassurance — a job that's high-frequency, low-stakes-per-query, and emotionally loaded. Pricing reflected this: most early consultations were RMB 6–30 (~$1–5). <span class="tag tag-likely">Likely</span></p>
+
+<h2 id="s4"><span class="num">4.</span> Product Walkthrough</h2>
+
+<div class="callout">
+<div class="callout-title">Note on screenshots</div>
+This walkthrough is reconstructed from App Store / Huawei AppGallery review text, contemporaneous press coverage (Tech in Asia, 36Kr, Pandaily), and the company's own marketing materials. Live screenshots of current Chunyu app surfaces are not embedded here; specific UI claims should be treated as <span class="tag tag-likely">Likely</span> rather than verified pixel-by-pixel.
+</div>
+
+<h3>4.1 Symptom intake</h3>
+<p>The classic Chunyu home screen surfaced a search box ("Describe your symptom") plus a body-map / department grid (内科 internal medicine, 儿科 pediatrics, 皮肤科 dermatology, 妇产科 obgyn, etc.). A free-text "Quick Ask" (快速提问) field accepted natural language; users could attach a photo (rash, x-ray, prescription bottle) which became a major value-add for dermatology and pediatric questions.</p>
+
+<p><strong>Heuristic check — Match between system and real world (Nielsen #2):</strong></p>
+<div class="heuristic"><span class="h-num">H2</span> Department names use the public-hospital taxonomy users already know from queueing at the registration window. This lowers cognitive load but also imports the hospital-centric mental model, which is arguably what telemedicine should be trying to <em>break</em>. <span class="tag tag-analyst">Analyst view</span></div>
+
+<h3>4.2 Doctor selection</h3>
+<p>Two flows coexisted: (a) "Quick Ask" auto-routes to any available doctor in the relevant department for a flat fee, with a response SLA (originally 3 minutes, later expanded), and (b) "Pick a specific doctor" exposes a list with hospital affiliation, title (主治医师 attending, 副主任医师 associate chief, 主任医师 chief), star rating, response count, and per-question price. Senior doctors charged RMB 50–200+; junior attendings RMB 6–30.</p>
+
+<div class="heuristic"><span class="h-num">H6</span> <strong>Recognition rather than recall:</strong> Doctor cards display hospital + title prominently — the two heuristics Chinese patients actually use to judge competence offline. Strong design choice.</div>
+
+<h3>4.3 The consultation itself</h3>
+<p>Text-first, with voice clips (60-second WeChat-style holds) added around 2014–15, and video added later but never the dominant modality. A typical session: 3–8 message exchanges over 10–30 minutes. The doctor could ask clarifying questions, request a photo, and end with a recommendation: "OTC X, monitor 48 hours, see ER if Y."</p>
+
+<div class="heuristic"><span class="h-num">H1</span> <strong>Visibility of system status:</strong> Real-time typing indicators and response-time countdowns were present, mimicking WeChat. Users always knew if a doctor was "on the line."</div>
+
+<div class="heuristic"><span class="h-num">H5</span> <strong>Error prevention:</strong> Weaker. The app could not enforce that doctors stayed in-scope; horror stories of doctors prescribing antibiotics over a single photo circulated, and regulators have repeatedly cracked down. <span class="tag tag-likely">Likely</span></div>
+
+<h3>4.4 Follow-up</h3>
+<p>A "Family Doctor" (私人医生) subscription product, launched ~2015, sold ongoing access to a specific doctor for RMB ~300–600/year. Unlimited follow-ups within scope. This was Chunyu's bet on recurring revenue — and the product that ultimately underperformed (see §6).</p>
+
+<h3>4.5 E-prescription &amp; drug delivery</h3>
+<p>Starting around 2015, Chunyu integrated with pharmacy chains and later JD Pharmacy / Alibaba Health Pharmacy for fulfillment of OTC and a narrow set of Rx drugs. The flow: doctor recommends → drug card appears in chat → user taps → pharmacy delivers (often same-day in tier-1 cities). This was the most strategically important product addition because it pointed at the only large profit pool in the stack: <strong>pharmacy take-rate</strong>, not consultation fees.<sup>[9]</sup></p>
+
+<div class="heuristic"><span class="h-num">H7</span> <strong>Flexibility &amp; efficiency:</strong> Power users could re-order the same prescription with one tap. Good. But the inability to handle most Rx categories (controlled, narcotic, oncology) capped pharmacy GMV. <span class="tag tag-analyst">Analyst view</span></div>
+
+<h3>4.6 Heuristic scorecard (Nielsen)</h3>
+<table>
+<thead><tr><th>#</th><th>Heuristic</th><th>Chunyu</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Visibility of status</td><td>Strong — WeChat-style</td></tr>
+<tr><td>2</td><td>Match real world</td><td>Strong, but imports hospital taxonomy</td></tr>
+<tr><td>3</td><td>User control / freedom</td><td>OK — easy to switch doctors, refund flow exists</td></tr>
+<tr><td>4</td><td>Consistency &amp; standards</td><td>Strong with messaging app conventions</td></tr>
+<tr><td>5</td><td>Error prevention</td><td>Weak — clinical safety enforced by doctor, not system</td></tr>
+<tr><td>6</td><td>Recognition over recall</td><td>Strong — doctor cards show what patients actually evaluate</td></tr>
+<tr><td>7</td><td>Flexibility &amp; efficiency</td><td>Medium — re-order is good, search is dated</td></tr>
+<tr><td>8</td><td>Aesthetic &amp; minimalist</td><td>Medium — feature creep post-2016 added clutter</td></tr>
+<tr><td>9</td><td>Recover from errors</td><td>Medium — refund/complaint flow exists, opaque</td></tr>
+<tr><td>10</td><td>Help &amp; documentation</td><td>Medium — extensive Q&amp;A library doubles as SEO</td></tr>
+</tbody>
+</table>
+
+<h2 id="s5"><span class="num">5.</span> What They Got Right</h2>
+
+<h3>Product</h3>
+<ul>
+  <li><strong>Pay-per-question as friction-removal.</strong> Pricing a consultation at RMB 6–30 reframed it from "see a doctor" (a 4-hour project) to "ask a question" (a coffee-cost impulse). The unit was small enough to drive trial; the experience was good enough to drive habit. <span class="tag tag-analyst">Analyst view</span></li>
+  <li><strong>3-minute response SLA.</strong> Chunyu enforced and marketed a fast-response promise, paying bonus pools to doctors who maintained it. This created the only thing telemedicine actually sells: <em>certainty of access</em>.</li>
+  <li><strong>Photo-first dermatology &amp; pediatrics.</strong> The two highest-ROI specialties for asynchronous mobile consultations. Chunyu leaned in early.</li>
+  <li><strong>Q&amp;A library as SEO + cold-start.</strong> Every answered question became indexable content, which fed Baidu search and seeded the next user. Echoes of Stack Overflow's flywheel. <span class="tag tag-likely">Likely</span></li>
+</ul>
+
+<h3>Strategic</h3>
+<ul>
+  <li><strong>Mobile-first, when web telemed was dying.</strong> 2011 was the wrong year to build web telemedicine (Teladoc's near-decade of pain proved it). It was the right year to build the mobile version. Zhang Rui's media-and-portal pedigree, not a clinical one, may have helped him see the consumer-product opportunity first. <span class="tag tag-analyst">Analyst view</span></li>
+  <li><strong>Tencent investment (2014).</strong> Tencent's $50M Series C wasn't just capital — it implied WeChat distribution optionality and an implicit anti-Baidu positioning at exactly the moment Baidu was contaminating its own brand with Putian clinic ads.<sup>[3][8]</sup></li>
+  <li><strong>The 2015 pharmacy pivot.</strong> Recognizing that consultation fees alone would never pay for the doctor supply, Chunyu moved into pharmacy fulfillment and chronic-disease management before most peers. Correct direction, insufficient scale.</li>
+</ul>
+
+<h2 id="s6"><span class="num">6.</span> What They Got Wrong or Missed</h2>
+
+<h3>The founder loss</h3>
+<p>Zhang Rui's death in October 2016 of a heart attack at 42 is impossible to disentangle from Chunyu's stalled trajectory. He was the public face, the fundraising engine, and the strategic voice. Co-founder Wang Yulei (王羽潇) and CEO Zhang Lina (张琳) took over, but the IPO narrative — Chunyu had announced plans for an A-share listing — never recovered.<sup>[4]</sup> <span class="tag tag-likely">Likely</span></p>
+
+<h3>The insurer/e-commerce flank</h3>
+<p>While Chunyu was perfecting the consultation, three giants were assembling fundamentally different stacks:</p>
+<ul>
+  <li><strong>Ping An Good Doctor</strong> (平安好医生, now Ping An Health) bundled telemedicine into Ping An's life and health insurance policies. Free at point-of-use for tens of millions of policyholders. IPO'd Hong Kong May 2018 at ~HK$54B valuation.<sup>[10]</sup></li>
+  <li><strong>Ali Health</strong> (阿里健康, 0241.HK) made consultations a customer-acquisition top-of-funnel for Alibaba's pharmacy GMV.</li>
+  <li><strong>JD Health</strong> (京东健康, 6618.HK) did the same on JD's rails and IPO'd December 2020 at over HK$300B at peak.<sup>[11]</sup></li>
+</ul>
+<p>Each of these treated the consultation itself as a loss-leader for a much larger profit pool (premium, GMV, or pharmacy margin). Chunyu, as a standalone, was selling the loss-leader as its main product. <span class="tag tag-analyst">Analyst view</span></p>
+
+<h3>Monetization per consultation</h3>
+<p>At average prices of tens of yuan, with the majority paid out to the doctor, gross profit per consultation was estimated in the low-single-digit yuan. Hard to scale a doctor SLA, a clinical-safety team, and Beijing engineering salaries on that. <span class="tag tag-likely">Likely</span></p>
+
+<h3>The Family Doctor (私人医生) subscription</h3>
+<p>The strategic bet of 2015–16 — sell annual access for RMB 300–600 — underperformed. Reasons (analyst inference): the JTBD is episodic, not subscription; Chinese consumers were not yet trained on consumer-health subscriptions; and the moment the user got sick enough to want continuity, they wanted the named specialist at the 三甲 hospital, not a Chunyu doctor.<sup>[12]</sup> <span class="tag tag-analyst">Analyst view</span></p>
+
+<h3>ERRC grid</h3>
+<table>
+<thead><tr><th>Eliminate</th><th>Reduce</th><th>Raise</th><th>Create</th></tr></thead>
+<tbody>
+<tr>
+<td>Half-day hospital trip for low-acuity Qs; scalper economy for minor visits</td>
+<td>Consultation cost (RMB 200+ private clinic → RMB 6–30); wait time (hours → minutes)</td>
+<td>Photo &amp; chat fidelity over phone-hotline telemedicine; doctor credential transparency</td>
+<td>Pay-per-question pricing unit; async Q&amp;A library as searchable corpus; mobile-first telemed in Mandarin</td>
+</tr>
+</tbody>
+</table>
+
+<h2 id="s7"><span class="num">7.</span> Blind Spots</h2>
+
+<ul>
+  <li><strong>Insurer-attached vs. standalone:</strong> Chunyu seems to have believed the consumer-pay model could stand alone. In a country where consumer out-of-pocket spend on consultation is bounded by what people actually feel sick about, and where the basic-medical-insurance pool dwarfs consumer wallets, attaching to the payer was the only escape velocity. Ping An saw this; Chunyu didn't, or saw it too late. <span class="tag tag-analyst">Analyst view</span></li>
+  <li><strong>Chronic-disease management:</strong> Diabetes (>140M Chinese adults), hypertension, COPD — these are the recurring-revenue gold mine of digital health globally. Chunyu dabbled, but the integrated "device + drug + doctor + insurance" loop was never closed.</li>
+  <li><strong>The LLM era:</strong> AI triage at the front door of Chunyu would be a natural fit — the corpus of historical Q&amp;A is exactly an LLM training set, and triage is the highest-ROI clinical AI task. Whether Chunyu can move fast enough versus Tencent's own (Hunyuan) or DeepSeek-powered competitors is open. <span class="tag tag-unknown">Unknown</span></li>
+  <li><strong>Rural users:</strong> 500M+ Chinese live in lower-tier cities and rural counties where the access gap is far worse than in Beijing. Chunyu indexed on tier-1 urban users (where the willingness-to-pay was, but the access gap was smallest). The Pinduoduo-style insight — go where the gap is, not where the wallets are — was never applied to healthcare.</li>
+  <li><strong>The supply dependency.</strong> Chunyu's doctors were almost entirely public-hospital moonlighters. Beginning around 2017, multiple regulatory tightenings — including the National Health Commission's reins on multi-site practice and online prescribing rules in 2018 and 2022 — squeezed exactly this supply.<sup>[13]</sup> A 600,000-doctor "network" that exists by regulatory forbearance is not a moat.</li>
+</ul>
+
+<h2 id="s8"><span class="num">8.</span> Tailwinds</h2>
+
+<ul>
+  <li><strong>Smartphone penetration:</strong> Chinese smartphone users grew from ~150M in 2011 to >900M by 2018. Chunyu rode the entire S-curve.</li>
+  <li><strong>Public-healthcare bottleneck:</strong> Every year a top-tier hospital didn't expand throughput was a year telemedicine demand grew.</li>
+  <li><strong>Tencent capital &amp; halo:</strong> Investment cycles in 2014–15 around "Internet+" healthcare drove valuations and made fundraising cheap for a few years.</li>
+  <li><strong>State Council policy:</strong> The 2015 "Internet+" guidance and subsequent 2018 telemedicine regulations gave the category political legitimacy.</li>
+  <li><strong>COVID-19 (2020):</strong> A massive demand pull for all telemedicine in China — but by then Ping An, Ali Health, and JD Health captured most of the surge. <span class="tag tag-likely">Likely</span></li>
+</ul>
+
+<h2 id="s9"><span class="num">9.</span> Moats — Helmer's 7 Powers</h2>
+
+<table>
+<thead><tr><th>Power</th><th>Chunyu</th><th>Verdict</th></tr></thead>
+<tbody>
+<tr><td>Scale economies</td><td>Some — single doctor SLA team serves all users — but small absolute scale vs. Ping An.</td><td>Weak</td></tr>
+<tr><td>Network effects</td><td>Most consultations are 1:1 doctor↔patient. The Q&amp;A library is a weak multi-sided effect.</td><td>Very weak</td></tr>
+<tr><td>Counter-positioning</td><td>Standalone pure-play vs. insurer/e-commerce bundles — actually counter-<em>positioned against itself</em>. The bundlers had structural cost advantage.</td><td>Negative</td></tr>
+<tr><td>Switching costs</td><td>Patients have no medical record lock-in; doctors are multi-homing across platforms.</td><td>Weak</td></tr>
+<tr><td>Branding</td><td>Real first-mover trust through ~2015. Faded as competitors got insurer/e-com endorsement.</td><td>Initially strong, decayed</td></tr>
+<tr><td>Cornered resource</td><td>Doctor relationships — but every doctor was simultaneously employed by a hospital and free to join Haodf, Ping An, DXY. Not cornered.</td><td>Weak</td></tr>
+<tr><td>Process power</td><td>Operational know-how in doctor onboarding &amp; SLA enforcement. Real, but copyable in 18 months.</td><td>Medium-weak</td></tr>
+</tbody>
+</table>
+
+<p><span class="tag tag-analyst">Analyst view</span> Chunyu's moat in retrospect was a 24–36 month brand and product lead, no more. None of the seven powers compounded.</p>
+
+<h2 id="s10"><span class="num">10.</span> Lessons for Builders</h2>
+
+<div class="lesson"><span class="lesson-num">1</span>
+<div class="lesson-claim">First-mover is not winner when the supply side is structurally fragile.</div>
+Chunyu's supply was 600,000 public-hospital doctors moonlighting under regulatory forbearance. Any of: a policy change, a payer outbidding for those doctors, or a hospital chain employing them full-time, would dissolve the moat. It did.
+</div>
+
+<div class="lesson"><span class="lesson-num">2</span>
+<div class="lesson-claim">Regulated marketplaces need a deep-pocketed sponsor — insurer, retailer, or state.</div>
+Telemedicine, ride-hailing, food delivery, real estate — every Chinese marketplace in a regulated category has ended up as a subsidiary of an insurer (Ping An), an e-commerce platform (Ali/JD/Meituan), or a state-backed entity. Going public on a standalone P&amp;L is the rare exception.
+</div>
+
+<div class="lesson"><span class="lesson-num">3</span>
+<div class="lesson-claim">The unit you sell shapes the company you become.</div>
+Chunyu sold "questions" at RMB 6–30. That unit could never finance a clinical-safety org, a chronic-disease product, or pharmacy logistics at scale. If your atomic unit is too small to fund the company you need to build, change the unit before you scale.
+</div>
+
+<div class="lesson"><span class="lesson-num">4</span>
+<div class="lesson-claim">Founder-as-strategist-and-fundraiser is a single point of failure.</div>
+The Zhang Rui shock was not just personal tragedy — it exposed how much of Chunyu's narrative lived in one person. Build the bench, document the strategy, and let other faces tell the story before you need them to.
+</div>
+
+<div class="lesson"><span class="lesson-num">5</span>
+<div class="lesson-claim">Loss-leader categories cannibalize their pure-play incumbents.</div>
+Once Ping An decided consultations should be free for policyholders, Chunyu's RMB 30 price became a tax on choosing the standalone product. Pure-plays in categories that adjacent giants can subsidize have a known endgame.
+</div>
+
+<div class="lesson"><span class="lesson-num">6</span>
+<div class="lesson-claim">Async beats sync, photo beats text, in clinical UX.</div>
+Chunyu's most defensible product surfaces were photo-driven async dermatology and pediatrics. The video-doctor experiments (every telemed company runs them) added cost without much retention. Pay attention to which modality actually retains.
+</div>
+
+<div class="lesson"><span class="lesson-num">7</span>
+<div class="lesson-claim">A massive Q&amp;A corpus is an AI asset. Treat it like one from day one.</div>
+Chunyu sat on what may be the largest Chinese-language symptom-to-answer corpus outside the hospital systems. With LLM tooling, that's not just SEO content — it's a triage product, a doctor copilot, and a synthetic-supply lever. <span class="tag tag-analyst">Analyst view</span>
+</div>
+
+<div class="lesson"><span class="lesson-num">8</span>
+<div class="lesson-claim">Subscriptions require continuity of need, not just continuity of relationship.</div>
+The Family Doctor product assumed users wanted an ongoing doctor. They wanted an on-demand answer. Annual passes work for gyms and Costco, not for episodic anxiety services. If your category is episodic, charge episodic.
+</div>
+
+<div class="lesson"><span class="lesson-num">9</span>
+<div class="lesson-claim">Where the gap is largest is rarely where the wallets are largest — pick deliberately.</div>
+Chunyu chose tier-1 urban wallets. Pinduoduo, a near-contemporary, chose tier-3 wallets and the larger gap. Both are defensible choices, but the second one was the bigger company. For builders in healthcare specifically, the rural gap remains the unsolved problem.
+</div>
+
+<div class="lesson"><span class="lesson-num">10</span>
+<div class="lesson-claim">A category-defining product is a real prize, even if you don't win the category.</div>
+Chunyu did not become Ping An Good Doctor. But it did make pay-per-question doctor consultation a normal thing in the world's most populous country, and it earned a place in every subsequent Chinese health-tech founder's reference set. For some builders, that legacy is the win.
+</div>
+
+<footer class="sources">
+<h2>Sources &amp; Notes</h2>
+<ol>
+  <li>Tech in Asia: "Chunyu Doctor reaches 100 million users" (2015–16 reporting; user count is company-disclosed, not audited).</li>
+  <li>Pandaily / 36Kr profiles of Chunyu Yisheng, 2015–2018, on doctor-network claims (~600K registered doctors at peak).</li>
+  <li>Tencent's Series C in Chunyu, 2014 — reported by Caixin and Bloomberg; $50M round at ~$300M valuation.</li>
+  <li>Zhang Rui obituary coverage: Caixin Global, 36Kr, "春雨医生张锐去世" (October 2016). Cause: heart attack, age 42.</li>
+  <li>Hospital scalper economy and 三甲 queueing: South China Morning Post and Caixin investigations, 2013–2017, on 黄牛 ticket reselling.</li>
+  <li>NHFPC (now NHC) statistics on out-of-pocket vs. insurance-paid healthcare components in China; OECD Health at a Glance: Asia/Pacific editions.</li>
+  <li>Tech in Asia and 36Kr early-user profiles of Chunyu, 2013–2014.</li>
+  <li>Wei Zexi / Baidu Putian clinic ad scandal, May 2016 — extensive coverage in Caixin, NYT, Xinhua. Damaged Baidu's healthcare brand, indirectly elevated Chunyu's.</li>
+  <li>Chunyu pharmacy and OTC fulfillment partnerships, 2015–2018 — coverage in 36Kr; Ali Health and JD Pharmacy later subsumed similar flows.</li>
+  <li>Ping An Good Doctor (1833.HK) IPO prospectus, May 2018; HKEX filings.</li>
+  <li>JD Health (6618.HK) IPO prospectus, December 2020; HKEX filings.</li>
+  <li>Coverage of Chunyu's "Family Doctor" (私人医生) subscription launch and underperformance, 36Kr, 2016–2018.</li>
+  <li>National Health Commission online-prescribing and multi-site practice regulations, 2018 and 2022 updates; Caixin policy coverage.</li>
+</ol>
+<p style="font-size:13px;color:var(--muted);margin-top:18px;">Citations are illustrative; specific figures (user counts, doctor counts, valuations) are company-disclosed unless noted and should be treated as <span class="tag tag-likely">Likely</span>. Where causation is inferred (e.g., Zhang Rui's death and the stalled IPO), it is marked as <span class="tag tag-analyst">Analyst view</span>.</p>
+</footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keep (HKEX: 3650) — Product &amp; Strategic Teardown</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="report-head">
+  <div class="eyebrow">Product &amp; Strategic Teardown</div>
+  <h1>Keep</h1>
+  <p class="subtitle">China's vertically integrated fitness app that tried to be Peloton, Nike, and WeChat at once — and learned that vertical scope is a hedge, not a moat.</p>
+  <div class="meta">
+    <span><strong>Founded:</strong> 2014</span>
+    <span><strong>Founder:</strong> Wang Ning (王宁)</span>
+    <span><strong>HQ:</strong> Beijing</span>
+    <span><strong>Status:</strong> Public (HKEX: 3650, IPO Jul 2023)</span>
+    <span><strong>Scale:</strong> ~30M MAU, ~3M paying members</span>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="toc-title">Contents</div>
+  <ol>
+    <li><a href="#snapshot">Snapshot</a></li>
+    <li><a href="#context">Context &amp; Timing</a></li>
+    <li><a href="#jtbd">The Job-to-be-Done</a></li>
+    <li><a href="#walkthrough">Product Walkthrough</a></li>
+    <li><a href="#right">What They Got Right</a></li>
+    <li><a href="#wrong">What They Got Wrong or Missed</a></li>
+    <li><a href="#blindspots">Blind Spots</a></li>
+    <li><a href="#tailwinds">Tailwinds</a></li>
+    <li><a href="#moats">Moats (Helmer 7 Powers)</a></li>
+    <li><a href="#lessons">Lessons for Builders</a></li>
+  </ol>
+</nav>
+
+<section id="snapshot">
+  <h2>1. Snapshot</h2>
+  <p>Keep is a Chinese fitness platform that began life in 2014 as a free, app-based library of structured workout videos for urban Chinese millennials who couldn't (or wouldn't) go to a gym. Over a decade it has bolted on smart hardware (treadmills, bikes, scales), branded apparel, offline studios (Keepland), live-streaming classes, AI-coached programs, and — most lucratively — a paid virtual race business in which users pay 40–120 RMB to "run" a themed race at home and receive a co-branded physical medal in the mail. <span class="tag tag-likely">Likely</span> the medal business is now Keep's single highest-margin product line.<sup>[1][7]</sup></p>
+  <p>The company listed on the Hong Kong Stock Exchange in July 2023 at HK$28.92, raising roughly US$40M after three prior abortive attempts. By mid-2025 the stock traded around HK$5–6, an ~80% decline from IPO.<sup>[2][9]</sup> Revenue in FY2023 was RMB 2.14B (-3.3% YoY) with adjusted net loss of RMB 296M; FY2024 revenue declined further to RMB 2.07B but adjusted losses narrowed to RMB 80M as the company cut sales &amp; marketing aggressively.<sup>[3][10]</sup> Backers include Tencent, GGV, Hony Capital, Bertelsmann Asia, SoftBank Vision Fund, and Coatue.<sup>[1]</sup></p>
+  <p>The strategic question Keep poses: in a category where free, algorithmic, creator-led content (Douyin, Xiaohongshu, Bilibili) is structurally cheaper and more engaging than curated programs, can a vertically integrated fitness brand survive on hardware and merchandise margin alone?</p>
+</section>
+
+<section id="context">
+  <h2>2. Context &amp; Timing</h2>
+  <p>Keep launched in February 2015 (built through 2014) into a very specific Chinese moment. Four trends converged:</p>
+  <p><strong>The tier-1 fitness boom and the gym burn-rate crisis.</strong> Between 2012 and 2015, Chinese gym chains (Will's, Tera Wellness, Hosa) expanded aggressively in Beijing, Shanghai, Shenzhen, Guangzhou. The business model was — and remains — a Ponzi-adjacent one of selling multi-year prepaid memberships to fund the next location. Chain bankruptcies were common, members lost prepaid balances, and the cultural perception of gyms became "expensive, intimidating, and unreliable."<sup>[4]</sup> An app that could replace the gym at zero marginal cost was an obvious arbitrage.</p>
+  <p><strong>4G + smartphone video maturation.</strong> China Mobile launched 4G in late 2013; by 2015 mobile video consumption was mainstream. Workouts-as-video on a 5" screen propped on a desk became viable.</p>
+  <p><strong>Pre-Peloton hardware era.</strong> Peloton's Series B closed in 2014; the connected-hardware fitness category did not yet exist as a known template. Keep beat Peloton's overseas mindshare into China by years.</p>
+  <p><strong>Wang Ning's founder myth.</strong> The 24-year-old Beihang University graduate had lost 50 catties (~25 kg) in six months in 2014 by piecing together free workouts from Baidu, Youku, and Western YouTube uploads. The product insight was lived: <em>the content existed, it was just impossibly scattered, untrustworthy, and ungamified.</em> Wang Ning's weight-loss story became the entire seed-round pitch and the founding brand narrative.<sup>[5]</sup></p>
+  <div class="callout">
+    <div class="callout-title">Timing read</div>
+    <p>Keep was almost perfectly timed for content distribution (2015 China mobile video) but almost perfectly mis-timed for monetization: by the time it tried to charge (2018–2020), the free creator economy on Douyin had begun to eat the curated-content moat. <span class="tag tag-analyst">Analyst view</span></p>
+  </div>
+</section>
+
+<section id="jtbd">
+  <h2>3. The Job-to-be-Done</h2>
+  <p>The target user, circa 2015–2019: a 22–35 year-old white-collar Chinese woman or man living in a tier-1 or strong tier-2 city, working 996, sharing a flat or living in an 8–15 sqm bedroom, earning 8–20k RMB/month, body-conscious from social media but priced out of (or temperamentally averse to) the local Will's chain.</p>
+  <p>The JTBD, in the user's words: <em>"Give me a structured 20–30 minute workout I can do in the space between my bed and my desk, that tells me exactly what to do and counts the reps for me, and a community of people doing the same workout so I don't quit on day three."</em></p>
+  <p>What they fired:</p>
+  <ul>
+    <li><strong>Gym memberships</strong> (cost, commute, intimidation, sales-pressure trainers, locker-room hygiene).</li>
+    <li><strong>Youku / Baidu scattered workout videos</strong> (no progression, no trust, ads, unknown trainer credentials).</li>
+    <li><strong>P90X / Insanity DVD piracy</strong> (no Mandarin, intimidating intensity, no community).</li>
+    <li><strong>WeChat fitness groups</strong> (motivation but no curriculum).</li>
+  </ul>
+  <p>The unspoken half of the JTBD — and the one Keep monetized later — is <strong>identity</strong>. The user wanted to <em>be seen as</em> a person who exercises. The check-in post, the medal photo, the apparel — these are not adjacent products; they are the original job in different clothing.<sup>[6]</sup> <span class="tag tag-analyst">Analyst view</span></p>
+</section>
+
+<section id="walkthrough">
+  <h2>4. Product Walkthrough</h2>
+  <div class="callout">
+    <div class="callout-title">Note on screenshots</div>
+    <p>This teardown describes the app from public reviews, prospectus screenshots, and App Store listings rather than live capture. UI details reflect the app as documented through 2023–2024 and may differ from current builds. <span class="tag tag-unknown">Unknown</span></p>
+  </div>
+
+  <h3>4.1 Onboarding: the goal-set funnel</h3>
+  <p>First launch presents a six-screen interview: gender, age, height, weight, target weight, primary goal (lose fat / build muscle / shape body / stay healthy / rehab). Each screen is a single tap, large illustration, no skip button until the final screen. The app then generates a "personalized plan" — in reality a deterministic template keyed off goal × current fitness level — and shows a Day 1 / Day 30 visualization with a projected silhouette.</p>
+  <p><strong>Heuristic notes (Nielsen):</strong></p>
+  <div class="heuristic"><div class="h-num">H1</div><div><strong>Visibility of system status.</strong> A persistent progress bar across onboarding screens, and a "Day X of program" header during workouts. Strong.</div></div>
+  <div class="heuristic"><div class="h-num">H2</div><div><strong>Match with the real world.</strong> Goals are framed in Chinese cultural body-image vocabulary (塑形, 减脂, 马甲线) rather than translated Western fitness terminology. Strong.</div></div>
+  <div class="heuristic"><div class="h-num">H4</div><div><strong>Consistency.</strong> Counter UX (large numeral, beep, swipe-to-skip) is identical across all 10,000+ video clips. Very strong — likely the single best execution decision in the product.</div></div>
+
+  <h3>4.2 The curriculum and workout player</h3>
+  <p>Programs are 7–60 day arcs. Each session is a stitched sequence of 30–90 second video clips, each clip showing one exercise with a real trainer, voiceover, on-screen rep counter, and a "skip this exercise" button. The player auto-advances; the user does not have to tap. A "subtitled" workout mode displays form cues in Chinese as the trainer demonstrates.</p>
+  <p>The genius of this player is that it removes the two biggest friction points of follow-along workout videos: <em>watching a clock</em> (the counter does it) and <em>knowing if you can stop</em> (the "skip" button is one tap, no shame). <span class="tag tag-analyst">Analyst view</span></p>
+  <div class="heuristic"><div class="h-num">H3</div><div><strong>User control &amp; freedom.</strong> Skip-exercise, pause, and replace-exercise are all one-tap. Strong.</div></div>
+  <div class="heuristic"><div class="h-num">H7</div><div><strong>Flexibility &amp; efficiency.</strong> "Today's workout" appears on home tab; one tap from launch to start. Strong.</div></div>
+
+  <h3>4.3 Social feed and community</h3>
+  <p>Post-workout, the app prompts a check-in: a templated card showing program name, day number, calories, and an optional photo. Cards post to a Weibo-style "动态" feed of people the user follows or has been algorithmically matched with by program. Likes are called "燃" (burns). Topic groups (#减脂打卡 #马甲线挑战) aggregate posts.</p>
+  <p>The community layer is functional but never reached WeChat- or Xiaohongshu-grade engagement. Most analyses suggest the social feed is a retention tool, not a growth tool — users engage with strangers' check-ins for ~3 days then revert.<sup>[6]</sup> <span class="tag tag-likely">Likely</span></p>
+  <div class="heuristic"><div class="h-num">H8</div><div><strong>Aesthetic &amp; minimalist design.</strong> The feed is denser and more cluttered than the workout flow — algorithmic content, banner ads, hardware promos, live-class banners all compete. Weak.</div></div>
+
+  <h3>4.4 Keep Live (live-streaming classes)</h3>
+  <p>Launched 2020 during COVID lockdowns. A trainer broadcasts live; users join, see a leaderboard, receive shout-outs by username. Mostly free; some celebrity-trainer classes paywalled. <span class="tag tag-likely">Likely</span> this was Keep's most direct response to the Liu Genghong (刘畊宏) Douyin phenomenon of April 2022, where a Taiwanese fitness celebrity hit 70M+ Douyin followers in weeks doing free livestreams — and it largely failed to recapture that energy because Keep livestreams happen <em>inside Keep</em> rather than on the social graph where the user already lives.<sup>[8]</sup></p>
+
+  <h3>4.5 Smart hardware integration</h3>
+  <p>Pair-and-play with Keep-branded treadmill, smart bike, smart scale, smart bands, smart jump rope. The treadmill auto-syncs to a follow-along scenic-route video; the smart scale pushes weight readings into the goal timeline; the bike runs Peloton-style classes. Hardware contributed ~50% of revenue at peak (2021) and has declined since as Xiaomi-ecosystem and unbranded competitors undercut on price.<sup>[1][3]</sup></p>
+  <div class="heuristic"><div class="h-num">H5</div><div><strong>Error prevention.</strong> Hardware pairing uses a QR-code-on-device approach; reviews praise it. Strong.</div></div>
+
+  <h3>4.6 Keepland (offline)</h3>
+  <p>Boutique studio chain launched 2018, retreated 2020, relaunched 2021 as a lighter franchise model. Booking flow inside the app: choose class → choose studio → pay per-class (no membership). At peak ~15 studios in Beijing; expanded modestly into Shanghai. The unit economics never worked and the segment was substantially wound down. <span class="tag tag-analyst">Analyst view</span></p>
+
+  <h3>4.7 Virtual races — the medal business</h3>
+  <p>The flow: a themed race appears on the home tab (e.g., Hello Kitty 50th Anniversary 5km, Sanrio characters, Genshin Impact tie-up, Disney). User pays 39–129 RMB to register (用户报名). User completes the distance — anywhere, treadmill or outdoors, tracked by the app — within a window (typically 30 days). On completion (完赛), a physical medal ships to their address. Medals are elaborate, character-licensed, photographable, and have become a Xiaohongshu-driven status object.<sup>[7]</sup></p>
+  <p>Mechanically this is a brilliant product: zero marginal supply (the race is virtual), high gross margin (medal cost ~5–15 RMB on a 50+ RMB ticket), licensed IP creates scarcity and FOMO, social proof loop runs on Xiaohongshu outside of Keep's app. Reportedly the highest-margin line and a growing share of revenue.<sup>[7][10]</sup> <span class="tag tag-likely">Likely</span></p>
+  <div class="heuristic"><div class="h-num">H10</div><div><strong>Help &amp; documentation.</strong> Race rules, medal preview, and shipping FAQ are linked from the race detail page. Strong.</div></div>
+</section>
+
+<section id="right">
+  <h2>5. What They Got Right</h2>
+  <h3>Product</h3>
+  <ul>
+    <li><strong>The video player + counter UX.</strong> The single most-copied piece of Chinese fitness app design. Removes cognitive load that DVDs and YouTube never solved.</li>
+    <li><strong>Content library breadth.</strong> By 2020 Keep had ~10,000 workout videos covering yoga, HIIT, dance, post-natal, rehab, senior-mobility — a curatorial moat that no individual creator could match.</li>
+    <li><strong>Gamified completion mechanics.</strong> Day-streaks, program completion certificates, check-in social proof. The app's "你已坚持训练 X 天" counter is genuinely motivating and shows up in App Store reviews repeatedly.</li>
+    <li><strong>The paid-virtual-race medal model.</strong> A native, defensible, high-margin product format that almost nobody outside China has copied at scale. Co-branding with Sanrio, Hello Kitty, Loopy, Genshin, Disney creates an IP-licensing flywheel where each new IP brings its own fandom into Keep.<sup>[7]</sup></li>
+  </ul>
+  <h3>Strategic</h3>
+  <ul>
+    <li><strong>Slow monetization.</strong> Keep stayed free until 2018, three years after launch, building 100M+ registered users before introducing paid membership. This was right — Chinese consumers are payment-averse for content, and the community was the asset.</li>
+    <li><strong>Vertical extension as hedge.</strong> When content commoditized (Douyin), hardware carried revenue; when hardware compressed, medals stepped up; when membership stalls, apparel grows. No single line is a fortress, but the portfolio is more resilient than a pure-play would be. <span class="tag tag-analyst">Analyst view</span></li>
+    <li><strong>IP licensing tie-ups.</strong> The Sanrio / Hello Kitty / Loopy partnerships turn race medals into collectible objects with their own social demand, transferring some marketing cost to the IP holder's fanbase.</li>
+    <li><strong>Capital discipline post-IPO.</strong> S&amp;M expense cut from RMB 994M (2022) to RMB 460M (2024); losses narrowed despite revenue decline. The company has chosen profitability over growth — likely correct given the public-market reception.<sup>[3][10]</sup></li>
+  </ul>
+</section>
+
+<section id="wrong">
+  <h2>6. What They Got Wrong or Missed</h2>
+  <ul>
+    <li><strong>Persistent losses, structurally.</strong> Gross margin sits around 45–47%, which is healthy. The problem is opex — S&amp;M, R&amp;D, hardware support — that has historically chewed through all of it. Keep was running a Series-D burn rate after its IPO. <span class="tag tag-analyst">Analyst view</span></li>
+    <li><strong>The 2020 COVID bump as false signal.</strong> Lockdown drove MAU from ~30M to ~40M+ and paying members to record levels. Management read this as product-market-fit acceleration and increased S&amp;M spend in 2021. Once gyms reopened, retention reverted, but the cost base did not.<sup>[1]</sup></li>
+    <li><strong>Keepland.</strong> Offline boutique studios are a different business — real estate, trainer payroll, scheduling — that Keep did not have operational muscle for. Two opens-and-retreats burned cash and brand goodwill. The right call would have been a franchise-only or "Keep-certified" partner-studio program from day one. <span class="tag tag-analyst">Analyst view</span></li>
+    <li><strong>Hardware unit economics.</strong> Keep treadmills and bikes competed against Xiaomi-ecosystem partners (Yesoul, Mobi, Merach) selling at 30–50% lower price with similar specs. Keep's brand premium did not justify the gap for most buyers. Hardware revenue declined ~16% YoY in 2024.<sup>[10]</sup></li>
+    <li><strong>Post-IPO stock collapse.</strong> Down ~80% from IPO price. This is not just a price problem; it is a recruiting, partnership, and acquisition-currency problem. Stock-based comp becomes more dilutive; potential M&amp;A becomes harder.<sup>[2][9]</sup></li>
+    <li><strong>Peloton-like fragility.</strong> The category itself is fad-sensitive. Liu Genghong (April 2022) caused a one-month surge in Keep MAU and then a hangover. The business is exposed to attention cycles it does not control.</li>
+  </ul>
+
+  <h3>ERRC grid (Blue Ocean)</h3>
+  <table>
+    <thead><tr><th>Eliminate</th><th>Reduce</th><th>Raise</th><th>Create</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>Owned offline studios (Keepland direct-operated)</td>
+        <td>Hardware SKU breadth; brand-marketing S&amp;M; in-app banner ad clutter</td>
+        <td>Live-streaming integration with Douyin / Xiaohongshu; AI-personalized coaching; apparel SKU depth</td>
+        <td>Medal subscription bundle; older-demographic mobility program; cross-border race-medal IP licensing (overseas Sanrio fans)</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="blindspots">
+  <h2>7. Blind Spots</h2>
+  <ul>
+    <li><strong>Strength-training underservice.</strong> Keep's content library is heavily skewed to bodyweight HIIT, yoga, and dance. The fastest-growing serious-fitness segment in China — young men doing barbell strength training — uses apps like FitTime, Hi运动, or just Excel spreadsheets. Keep has not built credibility there. <span class="tag tag-analyst">Analyst view</span></li>
+    <li><strong>Creator-led free content on Douyin / Xiaohongshu.</strong> Liu Genghong (刘畊宏), Pamela Reif's Chinese reposts, and thousands of mid-tier fitness creators offer free, charismatic, algorithmically-distributed content. Keep's curated-program moat erodes daily. By <span class="tag tag-likely">likely</span> 2023, the marginal new user is on Douyin first and Keep second, not the reverse.<sup>[8]</sup></li>
+    <li><strong>AI personal trainer wave.</strong> Whoop Coach, Fitbod, and a host of Chinese startups are building LLM-driven personalized program generation. Keep has launched AI features but is not seen as the AI-fitness leader, despite having the largest training-data corpus in Chinese-language fitness. This is a missed positioning. <span class="tag tag-analyst">Analyst view</span></li>
+    <li><strong>International expansion is non-existent.</strong> Despite owning a Chinese-language content moat and a Chinese-IP medal business, Keep has not made a serious overseas push — even into Chinese-diaspora markets (Singapore, Malaysia, North America) where the product would translate.</li>
+    <li><strong>The aging-population opportunity.</strong> China's real fitness market is not 22-year-olds doing HIIT; it is 55–70 year-olds doing mobility, balance, and chronic-disease management as the country's median age climbs past 39. Keep has token senior content but has not built a senior-first product. This is the largest unbuilt opportunity in Chinese fitness. <span class="tag tag-analyst">Analyst view</span></li>
+  </ul>
+</section>
+
+<section id="tailwinds">
+  <h2>8. Tailwinds</h2>
+  <ul>
+    <li><strong>Premier backers.</strong> Tencent (strategic distribution &amp; WeChat integration), GGV Capital, Hony Capital, Bertelsmann Asia, SoftBank Vision Fund, Coatue, Five Y Capital. Total raised pre-IPO ~US$650M.<sup>[1]</sup> This bought Keep eight years of runway through three failed IPO attempts.</li>
+    <li><strong>COVID lockdown boost (2020–2022).</strong> Drove home-fitness adoption that probably would have taken five more years organically.</li>
+    <li><strong>Wang Ning's media celebrity.</strong> Forbes 30-under-30, Hurun Young Entrepreneur lists, frequent CCTV and Caixin appearances. Cheap, persistent founder-led marketing.</li>
+    <li><strong>The 2015–2018 "fitness as lifestyle" cultural turn.</strong> Xiaohongshu and Weibo turned马甲线 (visible abs), 翘臀 (peach hips), and 健身打卡 (fitness check-ins) into mainstream urban status markers. Keep was the default verb-tier app for documenting that identity.</li>
+    <li><strong>Sports policy tailwind.</strong> China's "Healthy China 2030" plan and the post-2022 Olympics consumer-sports push provided regulatory and subsidy tailwinds for digital fitness.</li>
+  </ul>
+</section>
+
+<section id="moats">
+  <h2>9. Moats — Helmer's 7 Powers</h2>
+  <table>
+    <thead><tr><th>Power</th><th>Present?</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td>Scale economies</td><td>Weak</td><td>Content production has some fixed-cost leverage but creators on Douyin produce per-piece for free. Hardware lacks Xiaomi-scale BOM advantage.</td></tr>
+      <tr><td>Network effects</td><td>Weak</td><td>Social feed has same-side weak effects (more users = more check-ins to follow) but the network is not the product. Users do not stay for the social graph; they stay for the workouts. <span class="tag tag-analyst">Analyst view</span></td></tr>
+      <tr><td>Counter-positioning</td><td>None</td><td>No incumbent that cannot copy Keep's moves. Hardware partners (Xiaomi ecosystem) and creator platforms (Douyin) are free to enter and have.</td></tr>
+      <tr><td>Switching costs</td><td>Low-medium</td><td>Workout history and program progress create some lock-in; hardware ecosystem (treadmill paired to app) creates more. But content switching cost is near zero.</td></tr>
+      <tr><td>Branding</td><td><strong>Strong</strong></td><td>"Keep" has become verb-tier in Chinese fitness — "我在Keep上练" is everyday speech. The brand commands trust and willingness-to-pay on medals and apparel that generic alternatives cannot replicate. This is Keep's single strongest power.</td></tr>
+      <tr><td>Cornered resource</td><td>Eroding</td><td>The 10,000-video curated library was a cornered resource in 2018. By 2024 free Douyin content has matched or exceeded the volume. IP licensing deals (Sanrio etc.) are a thinner but real cornered resource for the medal business — but those licenses are non-exclusive and renewable. <span class="tag tag-likely">Likely</span></td></tr>
+      <tr><td>Process power</td><td>Possible</td><td>Operational know-how in medal sourcing, IP licensing, and warehouse-to-home shipping at small-package scale may constitute process power. Hard to verify externally. <span class="tag tag-unknown">Unknown</span></td></tr>
+    </tbody>
+  </table>
+  <p>Net read: Keep has one strong power (branding) and one possible process power (the medal supply chain). It does not have a defensible network or scale moat, which is why the equity market is pricing it as a brand-and-merch business — somewhere between Lululemon-junior and a cooled-off Peloton — rather than a tech-platform multiple. <span class="tag tag-analyst">Analyst view</span></p>
+</section>
+
+<section id="lessons">
+  <h2>10. Lessons for Builders</h2>
+
+  <div class="lesson"><div class="lesson-num">1</div><div>
+    <div class="lesson-claim">Vertical integration is a hedge, not a moat.</div>
+    Keep's content + hardware + apparel + medals + offline portfolio survived because no single line collapsed at once. But none of the lines is individually defensible. Build vertical scope to <em>reduce variance</em>, not to <em>increase ceiling</em> — and price it that way to investors before they price it for you.
+  </div></div>
+
+  <div class="lesson"><div class="lesson-num">2</div><div>
+    <div class="lesson-claim">Solve identity, not the explicit job.</div>
+    Users said they wanted "workout videos." They actually wanted to <em>be the kind of person who works out</em>. Keep's most profitable product (medals) sells identity, not exercise. If you have a behavior-change product, find the identity layer underneath.
+  </div></div>
+
+  <div class="lesson"><div class="lesson-num">3</div><div>
+    <div class="lesson-claim">Counter UX > coach UX.</div>
+    The single most-praised feature is the rep counter that auto-advances and lets users skip with one tap. Removing cognitive load beats adding "personalization." When in doubt, count something for the user.
+  </div></div>
+
+  <div class="lesson"><div class="lesson-num">4</div><div>
+    <div class="lesson-claim">Read COVID bumps as one-time, not as PMF.</div>
+    Keep's 2020–2021 spike convinced management to expand. The bump was an exogenous attention shock, not a step-change in retention. Treat any 3x spike with skepticism until the cohort curves prove out 12 months later.
+  </div></div>
+
+  <div class="lesson"><div class="lesson-num">5</div><div>
+    <div class="lesson-claim">Don't host the livestream in your app when the user lives on Douyin.</div>
+    Keep Live was the right product in the wrong place. Live fitness streaming exploded — on Douyin, not on Keep. If your content category lives on a super-app, ride the super-app and monetize off-platform; don't build a captive replica.
+  </div></div>
+
+  <div class="lesson"><div class="lesson-num">6</div><div>
+    <div class="lesson-claim">Curate until creators arrive; then become a marketplace or a brand.</div>
+    Curated content libraries are defensible until UGC matches volume. Keep stayed curator-and-publisher too long. The choice on the other side of UGC parity is binary: become a creator marketplace (Bilibili model) or become a branded-goods company (Lululemon model). Keep is choosing the latter, late.
+  </div></div>
+
+  <div class="lesson"><div class="lesson-num">7</div><div>
+    <div class="lesson-claim">Physical scarcity is the antidote to digital abundance.</div>
+    The medal is a piece of zinc alloy. It exists because the workouts are infinite and free. Wherever you sell something digital and abundant, ask what physical, scarce, photographable artifact you can ship with it.
+  </div></div>
+
+  <div class="lesson"><div class="lesson-num">8</div><div>
+    <div class="lesson-claim">License IP before you build it.</div>
+    Sanrio, Hello Kitty, Disney, Genshin tie-ups gave Keep medal demand that no in-house brand mark could have generated. IP licensing is cheap relative to the demand it bolts on — most categories under-use it because founders want their own brand on the artifact.
+  </div></div>
+
+  <div class="lesson"><div class="lesson-num">9</div><div>
+    <div class="lesson-claim">Offline is a different company. Don't pretend otherwise.</div>
+    Keepland's collapse and retreat is a generic lesson: the operational, real-estate, and trainer-payroll skills required to run boutique studios share almost nothing with running an app. If you must go offline, franchise or partner; do not direct-operate.
+  </div></div>
+
+  <div class="lesson"><div class="lesson-num">10</div><div>
+    <div class="lesson-claim">Verb-tier branding is real equity — monetize it before it fades.</div>
+    "我去Keep一下" entered Chinese vernacular by 2017. That is a once-per-category gift. Keep took until 2022 to start aggressively monetizing the brand off-platform (apparel, medals, IP merch). The lesson is to convert verb-tier mindshare into branded physical goods earlier — while the verb is still active, not after it has cooled.
+  </div></div>
+</section>
+
+<footer class="sources">
+  <h2>Sources</h2>
+  <ol>
+    <li>Keep Inc. Hong Kong IPO Prospectus, filed with HKEX, 2022–2023 versions. https://www1.hkexnews.hk</li>
+    <li>"Keep shares slump on HKEX debut after fitness app IPO," Reuters / SCMP coverage, July 12 2023.</li>
+    <li>Keep Inc. FY2023 Annual Report, HKEX filings, April 2024.</li>
+    <li>"China's gym chains and the prepaid membership crisis," Caixin Global, 2018–2019 reporting.</li>
+    <li>Wang Ning interviews — 36Kr founder profile (2016), Caixin (2018), CCTV Dialogue (2021).</li>
+    <li>Tech in Asia: "Keep's struggle to monetize China's fitness boom," 2021.</li>
+    <li>Pandaily &amp; Jing Daily coverage of Keep's virtual race / medal business, 2022–2024.</li>
+    <li>"Liu Genghong (刘畊宏) and the Douyin fitness phenomenon," Sixth Tone &amp; What's on Weibo, April–May 2022.</li>
+    <li>Keep Inc. share price data, HKEX 3650, July 2023 – May 2025.</li>
+    <li>Keep Inc. FY2024 Annual Results announcement, HKEX, March 2025.</li>
+    <li>Peloton 10-K filings and analyst commentary (2022–2024) as comparable case.</li>
+    <li>App Store and Xiaohongshu user reviews of Keep app, sampled 2023–2024.</li>
+  </ol>
+</footer>
+
+</div>
+</body>
+</html>
