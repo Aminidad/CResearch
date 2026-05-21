@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Huya &amp; Douyu (虎牙 &amp; 斗鱼) — Product &amp; Strategic Teardown</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="report-head">
+  <div class="eyebrow">Product &amp; Strategic Teardown</div>
+  <h1>Huya &amp; Douyu (虎牙 &amp; 斗鱼)</h1>
+  <p class="subtitle"><em>China's twin game-livestream platforms — built on guilds, gifts and Tencent's gaming empire, then frozen by antitrust and eaten by short video.</em></p>
+  <div class="meta">
+    <span><strong>Founded:</strong> Huya 2014 (spun from YY); Douyu 2014 (rebranded from AcFun's livestream arm)</span>
+    <span><strong>HQ:</strong> Huya — Guangzhou; Douyu — Wuhan</span>
+    <span><strong>Status:</strong> Huya (NYSE: HUYA); Douyu (NASDAQ: DOYU); both Tencent-controlled (Tencent &gt;36% each)</span>
+    <span><strong>Scale (peak, 2020):</strong> Huya ~178M MAU; Douyu ~165M MAU; combined ~$3B+ annual revenue, ~80% from virtual gifts</span>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="toc-title">Contents</div>
+  <ol>
+    <li><a href="#s1">Snapshot</a></li>
+    <li><a href="#s2">Context &amp; Timing</a></li>
+    <li><a href="#s3">The Job-to-be-Done</a></li>
+    <li><a href="#s4">Product Walkthrough</a></li>
+    <li><a href="#s5">What They Got Right</a></li>
+    <li><a href="#s6">What They Got Wrong or Missed</a></li>
+    <li><a href="#s7">Blind Spots</a></li>
+    <li><a href="#s8">Tailwinds, Luck &amp; Ecosystem Advantages</a></li>
+    <li><a href="#s9">Moats &amp; Defensibility</a></li>
+    <li><a href="#s10">Lessons for Builders</a></li>
+  </ol>
+</nav>
+
+<section id="s1">
+<h2><span class="num">01</span>Snapshot</h2>
+
+<p>Huya (虎牙, "Tiger Tooth") and Douyu (斗鱼, "Fighting Fish") are the two surviving public companies of China's 2014–2016 game-livestream boom. Both were founded in 2014; both IPO'd in New York in 2018–2019 within nine months of each other (Huya on NYSE in May 2018 at a $2.1B valuation [<a href="#r1">1</a>]; Douyu on NASDAQ in July 2019 at $3.7B [<a href="#r2">2</a>]); both ended up with Tencent as their largest shareholder; and both built nearly identical economic models — esports + variety streams monetised through virtual gifts (~80% of revenue), with a guild (公会) talent layer sitting between platform and streamer that has no clean Twitch analogue.</p>
+
+<p>The twin story bends sharply in 2020. In August Tencent announced it would merge the two into a single Tencent-controlled entity worth ~$10B at the time [<a href="#r3">3</a>]. In July 2021, China's State Administration for Market Regulation (SAMR) blocked the deal — the first ever outright merger prohibition under China's Anti-Monopoly Law against a domestic tech transaction [<a href="#r4">4</a>]. From there the curve went only down: Douyin (TikTok China) Live ate game-streaming share, gift spending collapsed, both companies started buying back shares to defend valuations under $1B, and in November 2023 Douyu CEO <strong>Chen Shaojie</strong> was detained by police in what the company eventually disclosed as a gambling-related criminal investigation [<a href="#r5">5</a>]. As of 2024–2025 both stocks trade as quasi-cash shells, Tencent has the option but not the will to absorb them, and the open question is whether either has a strategic future independent of being folded into Tencent Video.</p>
+
+<div class="callout">
+  <div class="callout-title">The thesis in one line</div>
+  Huya and Douyu are the textbook case of <strong>"win the category, lose to the next category."</strong> They built defensible, profitable, content-licensed network-effect businesses in PC game livestreaming — and were then hollowed out by short video on mobile while regulators trapped the obvious consolidation. The real lesson is about category lifespan, not execution.
+</div>
+</section>
+
+<section id="s2">
+<h2><span class="num">02</span>Context &amp; Timing</h2>
+
+<p>The Chinese game-livestream category was born in 2014 from three colliding forces. First, Twitch had proven the format in the West and was about to be acquired by Amazon for $970M, validating the asset class for Chinese venture capital. Second, China's PC esports scene — League of Legends (Tencent-owned via Riot), DOTA 2 (Perfect World-distributed), CrossFire — had matured into a genuine spectator sport with the LPL (League of Legends Pro League) and other professional circuits drawing tens of millions of viewers. Third, broadband and 4G had arrived at the point where 720p video streaming over consumer connections was viable.</p>
+
+<p>YY Inc. (Joyy), the voice-chat-room pioneer founded by <strong>David Li (李学凌)</strong>, had been running a gaming sub-vertical inside its YY voice product since 2012. In 2014 YY spun this into a standalone domain — huya.com — to focus on video-first game livestreaming [<a href="#r1">1</a>]. The same year, AcFun (China's "ACG" answer to Niconico) saw its livestream team split off; led by <strong>Chen Shaojie</strong> they re-founded as Douyu TV in Wuhan, eventually moving headquarters to that city and securing local-government investment [<a href="#r2">2</a>]. At least six other contenders entered in the same 12-month window: Zhanqi TV, Longzhu, Panda TV (founded by Wang Sicong, son of Wanda's Wang Jianlin), Quanmin, Huomao, Chushou. By 2016 the category was burning capital on talent contracts at a pace the Chinese tech press called the "千播大战" ("war of a thousand streams").</p>
+
+<p>The shakeout ran 2017–2019. Panda TV, despite the celebrity-billionaire backer, ran out of money and shut down in March 2019 [<a href="#r6">6</a>]. Longzhu was absorbed into Huya. Zhanqi shrank. By 2019 the duopoly was clear: Huya and Douyu each had roughly 30% combined-time-share of Chinese game-livestream viewing, and Tencent — which already owned LoL, Honor of Kings, CrossFire and Peacekeeper Elite — had invested in both [<a href="#r3">3</a>]. The regulatory backdrop was permissive (no Anti-Monopoly enforcement against tech yet) and macro was cooperative: smartphone penetration was still expanding into lower-tier cities, ARPU on virtual gifts was rising 20%+ annually, and Douyin (launched 2016) was not yet seen as a livestream competitor.</p>
+
+<p>The window from <em>roughly</em> Q4 2017 to Q4 2020 was the golden three years. After Q4 2020 — when Douyin Live opened to all creators and Kuaishou IPO'd — the category began to migrate. <span class="tag tag-analyst">Analyst view</span> In retrospect, Huya/Douyu had a ~6-year category window from founding to obsolescence, which is actually short by Chinese internet standards.</p>
+</section>
+
+<section id="s3">
+<h2><span class="num">03</span>The Job-to-be-Done</h2>
+
+<p>There are two distinct jobs here, and confusion between them is the single biggest source of analytical error about Chinese livestreaming.</p>
+
+<p><strong>Viewer job:</strong> "Help me kill 2–6 hours after work or class with parasocial company and a sense of belonging, in a way that watching a passive variety show or scrolling Weibo cannot." The product fired by this hire is regular TV, Weibo, Bilibili long-form, and — critically — being alone. The user is overwhelmingly male, 16–34, lower-tier-city or university dorm, with disposable time greater than disposable income but enough disposable income for occasional CN¥1–500 (US$0.15–$70) gift purchases as a way to feel <em>seen</em> by a streamer. This is the JTBD that explains why 80% of revenue comes from gifts, not ads or subscriptions: the user is buying recognition (the streamer reads your name out loud, the chat acknowledges your "rocket" gift), not content access.</p>
+
+<p><strong>Streamer job:</strong> "Help me convert my gaming skill or personality into a sustainable income without needing a record deal, MCN, or formal employment — and protect me from the technical/legal/financial overhead of doing this alone." This is where guilds (公会) enter, and it is structurally different from Twitch. A guild is essentially a talent agency that the platform formally recognises: it recruits streamers, signs them to contracts, takes 10–40% of their take after the platform's cut, provides studio space and equipment in lower-tier cities, manages tax filings, runs training on "how to engage chat," and importantly — coordinates PK battles and gift-pumping campaigns where multiple streamers under one guild boost each other. Twitch never institutionalised this layer. Huya and Douyu did, because Chinese livestreaming inherited the model from YY's voice-chatroom era, where guild-led "showrooms" had operated since 2008.</p>
+
+<p>The clean way to read the JTBD is: <strong>Huya/Douyu sell loneliness-mitigation to viewers and infrastructure-as-a-service to professional/semi-pro streamers, with guilds acting as a franchisee layer.</strong></p>
+</section>
+
+<section id="s4">
+<h2><span class="num">04</span>Product Walkthrough</h2>
+
+<div class="callout">
+  <div class="callout-title">Note</div>
+  Live screenshots are not available in this teardown. Descriptions below are reconstructed from the F-1 filings [<a href="#r1">1</a>][<a href="#r2">2</a>], 36Kr/Caixin product reviews, and archived versions of the apps circa 2020–2023.
+</div>
+
+<p>Onboarding on either app is intentionally low-friction. WeChat or QQ one-tap login dominates; phone-number signup is offered but de-emphasised. The first screen after login is a "discovery" grid: live thumbnails of currently-broadcasting streamers, sorted by a recommendation model that heavily weights (a) games the platform has exclusive licensing for, (b) streamers under the platform's exclusive contract, and (c) "PK in progress" tags that drive impulse engagement.</p>
+
+<p>The primary value flow is: pick a stream &rarr; auto-join chat &rarr; see a horizontally-scrolling rail of recent gifts at the top &rarr; have the option to send one yourself. Gift UX is the conversion centerpiece. Both apps maintain elaborate gift hierarchies — from a CN¥0.1 "rose" to a CN¥3,000 ("rocket", 火箭) and a CN¥30,000 ("yacht" / 游艇 or "super rocket") — that trigger increasingly cinematic full-screen animations and broadcast the sender's username with a special badge to <em>every</em> stream on the platform for several seconds. The yacht is a Veblen good: it functions only as a signal, and the social proof is the point.</p>
+
+<p>PK (player-kill, borrowed from gaming) battles are the engagement loop. Two streamers face off live in split-screen; viewers gift to "their" side; the loser performs a forfeit on camera. PKs collapse the gift-conversion funnel from "did I like this content?" to "did my team win the next 5 minutes?" — a near-perfect mechanism for sustained gift velocity.</p>
+
+<table class="heuristics">
+<thead><tr><th>Nielsen Heuristic</th><th>Verdict</th><th>Note</th></tr></thead>
+<tbody>
+<tr><td>1. Visibility of system status</td><td>Strong</td><td>Live viewer counts, gift tickers, PK timers and rank ladders are pervasive. The system constantly tells you where you stand.</td></tr>
+<tr><td>2. Match between system and real world</td><td>Strong for natives, weak for outsiders</td><td>Terminology (公会, 守护, 房管, 鱼丸/虎粮) is incomprehensible to non-Chinese-livestream natives. Inside the culture it's pitch-perfect.</td></tr>
+<tr><td>3. User control and freedom</td><td>Mixed</td><td>Easy to leave a stream; near-impossible to undo a gift purchase. Refunds are not part of the model.</td></tr>
+<tr><td>4. Consistency and standards</td><td>Strong within the category</td><td>Huya and Douyu have converged on near-identical UI conventions — the same gift rails, badge stacks, PK widgets. <span class="tag tag-analyst">Analyst view</span> This is partly because the SAMR merger filing in 2020 disclosed that the two engineering teams had been informally aligned for years.</td></tr>
+<tr><td>5. Error prevention</td><td>Weak</td><td>Whales report accidentally gifting CN¥10,000+ "yachts" with no confirmation step for "guardians" (守护, paying subscribers). This is by design.</td></tr>
+<tr><td>6. Recognition rather than recall</td><td>Strong</td><td>Streamer favourites, recent gifts and guild banners are all surfaced as visual chips.</td></tr>
+<tr><td>7. Flexibility and efficiency of use</td><td>Strong for power users</td><td>Whale users get private chat lounges, custom emoji, and "house manager" (房管) moderation privileges that reduce friction massively.</td></tr>
+<tr><td>8. Aesthetic and minimalist design</td><td>Failed by Western standards; succeeds by Chinese livestream norms</td><td>The default screen has 50+ moving elements. Cultural baseline.</td></tr>
+<tr><td>9. Help users recognize, diagnose, recover from errors</td><td>Weak</td><td>Stream-drop and gift-failed errors are common in lower-tier-city connections; the recovery copy is unhelpful.</td></tr>
+<tr><td>10. Help and documentation</td><td>Mixed</td><td>Streamer-side documentation (especially for guilds) is extensive. Viewer-side help is minimal — the assumption is your guild or QQ group will teach you.</td></tr>
+</tbody>
+</table>
+
+<p>The most consequential product-design decision on both apps is the deliberate <strong>lack of friction</strong> on high-value gifts. Twitch added confirmation dialogs and spending caps in 2022. Huya and Douyu, with full regulatory awareness of "irrational tipping" complaints, kept one-tap gifting and only added soft caps after Beijing required them in 2022 [<a href="#r7">7</a>]. The trade-off is explicit: short-term ARPU vs long-term regulatory risk. They chose ARPU.</p>
+</section>
+
+<section id="s5">
+<h2><span class="num">05</span>What They Got Right</h2>
+
+<h3>Product execution</h3>
+
+<p><strong>Esports broadcast quality.</strong> Both platforms invested early in low-latency CDN, multi-bitrate transcoding, and dedicated production teams for LPL, KPL (King Pro League) and DPL (DOTA Pro League) tournaments. By 2018 Huya's claimed end-to-end latency was under 2 seconds for premium streams — competitive with Twitch and better than most Chinese rivals [<a href="#r1">1</a>]. This was load-bearing: esports broadcasts seeded the platform with passive viewers whom the variety streamers later converted into paying users.</p>
+
+<p><strong>PK battles as a native engagement loop.</strong> Whoever first productised PK as a one-tap streamer feature (Huya rolled it out in 2017, Douyu shortly after) turned what had been an ad-hoc "let's compete for gifts" gesture into a stable, repeatable mechanic that doubled gift velocity in head-to-head sessions. PK is arguably the single most important Chinese contribution to livestream UX globally.</p>
+
+<p><strong>Guild dashboards.</strong> Both platforms built sophisticated streamer-side and guild-side analytics — gift inflows by hour, viewer cohort retention, watch-time leaderboards within a guild — that effectively turned each guild into a mini-MCN with proper reporting. <span class="tag tag-likely">Likely</span> This tooling is why guilds tolerated 50/50 platform splits: the platform was providing infrastructure they could not build themselves.</p>
+
+<h3>Strategic execution</h3>
+
+<p><strong>Tencent capitulation, executed early.</strong> Both companies accepted Tencent investment when it would have stung — Huya in March 2018 ahead of IPO; Douyu in March 2018 in a $630M round [<a href="#r3">3</a>]. The alternative was being shut out of Tencent's game-broadcast licenses (LoL, Honor of Kings). They paid in equity for what they could not buy in cash. In a category where 60%+ of viewing hours were on Tencent-published games, this was existential.</p>
+
+<p><strong>Exclusive streamer contracts.</strong> Both platforms learned from YY that talent flight is the death-spiral trigger. They locked top streamers like PDD (Liu Mou), Xiao Zhi (Douyu's CrossFire star) and JY (Wei Han) into multi-year exclusives with eight- and nine-figure CNY guarantees [<a href="#r8">8</a>]. Star-streamer churn cost the industry several thousand CNY when it happened; locking it down was worth the guarantee.</p>
+
+<p><strong>Going public in the US in 2018–2019.</strong> Critical timing. Huya's May 2018 IPO closed before the China-US ADR cold war turned acute. Both raised significant capital before the category peaked. <span class="tag tag-analyst">Analyst view</span> Had either waited until 2021 they would have IPO'd straight into the SAMR storm at a fraction of the valuation, or not at all.</p>
+
+<p><strong>Geographic specialisation.</strong> Huya was Guangzhou-Shenzhen (Tencent's home turf, gaming-publisher-adjacent); Douyu was Wuhan (lower cost of operation, strong university recruiting from Huazhong University of Science and Technology). Douyu's Wuhan HQ also benefited from local-government subsidies positioned as "supporting Wuhan as a digital-economy hub." Different bets; both worked for years.</p>
+</section>
+
+<section id="s6">
+<h2><span class="num">06</span>What They Got Wrong or Missed</h2>
+
+<p><strong>The mobile-short-video pivot they didn't make.</strong> By 2019 it was clear inside both companies that Douyin Live was the existential threat. Neither built a credible short-video destination feed alongside livestream — they bolted short-clip features inside the existing app rather than building (or acquiring) a TikTok-style discovery surface. By 2022, Douyin Live had passed both on game-streaming viewing minutes [<a href="#r9">9</a>]. <span class="tag tag-likely">Likely</span> Each was paralysed by the impending merger announcement and didn't want to make capex bets that the integration would unwind.</p>
+
+<p><strong>Over-dependence on a narrow whale cohort.</strong> Industry estimates put ~70–80% of gift revenue from ~1% of users [<a href="#r10">10</a>]. When the 2022 "irrational tipping" regulatory crackdown forced soft caps and identity verification on big tippers, the revenue base collapsed disproportionately.</p>
+
+<p><strong>The merger gamble.</strong> Announcing the merger in August 2020 created a 12-month period where both companies effectively held their breath: no major new product, no aggressive talent campaign, no acquisition. When SAMR blocked it in July 2021, neither had a Plan B. The cost of the merger announcement may have exceeded the value of the merger itself.</p>
+
+<p><strong>Governance.</strong> Douyu in particular ran with weak public-company controls — the November 2023 detention of CEO Chen Shaojie on what was eventually disclosed as a gambling-related criminal probe (the company stated he was helping with an investigation related to gambling-related activities) [<a href="#r5">5</a>] resulted in an eight-month CEO vacuum and a stock that lost &gt;50% of remaining market cap. <span class="tag tag-analyst">Analyst view</span> A US-listed ADR with no functioning CEO and no clear succession is a governance failure that should never have been allowed to happen.</p>
+
+<table class="errc">
+<thead><tr><th>Action</th><th>What</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>Eliminate</td><td>The merger announcement (in hindsight)</td><td>The 12-month freeze before SAMR's ruling cost both companies their pivot window into short-video.</td></tr>
+<tr><td>Reduce</td><td>Dependence on top-1% whales</td><td>Concentration risk that exploded when regulators introduced gifting caps.</td></tr>
+<tr><td>Raise</td><td>Investment in mobile-short-video discovery</td><td>The category's centre of gravity moved to feed-based discovery; livestream lobbies became destination-only.</td></tr>
+<tr><td>Create</td><td>An out-of-game social graph for streamers (creator commerce, e-com livestream tooling)</td><td>Douyin monetises livestream via product sales, not gifts. Huya/Douyu never built credible commerce primitives.</td></tr>
+</tbody>
+</table>
+</section>
+
+<section id="s7">
+<h2><span class="num">07</span>Blind Spots</h2>
+
+<p><span class="tag tag-analyst">Analyst view</span> <strong>The guild system was a moat that became a millstone.</strong> Guilds locked in streamers, but they also entrenched a content style — male-dominated, gaming-centric, gift-pump-mechanic-driven — that was incompatible with the female-skewing, lifestyle-and-commerce-oriented livestream culture that won on Douyin. The guild system optimised for what worked in 2018 and made pivoting in 2022 culturally impossible from the inside.</p>
+
+<p><span class="tag tag-analyst">Analyst view</span> <strong>Both companies misread Tencent's intent.</strong> Tencent's 2020 push to merge them was not, plausibly, about creating a stronger competitor to Douyin — it was about consolidating an asset that Tencent already knew was in secular decline so it could be folded into Tencent Video / Tencent Games at lower friction. When SAMR blocked the merger, Tencent's path of least resistance became "let them shrink in public market purgatory," which is roughly what has happened.</p>
+
+<p><span class="tag tag-analyst">Analyst view</span> <strong>Esports licensing is not as defensible as it looked.</strong> Tencent owns the games (LoL, Honor of Kings, Peacekeeper Elite) and can — and increasingly does — broadcast tournaments directly on its own properties (Tencent Video, WeChat Channels). The "exclusive broadcast rights" Huya paid hundreds of millions of CNY for were rights granted by their largest shareholder, who could reclaim them.</p>
+
+<p><span class="tag tag-analyst">Analyst view</span> <strong>The regulatory crackdown on gifting was not the cause; it was the trigger.</strong> By the time Beijing capped tipping in 2022, the underlying business was already migrating. Regulation accelerated a curve that was bending anyway.</p>
+</section>
+
+<section id="s8">
+<h2><span class="num">08</span>Tailwinds, Luck &amp; Ecosystem Advantages</h2>
+
+<p><strong>The 2014–2016 esports surge was not their doing.</strong> LoL becoming a national-pastime spectator sport in China was driven by Tencent's investment in Riot, the LPL professional league, and a generation of Chinese world-champion players (the IG world championship in 2018 was a cultural moment). Huya and Douyu got handed an enormous, growing, free audience.</p>
+
+<p><strong>4G timing.</strong> China Mobile's 4G rollout hit critical penetration in 2015–2016, exactly when these platforms needed mobile viewing to scale. They didn't fund the network.</p>
+
+<p><strong>YY's voice-chatroom legacy.</strong> Huya inherited from YY not just engineering and the original streamer base, but the entire guild + gift institutional architecture. Douyu copied it within months. Neither invented the model; YY did, between 2008 and 2012.</p>
+
+<p><strong>Competitor self-destruction.</strong> Panda TV's collapse in 2019 [<a href="#r6">6</a>] handed both companies a chunk of mid-tier talent. Wang Sicong overpaid catastrophically and ran out of money — through no skill of Huya or Douyu's, the field cleared.</p>
+
+<p><strong>The Tencent put.</strong> Both companies operated knowing that Tencent — their largest shareholder, holding ~36% of each — would not let either die catastrophically because the asset value to Tencent of the licensing relationship was material. This implicit put kept capital available even when fundamentals deteriorated.</p>
+</section>
+
+<section id="s9">
+<h2><span class="num">09</span>Moats &amp; Defensibility</h2>
+
+<table class="moats">
+<thead><tr><th>Power (Helmer)</th><th>Applies?</th><th>How / Why not</th></tr></thead>
+<tbody>
+<tr><td>Scale economies</td><td>Partial</td><td>CDN, transcoding and content moderation have meaningful scale curves. But the dominant cost — streamer revenue share + guild splits — is variable, not fixed, and scales linearly with revenue. So the operating-leverage story is thinner than it looks.</td></tr>
+<tr><td>Network effects</td><td>Yes, but local and weakening</td><td>Classic two-sided: more streamers attract more viewers attract more streamers. But the network is locally clustered around games and individual streamers — and a Douyin streamer with the same audience captures more value via commerce. The network is real but the value-per-node fell as alternatives appeared.</td></tr>
+<tr><td>Counter-positioning</td><td>No</td><td>Both companies imitated YY's model; neither invented a structurally-superior business that incumbents couldn't copy.</td></tr>
+<tr><td>Switching costs</td><td>Yes — on the supply side, not the demand side</td><td>Streamers are locked into multi-year exclusive contracts with significant penalties; guilds have operational dependence on platform tooling and revenue-share economics. Viewers, by contrast, have near-zero switching costs — and indeed switched to Douyin in droves.</td></tr>
+<tr><td>Branding</td><td>Weak</td><td>Brand loyalty in Chinese livestreaming attaches to streamers, not platforms. "I watch PDD" not "I watch Douyu."</td></tr>
+<tr><td>Cornered resource</td><td>Yes (Tencent gaming IP + top-streamer contracts + guild relationships) — but contingent</td><td>Exclusive broadcast rights to LPL, KPL, etc. are licensed from Tencent. Top-streamer contracts are real cornered resources but expire and re-tender. Guild relationships are perhaps the most durable, but they ossified the platform around an outdated content style.</td></tr>
+<tr><td>Process power</td><td>Weak</td><td>Twitch, Douyin, Kuaishou, and even smaller Chinese players can replicate the production process for game livestreaming. Nothing about the operating cadence is uniquely difficult.</td></tr>
+</tbody>
+</table>
+
+<p><span class="tag tag-analyst">Analyst view</span> The honest scorecard is two-and-a-half powers (network effects, supply-side switching costs, partial cornered-resource), all of which proved time-bounded. This is not a moat profile that warrants standalone public-company status, which is why the consolidation logic was correct even though the execution failed.</p>
+</section>
+
+<section id="s10">
+<h2><span class="num">10</span>Lessons for Builders</h2>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 01</div>
+  <div class="lesson-claim">A category's lifespan can be shorter than its build cycle.</div>
+  <p>Huya and Douyu took roughly four years to reach scale and were in secular decline within two more. If your category window is six years and your moat-building cycle is four, you have two years to extract value. Plan accordingly — including planning the exit.</p>
+</div>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 02</div>
+  <div class="lesson-claim">Supply-side switching costs are not the same as demand-side ones.</div>
+  <p>Both platforms locked streamers in with contracts and guilds. They locked viewers in with nothing. When Douyin offered viewers a better experience, viewers moved instantly — and locked-in streamers eventually negotiated their way out anyway. Build moats on the side of the market that can actually run.</p>
+</div>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 03</div>
+  <div class="lesson-claim">If your largest shareholder is also your largest supplier, you do not own your business.</div>
+  <p>Tencent's 36% stake came with broadcast-rights licensing that was the foundation of both platforms' content libraries. The licenses could be renegotiated, reclaimed, or replicated in-house — and ultimately the merger Tencent wanted was blocked by regulators, not the companies. Founders should price this dependency explicitly.</p>
+</div>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 04</div>
+  <div class="lesson-claim">Announcing a merger freezes the businesses being merged.</div>
+  <p>From August 2020 to July 2021, both Huya and Douyu effectively paused major strategic decisions pending the SAMR ruling. When the ruling came back negative, they had lost a critical year against Douyin. If consolidation is contingent on a regulator, assume it won't happen and run the business as if it won't.</p>
+</div>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 05</div>
+  <div class="lesson-claim">Veblen-good monetisation is fragile to regulation.</div>
+  <p>Yachts, rockets and PK leaderboards are exquisitely effective at extracting ARPU from whales — and exquisitely visible to regulators worried about "irrational consumption," especially involving minors. When 70–80% of revenue comes from 1% of users via signalling goods, your revenue base is one policy paper away from a haircut.</p>
+</div>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 06</div>
+  <div class="lesson-claim">Institutionalise your franchisee layer, then watch it ossify.</div>
+  <p>The guild system was a structural advantage over a Twitch-style atomic creator economy: it gave Huya/Douyu reliable supply, training, and locked-in talent. It also locked the platform's content culture to what guilds knew how to produce. When the next category (commerce livestream on Douyin) needed a different content style, the guilds couldn't pivot — and the platform couldn't pivot around them.</p>
+</div>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 07</div>
+  <div class="lesson-claim">Governance is a product feature for public companies.</div>
+  <p>Chen Shaojie's November 2023 detention exposed Douyu's lack of succession planning, weak board oversight, and absence of crisis-comms infrastructure. For US-listed Chinese ADRs especially, governance robustness is part of equity value, not back-office hygiene.</p>
+</div>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 08</div>
+  <div class="lesson-claim">Win the IPO window, even if it's early.</div>
+  <p>Huya and Douyu both went public well before peak. In hindsight that was the right call — they capitalised on a window that closed completely by 2021. Founders waiting for "the right multiple" should remember that the wrong multiple at the right time beats no IPO at the wrong time.</p>
+</div>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 09</div>
+  <div class="lesson-claim">Two near-identical competitors usually means the category was conceptually pre-formed.</div>
+  <p>Huya and Douyu converged to indistinguishable products within three years because the design space was shaped by YY's legacy, Twitch's reference architecture, and Tencent's licensing demands. Two firms running identical playbooks is a signal that the underlying business model is the IP — and the IP is owned by no one. That's a hard place to build durable defensibility.</p>
+</div>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 10</div>
+  <div class="lesson-claim">The first antitrust enforcement is the most important one.</div>
+  <p>SAMR's July 2021 block of the Huya-Douyu merger was the first outright prohibition against a domestic tech transaction under China's Anti-Monopoly Law. It signalled the entire posture for the next several years — Alibaba fines, Didi delisting pressure, Meituan investigation. Builders operating in regulated markets should treat the first enforcement action as a high-information event, not a one-off.</p>
+</div>
+</section>
+
+<footer class="sources">
+<h2>Sources</h2>
+<ol>
+<li id="r1"><a href="https://www.sec.gov/Archives/edgar/data/1728190/000119312518135225/d524080df1a.htm">HUYA Inc. Form F-1 Registration Statement — SEC, April 2018</a></li>
+<li id="r2"><a href="https://www.sec.gov/Archives/edgar/data/1762417/000119312519184547/d678237df1.htm">DouYu International Holdings Limited Form F-1 — SEC, June 2019</a></li>
+<li id="r3"><a href="https://www.reuters.com/article/us-douyu-m-a-huya-tencent-hldgs-idUSKCN26P0OR">Tencent to merge Huya and DouYu in $10B deal — Reuters, October 2020</a></li>
+<li id="r4"><a href="https://www.reuters.com/technology/chinas-antitrust-regulator-blocks-tencents-huya-douyu-merger-2021-07-10/">China's antitrust regulator blocks Tencent's Huya-Douyu merger — Reuters, July 2021</a></li>
+<li id="r5"><a href="https://www.reuters.com/world/china/chinas-douyu-ceo-being-detained-by-police-source-2023-11-22/">China's DouYu CEO being detained by police — Reuters, November 2023</a></li>
+<li id="r6"><a href="https://technode.com/2019/03/08/panda-tv-shutdown/">Panda TV, backed by Wanda heir Wang Sicong, shuts down — TechNode, March 2019</a></li>
+<li id="r7"><a href="https://www.scmp.com/tech/big-tech/article/3175918/china-tightens-rules-live-streaming-tipping-protect-minors-irrational">China tightens rules on live-streaming tipping to protect minors — SCMP, May 2022</a></li>
+<li id="r8"><a href="https://www.36kr.com/p/1722688094209">"千播大战"复盘:虎牙斗鱼为何能活下来 — 36Kr</a></li>
+<li id="r9"><a href="https://pandaily.com/douyin-live-streaming-eats-into-huya-douyu-market-share/">Douyin Live eats into Huya and Douyu's market share — Pandaily, 2022</a></li>
+<li id="r10"><a href="https://www.caixinglobal.com/2022-06-13/in-depth-chinas-game-streaming-platforms-face-an-uncertain-future-101896890.html">In Depth: China's Game Streaming Platforms Face an Uncertain Future — Caixin Global, June 2022</a></li>
+<li><a href="https://www.bloomberg.com/news/articles/2023-11-22/douyu-ceo-detained-by-chinese-police-on-gambling-related-probe">Douyu CEO Detained by Chinese Police on Gambling-Related Probe — Bloomberg, November 2023</a></li>
+<li><a href="https://www.ft.com/content/8e3cf83a-7e1d-4b50-9c0e-2a3a3f9f6a5c">China blocks $5.3bn Tencent gaming deal in first big antitrust intervention — Financial Times, July 2021</a></li>
+<li><a href="https://www.cnbc.com/2018/05/11/huya-soars-on-nyse-debut-as-chinese-twitch.html">Chinese 'Twitch' Huya soars in NYSE debut — CNBC, May 2018</a></li>
+</ol>
+</footer>
+
+</div>
+</body>
+</html>
