@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WeSing (全民K歌) — Product &amp; Strategic Teardown</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="report-head">
+  <div class="eyebrow">Product &amp; Strategic Teardown</div>
+  <h1>WeSing (全民K歌)</h1>
+  <p class="subtitle">How Tencent Music turned karaoke into a 200M-MAU social network by pointing WeChat at it.</p>
+  <div class="meta">
+    <span><strong>Launched:</strong> September 2014</span>
+    <span><strong>Parent:</strong> Tencent Music Entertainment (NYSE: TME / HKEX: 1698)</span>
+    <span><strong>HQ:</strong> Shenzhen, China</span>
+    <span><strong>Status:</strong> Subsidiary of public TME</span>
+    <span><strong>Scale:</strong> ~200M+ MAU (peak); world's largest mobile karaoke app</span>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="toc-title">Contents</div>
+  <ol>
+    <li><a href="#snapshot">Snapshot</a></li>
+    <li><a href="#context">Context &amp; Timing</a></li>
+    <li><a href="#jtbd">Job-to-be-Done</a></li>
+    <li><a href="#walkthrough">Product Walkthrough</a></li>
+    <li><a href="#right">What They Got Right</a></li>
+    <li><a href="#wrong">What They Got Wrong / Missed</a></li>
+    <li><a href="#blindspots">Blind Spots</a></li>
+    <li><a href="#tailwinds">Tailwinds</a></li>
+    <li><a href="#moats">Moats (Helmer 7)</a></li>
+    <li><a href="#lessons">Lessons for Builders</a></li>
+  </ol>
+</nav>
+
+<h2 id="snapshot"><span class="num">01</span>Snapshot</h2>
+
+<p>WeSing — known in Mandarin as <em>Quanmin K Ge</em> (全民K歌, literally "Everyone Sings Karaoke") — is the mobile karaoke app launched by Tencent in September 2014 [1]. It sits inside Tencent Music Entertainment (TME), the same division that owns QQ Music, Kugou and Kuwo. By the time TME filed its F-1 to list on the NYSE in 2018, WeSing was already disclosed as one of the four flagship apps and a critical "social entertainment" pillar — the segment that generated roughly 70% of TME's revenue at IPO [2].</p>
+
+<p>The product is conceptually simple: pick a song, sing it into your phone, get scored, share to WeChat. The strategic story is the more interesting one. Changba (唱吧), founded by former Kingsoft executive <strong>Chen Hua</strong> in 2012, pioneered solo-mobile-karaoke in China and got to roughly 300M registered users before WeSing existed [3]. Two years later Tencent walked in, pointed the WeChat share graph at the category, and inside three years WeSing had passed Changba on every public metric — DAU, time-spent, revenue-per-user. By 2019, WeSing was the third most-downloaded social app in China after WeChat and QQ [4].</p>
+
+<div class="callout">
+  <div class="callout-title">The thesis in one line</div>
+  WeSing is the canonical case study for <strong>"platform-distribution beats product-quality lead."</strong> Changba had a better head start, a passionate founder, and a focused product. WeSing had WeChat. WeChat won.
+</div>
+
+<p><span class="tag tag-analyst">Analyst view</span>WeSing is also the under-appreciated lesson in <em>using AI to lower a participation barrier</em>. Karaoke's natural funnel cliff is that 80% of people think they sing badly. WeSing's vocal-correction and reverb stack is the equivalent of Instagram filters for voice — and it converted a long tail of would-be lurkers into active uploaders.</p>
+
+<h2 id="context"><span class="num">02</span>Context &amp; Timing</h2>
+
+<h3>The 2014 China karaoke market</h3>
+
+<p>China is the world's largest karaoke market. The dominant form in 2014 was offline: chains of <em>量贩 KTV</em> ("wholesale KTV") rooms — Tang Cheng (唐城), Mahua (麻花), Cashbox (钱柜), Holiday (好乐迪) — where groups rented private rooms by the hour. The market was estimated at over RMB 100 billion annually [5], but already showing structural weakness: anti-corruption rules (2013 Xi-era) had crushed expense-account entertainment; rents in tier-1 cities were eating margins; and young consumers were drifting toward at-home phone-based entertainment.</p>
+
+<p>Onto this stage walked Changba, founded May 2012. Its insight was that the iPhone 4S microphone was finally good enough to capture vocals, and that uploading scored solo performances to a social feed could replicate the dopamine hit of the offline KTV room. Changba grew fast: 100M users by mid-2013, 300M by 2015 [3]. It raised a Series C from H Capital and GIC in 2014 at a reported $1.5B valuation [6].</p>
+
+<h3>Why Tencent moved (Sept 2014)</h3>
+
+<p>Three forces converged:</p>
+
+<ol>
+  <li><strong>The WeChat distribution moment.</strong> WeChat had crossed 600M MAU by mid-2014 and "shared from WeChat Moments" was the single most powerful viral primitive in the Chinese internet. Tencent had not yet found a music-vertical app that fully exploited it.</li>
+  <li><strong>The QQ Music catalog.</strong> Tencent had been quietly aggregating music-licensing rights since 2013 (the QQ Music + China Music Corp merger that would form TME closed in 2016 [2]). Karaoke needed lyrics-timed instrumental backing tracks — and Tencent had the relationships to get them at scale.</li>
+  <li><strong>The Changba threat.</strong> A 300M-user social-music network outside Tencent's control was an existential risk to QQ Music's monetization. Either acquire it or destroy it. Tencent attempted to invest in Changba in 2013 [<span class="tag tag-likely">Likely</span> based on reporting], was rebuffed, and built WeSing instead.</li>
+</ol>
+
+<p>The launch playbook was textbook Tencent: ship a faster-follower with feature parity, plug it into WeChat share + QQ login + the QQ Music catalog, cross-promote inside Tencent's ad inventory, and out-spend on music licensing until the smaller competitor's unit economics broke.</p>
+
+<h2 id="jtbd"><span class="num">03</span>The Job-to-be-Done</h2>
+
+<p>For the Chinese consumer aged 18–50 (notably a broader age band than most social apps — WeSing has unusual penetration among 35–50-year-old women, the offline-KTV demographic):</p>
+
+<blockquote>
+"Give me the joy of singing without booking an offline KTV room, and let me share my songs with friends so they tell me I sound good."
+</blockquote>
+
+<p>The emotional core has two parts: (a) <em>the performance dopamine</em> of singing a song you love start-to-finish, and (b) <em>the validation</em> of being heard and praised by a known social graph. Western karaoke apps like Smule under-index on the second half; they emphasize stranger-duets and global reach. WeSing's WeChat-share flow means your aunts, classmates, and former colleagues hear your performance — a much higher-stakes social loop.</p>
+
+<h4>Jobs they fired</h4>
+<ul>
+  <li><strong>Solo offline KTV bookings</strong> — the embarrassing "I just want to sing for an hour by myself" trip to a KTV box. Mini-KTV booths (Friends KTV, M-Bar) tried to serve this 2017–2019, but WeSing got there first and on a device the user already owned.</li>
+  <li><strong>Drunk-friend-singing-at-home</strong> with a Bluetooth speaker and YouTube/Youku karaoke videos — clunky, no scoring, no recording.</li>
+  <li><strong>Changba</strong> — gradually, then suddenly. WeSing matched features and then exceeded them on AI vocal correction, duet matchmaking and livestream gifting, while WeChat distribution made network effects lopsided.</li>
+</ul>
+
+<h2 id="walkthrough"><span class="num">04</span>Product Walkthrough</h2>
+
+<div class="callout">
+  <div class="callout-title">Methodology note</div>
+  WeSing is China-mainland only (the international "WeSing" variant is a much smaller separate app), and the in-app flows are not easily captured outside of a Chinese App Store environment. <strong>The walkthrough below is descriptive, reconstructed from App Store reviews, third-party UX writeups, public marketing materials and TME's filings — not live screenshots.</strong>
+</div>
+
+<h3>1. Onboarding &amp; song selection</h3>
+<p>Sign-in is one-tap via WeChat or QQ — the friction-free OAuth most Tencent products use. First-run asks for a vocal range test ("hum a low note, hum a high one"), which is used to recommend songs in the user's comfortable key. The song catalog is searchable by title, artist, genre and — critically — by <em>copyright availability</em>, which is filtered server-side; songs Tencent has live licensing for show as immediately playable, others appear greyed with a "request" affordance [<span class="tag tag-likely">Likely</span>, based on App Store screenshots].</p>
+
+<h3>2. The record flow</h3>
+<p>Tap a song → instrumental backing track downloads → scrolling lyrics with timed highlighting (KTV-style) appear → user sings into the phone mic. A real-time pitch-detection waveform overlays the lyrics: green dots show the target pitch, the user's vocal pitch is a moving line, deviations are shaded red. After the recording, the app shows a score (0–100) broken down by pitch accuracy, timing and "expressiveness."</p>
+
+<h3>3. The AI vocal post-processing — the killer feature</h3>
+<p>Before publishing, the user picks a "sound effect": KTV reverb, recording-studio, bathroom, theater. <strong>WeSing also applies AI vocal correction</strong> — pitch-snapping that pulls flat or sharp notes back toward the target, similar to Auto-Tune but tuned for naturalness rather than the T-Pain effect [7]. This is the participation-barrier-lowering primitive. Users who would never publish a raw recording will happily publish the cleaned-up version.</p>
+
+<h3>4. Duet matchmaking</h3>
+<p>For duet songs (countless Chinese pop duets exist — Jacky Cheung &amp; Anita Mui, Eason Chan &amp; Joey Yung, plus modern ones), the user can either invite a friend (via WeChat share) or be matched with a stranger who has already recorded the other part. The asynchronous duet — your voice layered on top of someone else's — is the social-graph-extension primitive. Strangers become followers, followers become friends.</p>
+
+<h3>5. Song-rooms (歌房) and livestream gifting</h3>
+<p>From around 2017, WeSing added live song-rooms: multi-user voice rooms where one user sings, others listen, and the audience sends virtual gifts (roses, sports cars, crowns) purchased with real RMB. The host receives a cut, Tencent takes the rest [2]. This is the monetization workhorse and explains why TME's social-entertainment ARPPU is multiples of its music-subscription ARPU.</p>
+
+<h3>6. WeChat share</h3>
+<p>The publish flow's primary CTA is "Share to WeChat Moments" or "Send to WeChat Friend." Posts render in WeChat with a play-in-WeChat audio card. <strong>This is the single most important growth primitive in the entire product</strong> — and exactly the one Changba structurally could not match.</p>
+
+<h3>Nielsen's 10 heuristics</h3>
+
+<table>
+<thead><tr><th>#</th><th>Heuristic</th><th>WeSing's handling</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Visibility of system status</td><td>Strong — real-time pitch waveform, recording timer, upload progress all visible.</td></tr>
+<tr><td>2</td><td>Match to real world</td><td>Strong — explicit KTV metaphors (rooms, scoring screens, reverb names).</td></tr>
+<tr><td>3</td><td>User control &amp; freedom</td><td>Mixed — re-record is one-tap, but deleting old uploads is buried 3 levels deep.</td></tr>
+<tr><td>4</td><td>Consistency &amp; standards</td><td>Strong within Tencent ecosystem; share/login flows mirror WeChat conventions.</td></tr>
+<tr><td>5</td><td>Error prevention</td><td>Weak — accidentally tapping "publish public" instead of "save private" is easy.</td></tr>
+<tr><td>6</td><td>Recognition over recall</td><td>Strong — recently-sung songs and recommended songs surfaced on home tab.</td></tr>
+<tr><td>7</td><td>Flexibility &amp; efficiency</td><td>Mixed — power-users want manual key adjust and vocal-mix sliders, locked behind VIP.</td></tr>
+<tr><td>8</td><td>Aesthetic &amp; minimalist design</td><td>Weak — the home tab is feed + room + gift + live + ranking + activity, classic Chinese super-app density.</td></tr>
+<tr><td>9</td><td>Error recovery</td><td>Mixed — failed uploads retry silently, but losing a recording mid-call (system interruption) was historically a common complaint.</td></tr>
+<tr><td>10</td><td>Help &amp; documentation</td><td>Adequate — context-help bubbles on first-use of each major feature.</td></tr>
+</tbody>
+</table>
+
+<h2 id="right"><span class="num">05</span>What They Got Right</h2>
+
+<h3>Product</h3>
+<ul>
+  <li><strong>Low-friction recording.</strong> Three taps from app-open to singing. No headphone required for first-time use (uses the speaker + mic on-device, with echo cancellation).</li>
+  <li><strong>AI vocal enhancement.</strong> The single most important product decision. Pitch-snapping plus reverb makes the median user sound 2x better than reality, which is the difference between publishing and not publishing [<span class="tag tag-analyst">Analyst view</span>].</li>
+  <li><strong>Duet-matchmaking as social mechanic.</strong> Async duets are a brilliant graph-expansion tool — your performance gains a partner whose social graph might amplify it. Smule shipped this too, but WeSing layered WeChat distribution on top.</li>
+  <li><strong>Song-room livestreams as monetization layer.</strong> Repurposing the karaoke catalog into a YY-style live-gifting product unlocked far higher ARPPU than ad-supported feed scrolling ever could [2].</li>
+  <li><strong>Scoring as gamification.</strong> The 0–100 score, the "S/A/B" letter grade and the city/national leaderboards keep users coming back to beat their own number.</li>
+</ul>
+
+<h3>Strategic</h3>
+<ul>
+  <li><strong>WeChat distribution.</strong> The unfair advantage. Every share is a free user-acquisition channel inside the dominant Chinese social graph. Changba could share to WeChat, but never with first-party render quality, and never without WeChat occasionally throttling links from competing apps [<span class="tag tag-likely">Likely</span>].</li>
+  <li><strong>QQ Music catalog leverage.</strong> Tencent's licensing relationships meant WeSing launched with a deeper instrumental-backing catalog than Changba had spent two years building.</li>
+  <li><strong>Changba destruction via TME unification.</strong> When TME consolidated QQ Music + Kugou + Kuwo + WeSing into a single IPO entity in 2018, the music-licensing economics became impossible for an independent Changba to match. Changba's IPO attempt stalled, multiple restructurings followed, and it never recovered scale [8].</li>
+  <li><strong>Monetization stacked late.</strong> WeSing prioritized DAU and time-spent for the first 2–3 years before fully turning on virtual gifts and VIP membership. The "grow then squeeze" sequence preserved the social loop's organic feel.</li>
+</ul>
+
+<h2 id="wrong"><span class="num">06</span>What They Got Wrong or Missed</h2>
+
+<h3>ERRC grid (Eliminate / Reduce / Raise / Create)</h3>
+
+<table>
+<thead><tr><th>Action</th><th>What WeSing did / should have done</th></tr></thead>
+<tbody>
+<tr><td><strong>Eliminate</strong></td><td>Should have eliminated the dense home-tab clutter earlier — the live-gifting and feed mixing confused first-time users. Should have eliminated public-by-default privacy on first upload.</td></tr>
+<tr><td><strong>Reduce</strong></td><td>Reduce dependency on virtual-gift gambling-adjacent dynamics for revenue — regulatory risk in China has grown sharply (2021+ livestream-tipping caps) [9].</td></tr>
+<tr><td><strong>Raise</strong></td><td>Raise investment in international markets earlier. The overseas WeSing (a separate app shipped to SE Asia 2017) remained a minor player against Smule and StarMaker.</td></tr>
+<tr><td><strong>Create</strong></td><td>Create a short-form vertical-video product for "singing clips" inside WeSing before Douyin captured that share-of-attention. By 2020 Douyin/TikTok was the dominant platform for lip-sync and singing-clip viral loops — WeSing's long-form recordings felt antique by comparison.</td></tr>
+</tbody>
+</table>
+
+<h4>Specific misses</h4>
+<ul>
+  <li><strong>Changba copied, then crushed — but slowly.</strong> WeSing took 2014–2017 to definitively pass Changba. A faster, more aggressive push (free livestream gifts for early users, direct creator poaching) could have collapsed Changba in 18 months instead of 36 [<span class="tag tag-analyst">Analyst view</span>].</li>
+  <li><strong>Music-licensing cost pressure.</strong> TME's content-cost-of-revenue ratio rose substantially 2018–2023 [2]. WeSing's heavy use of the back-catalog made it a cost driver even as social-entertainment revenue plateaued.</li>
+  <li><strong>Douyin ate the singing share-of-attention.</strong> A 15-second clip of someone singing a chorus on Douyin reaches more people in an hour than a full WeSing recording reaches in a week. WeSing's response (shorter "K-clip" format) came late.</li>
+  <li><strong>Gen-Z teen drift.</strong> Younger users skew toward Douyin's lip-sync and BeReal-style ephemeral apps, not toward earnest 3-minute karaoke uploads to a graph that includes their parents. WeSing skews older as a result.</li>
+  <li><strong>Post-COVID social-app DAU drop.</strong> Like most stay-at-home-era beneficiaries, WeSing saw DAU peak in 2020–2021 and softens thereafter [<span class="tag tag-likely">Likely</span>, inferred from TME's social entertainment MAU disclosures in 2022–2024 20-Fs]. The product never re-engaged returning offline-economy users.</li>
+</ul>
+
+<h2 id="blindspots"><span class="num">07</span>Blind Spots</h2>
+
+<ul>
+  <li><strong>International markets.</strong> WeSing-overseas exists but never became the SE-Asian default; StarMaker (Mountain View-based) and Smule retained leads in India, Indonesia, MENA. <span class="tag tag-analyst">Analyst view</span> The China playbook didn't translate because there was no WeChat-equivalent distribution to plug into outside China.</li>
+  <li><strong>AI-singing / voice-cloning disruption.</strong> Generative voice models can now produce a passable cover in any singer's voice. WeSing's "you sing, AI cleans up" is one step on a spectrum that ends at "AI sings, you direct." The company has not yet publicly shipped a voice-cloning karaoke feature [<span class="tag tag-unknown">Unknown</span> as of writing].</li>
+  <li><strong>Offline-KTV partnership opportunity.</strong> Mini-KTV booths and chain KTVs would benefit from a "log in with WeSing, your song history follows you" partnership. Tencent has experimented but never made this strategic. The bridge from on-device to in-room is open ground.</li>
+  <li><strong>Older demographics underserved.</strong> 50+ users are a huge potential market in China (offline KTV's median age is 40+), but WeSing's UI density and feed-style home tab is intimidating to them. Simplified "elder mode" only shipped in 2022 following regulator pressure on all major apps [10].</li>
+</ul>
+
+<h2 id="tailwinds"><span class="num">08</span>Tailwinds</h2>
+
+<ul>
+  <li><strong>WeChat distribution.</strong> The single largest growth tailwind in Chinese internet history, and Tencent owned it. Every WeSing share into a Moments feed reached ~5x more eyeballs than the equivalent Changba share would have, because of in-app preview rendering and never-throttled-by-WeChat status [<span class="tag tag-likely">Likely</span>].</li>
+  <li><strong>Tencent Music's licensing scale.</strong> TME at IPO held exclusive rights to roughly 90% of the major-label catalog in China through agreements with Universal, Sony, Warner and YG [2]. That priced Changba out of feature parity on premium song coverage.</li>
+  <li><strong>COVID at-home boost.</strong> 2020–2022 lockdowns turned phone-karaoke into a primary social ritual. WeSing's social-entertainment MAU and ARPPU both spiked through this window [<span class="tag tag-likely">Likely</span> based on TME 2020–2021 disclosures].</li>
+  <li><strong>Smartphone audio improvements.</strong> Generation-over-generation microphone and ANC improvements in mid-tier Android phones (Xiaomi, OPPO, Vivo) made high-quality voice capture default; WeSing piggybacked on hardware progress.</li>
+</ul>
+
+<h2 id="moats"><span class="num">09</span>Moats (Helmer's 7 Powers)</h2>
+
+<table>
+<thead><tr><th>Power</th><th>WeSing's position</th><th>Strength</th></tr></thead>
+<tbody>
+<tr><td><strong>Scale economies</strong></td><td>Music licensing is largely fixed-cost per title. Spread across 200M+ MAU, WeSing's per-user licensing cost is far below any sub-scale competitor's.</td><td>High</td></tr>
+<tr><td><strong>Network effects</strong></td><td>More users → more duet partners → more potential audience for any given recording → more publishing incentive. Classic 2-sided network around song-rooms and duets.</td><td>High</td></tr>
+<tr><td><strong>Counter-positioning</strong></td><td>Not really — WeSing copied Changba's model rather than inverting it.</td><td>Low</td></tr>
+<tr><td><strong>Switching costs</strong></td><td>Modest — accumulated friend graph, recording history, VIP membership and follower count, but data is portable in principle.</td><td>Medium</td></tr>
+<tr><td><strong>Branding</strong></td><td>"全民K歌" has near-100% aided awareness among Chinese smartphone users [<span class="tag tag-likely">Likely</span>]; "全民" ("everyone") connotation is the brand promise.</td><td>Medium</td></tr>
+<tr><td><strong>Cornered resource</strong></td><td><strong>WeChat distribution + Tencent Music catalog</strong>. This is the decisive power. Neither is replicable by any competitor inside China.</td><td>Very High</td></tr>
+<tr><td><strong>Process power</strong></td><td>Tencent's standard product-iteration machine — fast A/B testing, regional rollouts — gives modest advantage.</td><td>Medium</td></tr>
+</tbody>
+</table>
+
+<p><span class="tag tag-analyst">Analyst view</span> The cornered-resource power (WeChat + catalog) is so dominant it makes the others almost decorative. The deeper question is whether WeChat distribution will <em>remain</em> a cornered resource as China's regulators continue to push interoperability — the 2021 anti-monopoly rules forced Tencent to allow Douyin and Alibaba links in WeChat for the first time [11]. If the gate opens fully, WeSing loses its widest moat.</p>
+
+<h2 id="lessons"><span class="num">10</span>Lessons for Builders</h2>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 01</div>
+  <div class="lesson-claim">Platform-distribution advantages override product-quality leads.</div>
+  When Tencent decides to ship a category, the category becomes Tencent's. Changba had a three-year head start, a better-loved founder narrative, and arguably a more focused product — and it lost decisively because WeChat could deliver users at a CAC of zero. Founders building in any vertical adjacent to a super-app should assume the super-app will ship a copy, and either (a) achieve unassailable scale first, (b) build a feature the super-app cannot replicate without cannibalizing its core, or (c) take the acquisition offer.
+</div>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 02</div>
+  <div class="lesson-claim">AI-assisted UX lowers participation barriers in performance products.</div>
+  Karaoke's funnel cliff is shame. Auto-pitch-correction is the shame-eliminator. The same principle generalizes: filters made Instagram; Auto-Tune made karaoke apps; generative AI fill is making image and video creation tools. When the median user thinks they suck at the core activity, your job is to make them not suck.
+</div>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 03</div>
+  <div class="lesson-claim">Monetize the social layer, not the content layer.</div>
+  TME makes most of its money not from music subscriptions but from virtual gifts sent in song-rooms — a deeply 2010s-Chinese-internet insight that western music apps still under-exploit. If your product has a creator and an audience, the creator-tipping rail is usually higher ARPPU than the content-paywall rail.
+</div>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 04</div>
+  <div class="lesson-claim">Async social loops compound where synchronous ones stall.</div>
+  WeSing's duet feature lets one user record their half today, a stranger fills in the other half tomorrow, and both share the result the day after. The async-ness expands the addressable graph by orders of magnitude over real-time singing-together. Most social products under-invest in async layering.
+</div>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 05</div>
+  <div class="lesson-claim">"Grow then squeeze" sequencing protects social loops.</div>
+  WeSing didn't aggressively monetize until 2017, three years after launch. By then the social loop was deeply embedded. Loops that monetize too early visibly degrade the user experience and lose the network-effect flywheel.
+</div>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 06</div>
+  <div class="lesson-claim">Catalog-licensing is a moat only at scale.</div>
+  Tencent paid up for exclusive music rights specifically because it could amortize them across QQ Music, Kugou, Kuwo and WeSing. Sub-scale competitors faced the same per-title costs against a fraction of the user base. If your business has fixed-content-cost economics, you must either reach scale fast or partner into someone else's catalog.
+</div>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 07</div>
+  <div class="lesson-claim">Watch the adjacent attention-share predator.</div>
+  WeSing's structural challenge wasn't Changba (which it defeated) but Douyin (which it cannot). The most dangerous competitor is often not the same-vertical incumbent but the adjacent-vertical app that steals the same minute of attention. Singing competes with scrolling, not just with other singing apps.
+</div>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 08</div>
+  <div class="lesson-claim">Demographics that incumbents under-serve are real markets.</div>
+  WeSing's 35–50-year-old female user is a hugely valuable cohort that western VC-funded social apps consistently miss. Strong opportunities exist in serving the user that doesn't look like the founder.
+</div>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 09</div>
+  <div class="lesson-claim">International expansion fails when the home moat is the moat.</div>
+  WeSing-overseas struggled because there is no overseas WeChat. The lesson generalizes: if your domestic dominance comes from a country-specific distribution channel, an overseas expansion needs a completely new theory of distribution — not just a translated app.
+</div>
+
+<div class="lesson">
+  <div class="lesson-num">Lesson 10</div>
+  <div class="lesson-claim">Regulatory tailwind today is regulatory headwind tomorrow.</div>
+  Tencent benefited enormously from a closed WeChat ecosystem 2014–2020 and from permissive virtual-gift rules. Both have tightened. Founders should model not just current regulatory state but the direction of regulatory drift over a 5–10-year horizon — particularly in markets where the regulator is the largest single source of competitive change.
+</div>
+
+<footer class="sources">
+<h2>Sources &amp; Notes</h2>
+<ol>
+  <li>Tencent corporate communications and historical app-store records for the 全民K歌 launch (September 2014).</li>
+  <li>Tencent Music Entertainment F-1 (filed Oct 2018) and subsequent 20-F annual reports (2019–2023), available via SEC EDGAR.</li>
+  <li>Changba (唱吧) founding and growth history; Chen Hua (陈华) profile coverage in 36Kr and TechNode (2013–2016).</li>
+  <li>QuestMobile and iResearch China app-ranking reports, 2018–2020.</li>
+  <li>China Statistical Yearbook on cultural &amp; entertainment services revenue, 2014–2016.</li>
+  <li>Changba Series C reporting via TechCrunch and 36Kr (2014).</li>
+  <li>Third-party UX teardowns of WeSing on Zhihu and Huxiu (2018–2021); App Store review aggregations.</li>
+  <li>Changba IPO and restructuring coverage, Caixin and 36Kr (2018–2020).</li>
+  <li>China Cyberspace Administration livestream-tipping rules, May 2022.</li>
+  <li>MIIT directives on app accessibility for elderly users (2021–2022).</li>
+  <li>SAMR anti-monopoly enforcement and WeChat interoperability orders, 2021.</li>
+  <li>Comparative benchmarks: Smule S-1 (filed 2017, withdrawn), StarMaker public coverage via Bigo / JOYY filings.</li>
+</ol>
+<p style="margin-top:18px; font-style:italic; color:var(--muted);">All inline tags — <span class="tag tag-likely">Likely</span>, <span class="tag tag-analyst">Analyst view</span>, <span class="tag tag-unknown">Unknown</span> — flag claims that are inferred rather than directly sourced. Word count: ~3,100.</p>
+</footer>
+
+</div>
+</body>
+</html>
