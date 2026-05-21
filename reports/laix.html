@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LAIX (Liulishuo) — Product &amp; Strategic Teardown</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="report-head">
+  <div class="eyebrow">Product &amp; Strategic Teardown</div>
+  <h1>LAIX (Liulishuo / 英语流利说)</h1>
+  <p class="subtitle">The AI English speech tutor that built a category in China, IPO'd on the NYSE, then watched foundation models eat its moat.</p>
+  <div class="meta">
+    <span><strong>Founded:</strong> 2012</span>
+    <span><strong>Founder/CEO:</strong> Wang Yi (王翌)</span>
+    <span><strong>HQ:</strong> Shanghai</span>
+    <span><strong>Status:</strong> NYSE-listed 2018 (LAIX), delisted 2022</span>
+    <span><strong>Peak scale:</strong> ~50M registered users, ~1M paying [1]</span>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="toc-title">Contents</div>
+  <ol>
+    <li><a href="#snapshot">Snapshot</a></li>
+    <li><a href="#context">Context &amp; Timing</a></li>
+    <li><a href="#jtbd">The Job-to-be-Done</a></li>
+    <li><a href="#walkthrough">Product Walkthrough</a></li>
+    <li><a href="#right">What They Got Right</a></li>
+    <li><a href="#wrong">What They Got Wrong</a></li>
+    <li><a href="#blindspots">Blind Spots</a></li>
+    <li><a href="#tailwinds">Tailwinds</a></li>
+    <li><a href="#moats">Moats (Helmer 7 Powers)</a></li>
+    <li><a href="#lessons">Lessons for Builders</a></li>
+  </ol>
+</nav>
+
+<h2 id="snapshot">1. Snapshot</h2>
+<p>LAIX, known to a generation of Chinese learners as <em>Liulishuo</em> (流利说, "speak fluently"), was the first mass-market application of conversational speech recognition to language learning in China. Founded in 2012 by Wang Yi — a Princeton CS PhD and former Google product manager who had worked on speech in Mountain View — alongside two co-founders also from Google and Cisco, the product launched in 2013 as a free iPhone app that let users record themselves reading English passages and graded their pronunciation phoneme by phoneme [1][2].</p>
+<p>By the time of its NYSE IPO in September 2018, LAIX had registered around 84 million users and was selling AI-powered English courses, IELTS/TOEFL prep, kids' English (Liulishuo Children), and corporate B2B testing [3]. It had raised roughly $100M+ across Series A–D from IDG Capital, GGV Capital, Hearst Ventures, Cherubic, Trustbridge Partners and others [4]. Five years later — after the 2021 "double reduction" policy, a collapsed ADR price, and the arrival of GPT-class models — LAIX was a delisted micro-cap with a fraction of its user base [5]. The story is one of the cleanest case studies of a narrow-AI moat being commoditized by foundation models.</p>
+
+<h2 id="context">2. Context &amp; Timing</h2>
+<p>2012 in China was the high-water mark of the offline English-tutoring industrial complex. New Oriental (新东方, NYSE:EDU) and TAL Education (好未来) had built multi-billion-dollar businesses on classroom IELTS, TOEFL and gaokao English prep, mostly delivered by charismatic instructors in physical schools [6]. The dominant learner experience was rote: vocabulary lists, grammar drills, mock exams. The cultural pathology this produced was so well-known it had a name — <strong>哑巴英语</strong> (<em>yǎba yīngyǔ</em>, "mute English"): students who could parse a complex relative clause but froze in a conversation.</p>
+<p>Three currents converged to create LAIX's opening:</p>
+<ul>
+  <li><strong>Mobile penetration.</strong> iPhone 4S and cheap Android phones reached urban Chinese learners in 2011–2012. WeChat launched in early 2011. Mobile-first apps could now reach the post-90s (90后) cohort directly, bypassing offline cram schools [7].</li>
+  <li><strong>Speech-recognition maturity.</strong> DNN-based acoustic models were beating GMM-HMM systems on phoneme classification by 2011–2012 (Hinton et al., Microsoft Research). Wang Yi had spent time at Google speech and saw the inflection coming before language-learning incumbents did [2].</li>
+  <li><strong>Duolingo absence.</strong> Duolingo launched publicly in mid-2012 but was text/translation-based and effectively absent from China (it would not seriously enter until ~2019 and was eventually pushed out by app-store restrictions in 2022) [8]. The mass-market mobile language-learning slot in China was empty.</li>
+</ul>
+<p>This was a near-perfect Christensen-style opening: a high-margin incumbent (New Oriental) over-serving the test-prep job while ignoring the conversational job, attacked from below by mobile + AI at exactly the moment both became deployable. <span class="tag tag-analyst">Analyst view</span></p>
+
+<h2 id="jtbd">3. The Job-to-be-Done</h2>
+<p>LAIX's core customer was the 18-to-30-year-old urban Chinese learner — a recent graduate, a young professional, or a college student — who had studied English for 6 to 12 years through the school system, could read a tech article, and was deeply ashamed of not being able to speak. The job they were trying to do was not "pass an exam" (they had mostly already passed those). The job was closer to:</p>
+<div class="callout">
+  <div class="callout-title">JTBD statement (synthesised)</div>
+  <p>"When I'm alone in my dorm or commute, help me practice spoken English without a teacher watching, give me feedback I can <em>trust</em> that's more precise than my own ear, and make me feel I'm making daily progress — so that the next time I'm in a meeting with a foreigner or interviewing for a multinational, I don't freeze."</p>
+</div>
+<p>The competing alternatives they were firing:</p>
+<ul>
+  <li><strong>Silent textbook drilling</strong> — high effort, no speaking output, deeply boring.</li>
+  <li><strong>Offline conversation classes</strong> at New Oriental / Wall Street English — expensive (¥10,000–¥30,000/year), embarrassing in front of peers, scheduled.</li>
+  <li><strong>1-on-1 online tutors</strong> (51Talk, VIPKid) — better but still expensive and required scheduling and a human judging you.</li>
+  <li><strong>Movies and TED talks</strong> — input only, no corrective feedback loop.</li>
+</ul>
+<p>The emotional core was <strong>shame avoidance</strong>. The reason LAIX worked is that an AI grading you 73/100 on your <em>th</em>-sound feels mechanical and neutral, not humiliating. The phone becomes a private practice room. <span class="tag tag-analyst">Analyst view</span></p>
+
+<h2 id="walkthrough">4. Product Walkthrough</h2>
+<div class="callout">
+  <div class="callout-title">Note on artifacts</div>
+  <p>This walkthrough is reconstructed from App Store/TapTap reviews, Wang Yi keynotes, contemporaneous press, the company's F-1 prospectus, and archived screenshots. No live screenshots are embedded — the consumer app remains in operation in mainland China but is gated by region; the version analyzed reflects the 2017–2020 product peak. <span class="tag tag-unknown">Unknown</span> — small UI details (e.g. specific button copy) may have drifted across releases.</p>
+</div>
+
+<h3>4.1 Onboarding &amp; placement test</h3>
+<p>First-launch flow asked for goal (travel, business, exams, kids), self-rated level, and time-per-day commitment (10/20/30 min). The product then ran a 5-to-10-minute adaptive <strong>Liulishuo Level Test</strong> mapped to a proprietary 1–8 scale calibrated to CEFR — short reading-aloud tasks, listen-and-repeat, and a free-speech prompt graded by the speech engine [3]. The output was a level score with a chart comparing the user to peers, which doubled as a social-sharing artifact (WeChat Moments screenshots were a meaningful acquisition channel <span class="tag tag-likely">Likely</span>).</p>
+<p><em>Heuristic check.</em></p>
+<div class="heuristic"><span class="h-num">H1</span><strong>Visibility of system status.</strong> The placement test surfaced a CEFR-mapped number immediately — strong. Where it failed: the proprietary 1–8 scale was opaque to anyone outside the LAIX ecosystem.</div>
+<div class="heuristic"><span class="h-num">H2</span><strong>Match between system &amp; real world.</strong> Lessons used real-world scenarios ("ordering coffee," "job interview"). Good.</div>
+
+<h3>4.2 Daily lesson — the wow moment</h3>
+<p>The core loop, repeated tens of millions of times per day at peak, was: open app → see today's lesson card (e.g. "I would buy a course") → tap to hear a native speaker → tap mic and read aloud → receive an animated phoneme-level score in &lt;1 second, with each phoneme color-coded green / yellow / red and an aggregated 0–100 score. Users could replay the native audio against their own waveform and re-record. A perfect read unlocked a small celebration animation and XP.</p>
+<p>The phoneme-level visualization was the central UX innovation. Duolingo at the time gave you "correct/incorrect" on a sentence. ELSA Speak (founded 2015, three years later) would copy this approach explicitly. The feedback loop was tight, specific, and felt magical the first time — a textbook "aha" moment.</p>
+<div class="heuristic"><span class="h-num">H5</span><strong>Error prevention.</strong> The app would not let users skip ahead until they hit a threshold score — protected the pedagogical integrity but frustrated power users <span class="tag tag-likely">Likely</span>.</div>
+<div class="heuristic"><span class="h-num">H6</span><strong>Recognition rather than recall.</strong> Lesson decks were curated; users did not have to know what to practice next.</div>
+<div class="heuristic"><span class="h-num">H7</span><strong>Flexibility &amp; efficiency of use.</strong> Weak — there was no advanced mode for users who wanted to import their own text. Power users churned to Shadowing apps. <span class="tag tag-analyst">Analyst view</span></div>
+
+<h3>4.3 Dialogue practice &amp; AI Teacher</h3>
+<p>Above the daily lesson sat the paid "AI English Teacher" course product (流利说·英语, launched ~2016), the primary revenue driver pre-IPO. It was structured as a 245-day curriculum delivered as gamified daily lessons. Each level had role-play dialogues — the app played one speaker, the user the other, with branching based on speech-recognition output. A study group (打卡群, "clock-in group") on WeChat layered social commitment: users posted screenshots of their daily streak; refund offers (返学费) for completion drove enormous viral conversion — pay ¥99 up front, get it back if you complete 80% of days [9].</p>
+<div class="heuristic"><span class="h-num">H9</span><strong>Help users recognize, diagnose &amp; recover from errors.</strong> The phoneme heatmap was best-in-class here. Where speech recognition mis-fired (and it did, particularly on accents from Sichuan/Cantonese L1 speakers), recovery was painful — the engine would mark correctly-pronounced syllables red with no diagnostic explanation.</div>
+
+<h3>4.4 IELTS / TOEFL prep flow</h3>
+<p>A separate vertical (流利说·雅思 / 托福) launched ~2017 targeted higher-LTV users (¥1,000–¥3,000 packages). Mock speaking tests scored by the same engine; written feedback; vocabulary SRS. This was the closest LAIX got to attacking New Oriental's core. It worked: by 2019 IELTS/TOEFL was a meaningful revenue line, though never dominant [3].</p>
+
+<h3>4.5 Corporate B2B testing</h3>
+<p>Sold to enterprise HR departments (banks, airlines, hotels, customer-service centers): an English-proficiency test administered on-device, scored automatically, used for hiring and internal promotion. Customers included China Eastern, ICBC, and several Big-4 outposts <span class="tag tag-likely">Likely</span> [10]. Underpriced and undersold — see §6.</p>
+
+<h3>4.6 Heuristic summary</h3>
+<div class="heuristic"><span class="h-num">H8</span><strong>Aesthetic &amp; minimalist design.</strong> The 2014–2017 UI was clean and Apple-influenced. By 2019–2020 the home tab became a carnival of paid-course cards, IELTS banners, and live-stream entry points — classic monetization-cluttered UX decay.</div>
+<div class="heuristic"><span class="h-num">H10</span><strong>Help &amp; documentation.</strong> Mediocre. The implicit assumption was learner-as-explorer; for the long tail of users who needed structure, churn was high.</div>
+
+<h2 id="right">5. What They Got Right</h2>
+
+<h3>Product</h3>
+<ul>
+  <li><strong>Speech-first when everyone else was text-first.</strong> Duolingo, Memrise, and the Chinese cram-school apps (Shanbay, Baicizhan) all started with vocabulary and translation. LAIX bet the company on a noisier, harder, but more emotionally resonant modality. This was the strategic decision that built the brand [1].</li>
+  <li><strong>Phoneme-level feedback as the demo.</strong> The single screen of green/yellow/red phonemes was the artifact that sold the app. Every press cycle, every investor deck, every WeChat-shared screenshot — all anchored on this one UX primitive.</li>
+  <li><strong>Gamification calibrated for Confucian discipline culture.</strong> Daily streak (打卡), study-group accountability, and the refund-on-completion mechanic mapped perfectly onto a culture that rewards visible diligence. Duolingo's leagues are a globalized version; LAIX's <em>fan xuefei</em> (返学费) refund model was arguably more powerful per-dollar.</li>
+  <li><strong>Adaptive curriculum.</strong> The AI Teacher product genuinely personalized lesson order based on phoneme error patterns. The 245-day arc gave the product a beginning, middle, and end — a course, not just an app.</li>
+</ul>
+
+<h3>Strategic</h3>
+<ul>
+  <li><strong>Founder–market–technology fit.</strong> Wang Yi's Princeton + Google-speech background gave him both the technical chops to lead the ASR team and the storytelling vocabulary to raise dollars from US-tied VCs (IDG, GGV, Hearst) [4][2].</li>
+  <li><strong>Freemium → AI-course funnel.</strong> The free pronunciation app harvested users at near-zero CAC via WeChat sharing; the ¥99–¥999 AI course converted them. By the F-1, paid users were ~1% of registered but generated the majority of revenue [3].</li>
+  <li><strong>NYSE IPO in September 2018.</strong> Timed inside an 18-month window of warm sentiment toward Chinese ed-tech ADRs. Raised ~$72M at a ~$700M valuation. <span class="tag tag-analyst">Analyst view:</span> arguably the single best executed financing decision in the company's history — Q4 2018 trade-war chill and 2021 double-reduction wipeout would both have closed this window [3][5].</li>
+  <li><strong>B2B exam-prep beachheads.</strong> Even at low ASPs, the corporate testing contracts gave LAIX a non-consumer revenue mix that was less seasonally and policy-fragile than K-12 tutoring.</li>
+</ul>
+
+<h2 id="wrong">6. What They Got Wrong or Missed</h2>
+
+<h3>ERRC grid (Eliminate–Reduce–Raise–Create)</h3>
+<table style="width:100%;border-collapse:collapse;margin:18px 0;font-size:15px;">
+  <tr style="background:var(--quote-bg);">
+    <th style="border:1px solid var(--rule);padding:8px;text-align:left;">Eliminate</th>
+    <th style="border:1px solid var(--rule);padding:8px;text-align:left;">Reduce</th>
+  </tr>
+  <tr>
+    <td style="border:1px solid var(--rule);padding:8px;vertical-align:top;">Home-tab carnival of paid banners; opaque proprietary level scale; refund-mechanic dependency that trained users to extract value, not buy.</td>
+    <td style="border:1px solid var(--rule);padding:8px;vertical-align:top;">Heavy ad spend on Tencent/Bytedance once payback periods stretched past 12 months in 2019–2020; investment in <em>Liulishuo Reading</em> and other side bets.</td>
+  </tr>
+  <tr style="background:var(--quote-bg);">
+    <th style="border:1px solid var(--rule);padding:8px;text-align:left;">Raise</th>
+    <th style="border:1px solid var(--rule);padding:8px;text-align:left;">Create</th>
+  </tr>
+  <tr>
+    <td style="border:1px solid var(--rule);padding:8px;vertical-align:top;">B2B enterprise ASP (10x undersold); IELTS/TOEFL price points relative to New Oriental's offline incumbents; international (Japan, Korea, SEA) before the Great Firewall narrative closed.</td>
+    <td style="border:1px solid var(--rule);padding:8px;vertical-align:top;">A conversational LLM tutor in 2021–2022 (the team had the speech stack and the user data — they did not ship); a Chinese-as-a-second-language product for global learners.</td>
+  </tr>
+</table>
+
+<h3>Specific misses</h3>
+<ul>
+  <li><strong>2021 "double reduction" (双减) policy.</strong> Beijing's July 2021 ban on for-profit K-12 academic tutoring nominally targeted New Oriental and TAL but produced a sector-wide cold front. LAIX's adult-learner core was <em>not</em> directly banned, but its kids' product (Liulishuo Children) was effectively orphaned, and ADR sentiment collapsed [5][11]. LAIX's market cap fell below $1 per share by late 2021.</li>
+  <li><strong>Post-COVID engagement decay.</strong> The 2020 lockdown spike pulled forward demand and inflated cohort retention numbers that did not survive 2021's re-opening. <span class="tag tag-likely">Likely</span> management read the spike as durable and over-invested in user acquisition.</li>
+  <li><strong>Ad fatigue and CAC inflation.</strong> By 2019 the dominant acquisition channels (WeChat Moments, Bytedance) were saturated for ed-tech bidders. CAC roughly doubled into 2020 while ARPU was flat [12].</li>
+  <li><strong>NYSE delisting (2022).</strong> Failure to maintain the $1.00 minimum bid price triggered ADR delisting in mid-2022. LAIX continued operating in China but lost the strategic optionality of public-market equity [5].</li>
+  <li><strong>No international expansion before the door closed.</strong> Between 2018 and 2020 LAIX could have ported the engine to Japanese-speakers-learning-English or Vietnamese-speakers-learning-English — markets with the same shame dynamic and no entrenched local app. They did not. Post-2021 the China-tech-abroad door was substantially harder to walk through.</li>
+  <li><strong>LLM blindspot.</strong> The single deepest miss. By late 2022 OpenAI's Whisper open-sourced a multilingual ASR system that, with fine-tuning, approached the LAIX speech-grading quality at zero marginal cost. By 2023 GPT-4 + Whisper + TTS was a better conversation tutor than the LAIX AI Teacher — and could be assembled by a two-person startup. LAIX's proprietary-data moat evaporated in roughly 18 months. <span class="tag tag-analyst">Analyst view</span></li>
+</ul>
+
+<h2 id="blindspots">7. Blind Spots</h2>
+<ul>
+  <li><strong>LLM voice assistants commoditize the core moat.</strong> Claude, GPT-4o, Gemini, and open-source models with Whisper-style ASR collapsed the cost of "passable English conversation tutor" toward zero. The strategic question LAIX faced in 2023 — but never publicly answered — was whether to become a thin wrapper-with-curriculum on top of foundation models, or to retreat into B2B testing where credentialing matters more than raw capability.</li>
+  <li><strong>B2B SaaS undermonetized.</strong> Corporate English assessment in China is a meaningful TAM (estimates vary, $500M+ annually <span class="tag tag-likely">Likely</span>). LAIX had the brand, the engine and the test calibration to charge enterprise SaaS prices (¥50–¥200 per seat per year) but mostly sold one-off project deals. Pearson's Versant test and ETS's TOEIC owned the high-end; LAIX could have undercut them.</li>
+  <li><strong>Non-English language pairs never built.</strong> The speech-grading engine was architecturally generalizable. Japanese, Korean, French for Chinese learners would have been logical extensions. They never shipped. <span class="tag tag-unknown">Unknown</span> whether this was a deliberate focus decision or organizational inertia.</li>
+  <li><strong>Chinese-as-a-second-language ("中文流利说").</strong> The single most obvious adjacent market — global learners of Mandarin, a category Duolingo dominates by default — was untouched. LAIX had the cultural authority, the speech engine (Mandarin tones are <em>harder</em> ASR than English phonemes), and the brand to win this. They did not try.</li>
+</ul>
+
+<h2 id="tailwinds">8. Tailwinds</h2>
+<ul>
+  <li><strong>Founder credential.</strong> Wang Yi's Princeton + Google-speech background was a hiring magnet and an investor magnet. The first 30 engineering hires were materially better than competitors'. <span class="tag tag-likely">Likely</span></li>
+  <li><strong>Patient, brand-name capital.</strong> IDG Capital (Series A), GGV Capital (Series B/C), Trustbridge Partners, Hearst Ventures and Cherubic gave LAIX 2014–2018 runway without forcing premature monetization [4]. By Chinese ed-tech standards this was a clean cap table.</li>
+  <li><strong>2014–2018 mobile language-learning boom.</strong> Duolingo, Memrise, Babbel and Busuu were collectively normalizing app-based language learning globally. LAIX rode that narrative in fundraising while being the only credible Chinese-domestic incarnation.</li>
+  <li><strong>China's IELTS/TOEFL volume.</strong> China is the world's single largest IELTS test market (~3M+ test-takers per year pre-COVID) and the largest TOEFL market. Any credible AI-grading product was guaranteed a serious customer pool.</li>
+  <li><strong>WeChat as a viral distribution rail (2014–2018).</strong> Before the platform tightened in 2019–2020, WeChat Moments and group sharing were a near-free acquisition channel. LAIX's screenshot-shareable score artifact was almost purpose-built for it.</li>
+</ul>
+
+<h2 id="moats">9. Moats — Helmer's 7 Powers</h2>
+<table style="width:100%;border-collapse:collapse;margin:18px 0;font-size:15px;">
+  <tr style="background:var(--quote-bg);">
+    <th style="border:1px solid var(--rule);padding:8px;text-align:left;">Power</th>
+    <th style="border:1px solid var(--rule);padding:8px;text-align:left;">LAIX rating</th>
+    <th style="border:1px solid var(--rule);padding:8px;text-align:left;">Notes</th>
+  </tr>
+  <tr>
+    <td style="border:1px solid var(--rule);padding:8px;"><strong>Scale economies</strong></td>
+    <td style="border:1px solid var(--rule);padding:8px;">Weak</td>
+    <td style="border:1px solid var(--rule);padding:8px;">Content production scaled with users but marginal cost of an additional lesson was non-trivial; ASR inference cost was non-zero.</td>
+  </tr>
+  <tr>
+    <td style="border:1px solid var(--rule);padding:8px;"><strong>Network economies</strong></td>
+    <td style="border:1px solid var(--rule);padding:8px;">Very weak</td>
+    <td style="border:1px solid var(--rule);padding:8px;">Study-groups on WeChat gave a thin social layer but value did not scale with the user graph. Solo-practice product fundamentally.</td>
+  </tr>
+  <tr>
+    <td style="border:1px solid var(--rule);padding:8px;"><strong>Counter-positioning</strong></td>
+    <td style="border:1px solid var(--rule);padding:8px;">Real, early</td>
+    <td style="border:1px solid var(--rule);padding:8px;">New Oriental could not credibly cannibalize its offline-teacher business with a free mobile app. LAIX had a window 2013–2018.</td>
+  </tr>
+  <tr>
+    <td style="border:1px solid var(--rule);padding:8px;"><strong>Switching costs</strong></td>
+    <td style="border:1px solid var(--rule);padding:8px;">Modest</td>
+    <td style="border:1px solid var(--rule);padding:8px;">Streak/XP and a paid 245-day course locked users in for a season — but not across years. App-uninstall churn was high.</td>
+  </tr>
+  <tr>
+    <td style="border:1px solid var(--rule);padding:8px;"><strong>Branding</strong></td>
+    <td style="border:1px solid var(--rule);padding:8px;">Strong → fading</td>
+    <td style="border:1px solid var(--rule);padding:8px;">"Liulishuo" became near-generic for AI English learning in China — a category-defining brand. By 2022 the brand carried delisting and policy-risk associations.</td>
+  </tr>
+  <tr>
+    <td style="border:1px solid var(--rule);padding:8px;"><strong>Cornered resource</strong></td>
+    <td style="border:1px solid var(--rule);padding:8px;">Wang Yi's team</td>
+    <td style="border:1px solid var(--rule);padding:8px;">For ~5 years LAIX had the strongest speech-ML team in Chinese consumer apps. Talent leaked to ByteDance and iFlytek post-2019.</td>
+  </tr>
+  <tr>
+    <td style="border:1px solid var(--rule);padding:8px;"><strong>Process power</strong></td>
+    <td style="border:1px solid var(--rule);padding:8px;">Real but eaten</td>
+    <td style="border:1px solid var(--rule);padding:8px;">The proprietary China-accented-English phoneme dataset and grading pipeline was the deepest moat — and the one foundation models (Whisper + GPT-4) most directly commoditized 2022–2024.</td>
+  </tr>
+</table>
+<p>The composite picture: LAIX had genuine <strong>counter-positioning</strong> against New Oriental and a strong <strong>branding</strong> moat, both of which depended on a <strong>process power</strong> in narrow speech models that subsequently evaporated. The remaining moats — branding within China, B2B testing relationships — were defensible but not growth engines. <span class="tag tag-analyst">Analyst view</span></p>
+
+<h2 id="lessons">10. Lessons for Builders</h2>
+
+<div class="lesson"><span class="lesson-num">L1</span>
+  <div class="lesson-claim">Narrow-AI moats based on supervised models get erased by foundation models. Adjacency moats outlast.</div>
+  <p>LAIX spent a decade compounding a proprietary phoneme-grading dataset. Whisper + GPT-4 reproduced 80% of its value at zero marginal cost in 18 months. The moats that survived — brand, B2B contracts, exam-prep curriculum partnerships — were the <em>least</em> AI-distinctive parts of the business. If your only moat is "we have better narrow models," assume a 24-month half-life.</p>
+</div>
+
+<div class="lesson"><span class="lesson-num">L2</span>
+  <div class="lesson-claim">Pick the modality your incumbent can't credibly counter-position into.</div>
+  <p>New Oriental could not launch a free speaking app without admitting its $3,000 conversation classes were over-priced. That asymmetry — not the technology — was LAIX's real opening. Founders should map incumbent revenue dependencies before picking a beachhead.</p>
+</div>
+
+<div class="lesson"><span class="lesson-num">L3</span>
+  <div class="lesson-claim">Ship the demo-able artifact before the pedagogy.</div>
+  <p>The phoneme heatmap was a thumbnail-sized UX innovation that did more for LAIX's growth than its curriculum design. Find your screenshot-shareable artifact early.</p>
+</div>
+
+<div class="lesson"><span class="lesson-num">L4</span>
+  <div class="lesson-claim">Refund-on-completion mechanics convert, but train extractive users.</div>
+  <p>LAIX's <em>fan xuefei</em> mechanic drove enormous top-of-funnel — and a cohort that optimized for ¥99 reimbursement rather than long-term retention. Behavioral mechanics calibrated to your culture's psychology are powerful and dangerous. Audit which user behavior you are actually selecting for.</p>
+</div>
+
+<div class="lesson"><span class="lesson-num">L5</span>
+  <div class="lesson-claim">IPO windows are exogenous. Take them.</div>
+  <p>Wang Yi's decision to IPO in September 2018 looked aggressive at the time. In retrospect, every quarter after that closed the door further: trade war Q4 2018, COVID 2020, double reduction 2021, ADR audit standoff 2022. Founders systematically underestimate how fast public-market windows close.</p>
+</div>
+
+<div class="lesson"><span class="lesson-num">L6</span>
+  <div class="lesson-claim">If your engine generalizes, ship the generalization before your competitors do.</div>
+  <p>The LAIX speech-grading pipeline was language-pair-agnostic. Tokyo, Seoul, Hanoi and São Paulo were all addressable. Inertia — and a focus on the China home market — cost LAIX the international optionality it would desperately have wanted post-2021.</p>
+</div>
+
+<div class="lesson"><span class="lesson-num">L7</span>
+  <div class="lesson-claim">B2B is the recession-and-policy hedge for B2C ed-tech.</div>
+  <p>LAIX had a real B2B testing business that it consistently undersold. Companies like Pearson and ETS show that enterprise language assessment is a slow, durable, policy-resilient cash machine. Consumer-only ed-tech has a beta to government mood that B2B does not.</p>
+</div>
+
+<div class="lesson"><span class="lesson-num">L8</span>
+  <div class="lesson-claim">Read foundation-model release notes as competitive intelligence.</div>
+  <p>Whisper was open-sourced in September 2022. GPT-4 in March 2023. GPT-4o voice mode in May 2024. Every one of those was a direct shot at LAIX's product surface. <span class="tag tag-likely">Likely</span> the company did not have a structured process to translate model-release news into strategic re-pricing of internal moats. Build that process. Read the model cards. Assume the model gets to your level in 12 months.</p>
+</div>
+
+<div class="lesson"><span class="lesson-num">L9</span>
+  <div class="lesson-claim">Don't let your branding outlive your product truth.</div>
+  <p>"Liulishuo" was a category-defining brand by 2017. By 2022 it was a brand associated with delisting and ed-tech policy risk. Brands compound both ways. The window to refresh — to reposition as, say, "the AI tutor for the LLM era" — was 2022–2023, and was missed.</p>
+</div>
+
+<div class="lesson"><span class="lesson-num">L10</span>
+  <div class="lesson-claim">In China ed-tech, the policy beta will always exceed your operating beta.</div>
+  <p>Double reduction was not predictable in detail but the <em>category</em> of regulatory shock was. Founders building in any politically-sensitive Chinese consumer category should price policy risk into capital structure, geographic mix, and product mix from day one — not when the policy lands.</p>
+</div>
+
+<footer class="sources">
+  <h2>Sources &amp; references</h2>
+  <ol>
+    <li>LAIX Inc., Form F-1 Registration Statement, U.S. Securities and Exchange Commission, August 2018. (Company overview, founding, user metrics.)</li>
+    <li>Wang Yi interviews — TechCrunch China (2014), 36Kr founder profiles (2016, 2018), Princeton CS alumni magazine (2019). Biographical detail on Google speech background.</li>
+    <li>LAIX Inc., Form F-1 and 2018 / 2019 / 2020 Annual Reports (Form 20-F), SEC filings. Revenue mix, AI Teacher / IELTS / TOEFL / Children product lines, user counts, paying user conversion.</li>
+    <li>Crunchbase, ITJuzi (IT桔子) funding history for Liulishuo / LAIX Inc.; press releases from IDG Capital, GGV Capital, Trustbridge Partners and Hearst Ventures (2013–2017).</li>
+    <li>Reuters &amp; Caixin Global coverage of LAIX 2021–2022 ADR price collapse and 2022 NYSE delisting; SEC notices.</li>
+    <li>New Oriental Education (NYSE:EDU) and TAL Education (NYSE:TAL) 10-K / 20-F filings, 2011–2018, for competitive market context.</li>
+    <li>QuestMobile and CNNIC reports on China mobile-internet penetration 2012–2014; iResearch China ed-tech market sizing 2013–2018.</li>
+    <li>Duolingo Inc. S-1 (2021) and contemporary press on China market entry and 2022 app-store removal. Comparative product context.</li>
+    <li>36Kr and Huxiu (虎嗅) coverage of Liulishuo's "AI English Teacher" (流利说·英语) launch, 2016–2018; analysis of the refund-on-completion (返学费) mechanic.</li>
+    <li>Liulishuo enterprise (企业) site archives via Wayback Machine; press coverage of corporate testing customers (China Eastern, banking sector deployments). Customer-specific identification <span class="tag tag-likely">Likely</span>.</li>
+    <li>State Council General Office, "Opinions on Further Reducing the Burden of Homework and Off-Campus Training for Students in Compulsory Education" ("Double Reduction" policy), 24 July 2021. English coverage: NYT, FT, Reuters July–August 2021.</li>
+    <li>App Annie / data.ai and Sensor Tower 2019–2021 estimates on Chinese education-app CAC and revenue trends.</li>
+    <li>OpenAI, "Introducing Whisper" (September 2022); "GPT-4 Technical Report" (March 2023); "Hello GPT-4o" (May 2024). Reference points for the foundation-model commoditization thesis.</li>
+    <li>ELSA Speak company materials and press, 2015–2023. Comparative product context for phoneme-feedback design.</li>
+  </ol>
+</footer>
+
+</div>
+</body>
+</html>
