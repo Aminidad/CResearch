@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QQ — Teardown</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="report-head">
+    <div class="eyebrow">Product &amp; Strategic Teardown</div>
+    <h1>QQ (腾讯QQ)</h1>
+    <p class="subtitle">The ICQ clone that built Tencent — and then refused to die after WeChat ate its lunch, surviving as China's Gen-Z identity layer.</p>
+    <div class="meta">
+      <span><strong>Founded:</strong> February 1999 (as OICQ)</span>
+      <span><strong>HQ:</strong> Shenzhen</span>
+      <span><strong>Parent:</strong> Tencent (HKEX: 0700)</span>
+      <span><strong>Status:</strong> Subsidiary of public Tencent</span>
+      <span><strong>Scale:</strong> ~570M peak MAU (2016); ~553M MAU (Q2 2024), declining gracefully</span>
+    </div>
+  </header>
+
+  <nav class="toc">
+    <div class="toc-title">Contents</div>
+    <ol>
+      <li><a href="#s1">Snapshot</a></li>
+      <li><a href="#s2">Context &amp; Timing</a></li>
+      <li><a href="#s3">The Job-to-be-Done</a></li>
+      <li><a href="#s4">Product Walkthrough</a></li>
+      <li><a href="#s5">What They Got Right</a></li>
+      <li><a href="#s6">What They Got Wrong or Missed</a></li>
+      <li><a href="#s7">Blind Spots</a></li>
+      <li><a href="#s8">Tailwinds, Luck &amp; Ecosystem Advantages</a></li>
+      <li><a href="#s9">Moats &amp; Defensibility</a></li>
+      <li><a href="#s10">Lessons for Builders</a></li>
+    </ol>
+  </nav>
+
+  <section id="s1">
+    <h2><span class="num">01</span>Snapshot</h2>
+    <p>QQ is the messenger that built Tencent — and the one Tencent then deliberately cannibalized. Launched in February 1999 by Pony Ma (马化腾) and four co-founders as <strong>OICQ</strong>, a near-pixel-perfect Chinese clone of Israeli ICQ, it was renamed <strong>QQ</strong> in 2000 after AOL (which had acquired ICQ) sued for trademark infringement. Across the next decade QQ became China's default desktop IM, peaking in 2014 at <a href="https://www.tencent.com/en-us/investors/financial-reports.html">832M monthly actives and ~200M concurrent online</a> — the largest IM user base ever assembled outside of state-mandated systems. Around the desktop client Tencent grew a sprawling, gloriously over-monetized portfolio: <strong>QZone</strong> (China's MySpace, 2005, peaked at ~650M MAU), <strong>QQ Games</strong>, <strong>QQ Music</strong>, <strong>QQ Mail</strong>, <strong>QQ Browser</strong>, <strong>Tencent Video</strong>, <strong>QQ International</strong>, <strong>QQ Wallet</strong>, and the virtual currency <strong>Q币 (Q-coin)</strong> that briefly threatened to become a parallel monetary system. Then in 2011 Allen Zhang's WeChat shipped, Pony Ma told the org to self-disrupt, and QQ's MAU peaked around 2016 at ~570M and began a managed decline. The remarkable thing — and the reason this teardown exists — is that QQ <em>did not die</em>. As of 2024 it still runs <a href="https://www.tencent.com/en-us/articles/2201623.html">around 553M MAU</a>, heavily skewed to under-25 students, gamers, and anime/二次元 subcultures. The story of QQ is therefore two stories: how an ICQ clone built the world's biggest internet company, and how an obsolete chat client refused to be obsolete by becoming the identity layer of Chinese youth.</p>
+  </section>
+
+  <section id="s2">
+    <h2><span class="num">02</span>Context &amp; Timing</h2>
+    <p>Pony Ma founded Tencent in November 1998 in Shenzhen with four classmates (Zhang Zhidong, Xu Chenye, Chen Yidan, Zeng Liqing) and ~RMB 500,000 (~US$60K) of personal savings. The original business plan was paging-system software for telcos; OICQ was a side project Ma wrote because he had used ICQ and saw that no Chinese-language equivalent existed. The product shipped 11 February 1999. Within nine months it had ~1M registered users; by the end of 2000 it had ~50M. <a href="https://en.wikipedia.org/wiki/Tencent_QQ">By 2003 it crossed 100M registered accounts</a>.</p>
+    <p>Three timing accidents made this possible. First, <strong>China was not a PC-per-person market</strong>; it was an internet-cafe (网吧) market. Users did not own the machine they used. ICQ's design — which stored the contact list locally on the client — was unusable in this environment. OICQ's first decisive product decision, made by Zhang Zhidong, was to <strong>store the contact list server-side</strong>, so a user could log in from any machine and pick up their conversations. This single architectural choice, copied from no one, was the wedge that beat every other IM in China. Second, dial-up bandwidth was scarce and expensive; OICQ's client was deliberately tiny (~220KB initial download) and the protocol was optimized for low-bandwidth. Third, China's regulators classified IM as a value-added telecom service that required local licensing — eliminating most foreign competitors. ICQ, MSN Messenger, and Yahoo! Messenger were all available in China through the early 2000s but none had the offline-machine, low-bandwidth, China-licensed combination that OICQ shipped on day one.</p>
+    <p>The 2000 lawsuit is itself an instructive moment. <a href="https://en.wikipedia.org/wiki/Tencent_QQ">AOL acquired ICQ in 1998 and sued Tencent for trademark infringement on the OICQ name in 2000</a>; Tencent settled by giving up the name and renaming the product QQ. The pinguin mascot (a Chinese-stylized penguin in a red scarf) was introduced around the same time and rapidly became one of the most recognizable consumer brand icons in China. <span class="tag tag-likely">Likely</span> Tencent benefited from being sued — the rebrand to QQ severed any remaining "knockoff" association and produced a brand that did not exist anywhere else in the world.</p>
+    <p>The other timing pivot that mattered: <strong>QQ nearly died in 2001</strong>. Operating costs (servers, bandwidth) outran revenue; Pony Ma reportedly tried to sell the company for ~US$1M and was turned down by multiple buyers. South African media group <strong>Naspers</strong> bought 46.5% of Tencent in 2001 for US$32M — the most lucrative venture investment in history (now worth hundreds of billions). The cash from Naspers carried QQ to the 2002–2003 monetization moment: <strong>QQ Show</strong> (avatar customization), <strong>QQ membership / VIP</strong>, <strong>QQ levels</strong> (suns, moons, stars based on hours online), and the virtual currency <strong>Q币</strong>. Tencent had stumbled into the freemium gaming-of-IM model — a decade before the West would converge on the same playbook.</p>
+  </section>
+
+  <section id="s3">
+    <h2><span class="num">03</span>The Job-to-be-Done</h2>
+    <p>QQ's JTBD has shifted dramatically across three eras, and reading it as a single job ("messaging") badly underdescribes the product.</p>
+    <ul>
+      <li><strong>Identity-on-any-machine (1999–2007).</strong> "Let me talk to my friends from whichever internet cafe or borrowed computer I'm using, without losing my contact list or history." This is the foundational job and the wedge that beat ICQ in China. The QQ number (8–10 digit numeric ID, e.g. "10001") became the user's <em>portable internet identity</em> at a moment when email addresses were rare in China and phone numbers were tied to a SIM.</li>
+      <li><strong>Self-expression through avatar and rank (2003–2012).</strong> "Let me curate a digital identity my classmates can see — outfits on my QQ Show avatar, a customized QZone with skins and BGM, a high level (suns/moons/stars) that signals how long I've been online." For a Chinese teenager in 2005, your QQ number, QZone, and QQ Show avatar were closer to your "real" identity than your school ID. This is what Tencent monetized through Q币 and VIP tiers, and it is what no Western IM (MSN, AIM, Yahoo!) ever cracked.</li>
+      <li><strong>The anonymous teen social graph (2012–present).</strong> "Let me have a social space my parents are not in." After WeChat (2011) became the universal Chinese adult/family/work messenger, QQ inherited a job WeChat could not perform: <em>being the messenger your mother is not on</em>. <a href="https://pandaily.com/why-do-chinese-teenagers-still-use-qq-and-not-wechat/">Chinese teens routinely report that WeChat is "for adults" and QQ is for friends, classmates, fandom groups, and games</a>. The QQ number can be searched and added by strangers in a way WeChat IDs cannot; QQ groups can have up to 3,000 members (vs WeChat's 500); QQ allows file transfers and group file libraries WeChat throttles. <span class="tag tag-analyst">Analyst view</span> WeChat's family-graph success is the reason QQ has a teen-graph job at all.</li>
+      <li><strong>School and fandom group infrastructure (2012–present).</strong> "Let me coordinate my class, my anime fan-club, my gaming guild, my fanfic translation team." QQ Groups are the canonical Chinese student-life primitive — class group, dorm group, club group, family-of-the-class group, exam-prep group. <a href="https://daoinsights.com/news/wechat-vs-qq-why-do-chinese-people-use-both/">Universities still administratively rely on QQ groups for course communication</a> because of the larger member caps, file-sharing, and admin tooling.</li>
+      <li><strong>Gateway to the Tencent portfolio (1999–present).</strong> "Let my single QQ number log me into QQ Music, QQ Games, Honor of Kings, Tencent Video, QZone, TIM, and ~200 other Tencent properties." Before WeChat OAuth, QQ Connect was the universal Chinese consumer SSO — and it remains the secondary SSO for everything Tencent.</li>
+    </ul>
+    <p><span class="tag tag-analyst">Analyst view</span> The most underrated of these jobs is the <em>second</em>: self-expression through avatar and rank. QQ figured out, somewhere around 2003, that the actual product was not messaging — it was <strong>a status game with a chat client attached</strong>. This is the same insight Discord, Roblox, and (later) BeReal would re-discover. Tencent monetized it ten years earlier and at scale.</p>
+  </section>
+
+  <section id="s4">
+    <h2><span class="num">04</span>Product Walkthrough</h2>
+    <div class="callout"><strong>Limitation:</strong> live screenshots are not available for this teardown. Descriptions below are reconstructed from the QQ mobile and PC clients' published UX (8.x–9.x), <a href="https://en.wikipedia.org/wiki/Tencent_QQ">Wikipedia's QQ history</a>, <a href="https://a16z.com/when-one-app-rules-them-all-the-case-of-wechat-and-mobile-in-china/">Connie Chan's a16z writeups on Tencent</a>, Pandaily and 36Kr articles, and the author's prior familiarity with the product. Pixel-level claims should be treated as approximate; behaviours have changed across major versions.</div>
+
+    <h3>Onboarding and the QQ number</h3>
+    <p>The defining onboarding step is <em>being assigned a QQ number</em>. Historically, QQ numbers were sequential — low numbers (Pony Ma is reputedly 10001) are objects of cultural reverence and trade for tens of thousands of RMB on grey-market exchanges. New users today get 10-digit numbers automatically; "靓号" (vanity numbers — repeating digits, sequences) are a paid VIP perk. The QQ number is the canonical identifier; nicknames and phone numbers are secondary. <span class="tag tag-analyst">Analyst view</span> This is a meaningful identity primitive that WeChat (with its random opaque IDs) deliberately threw away — and it is part of why QQ retains teen affect: your QQ number is <em>yours</em> and can be public-facing without compromising your real name.</p>
+
+    <h3>The contact list and groups</h3>
+    <p>The main client shows a tree of contact groups (default: 我的好友 / 家人 / 同学 / 同事 etc.) with online-status indicators (the iconic green/blue/grey penguin states) — a feature WeChat famously omits. <strong>Online presence</strong> is itself a load-bearing feature for the teen demographic: knowing whether your friends are online <em>right now</em> is materially different from WeChat's always-on async semantics. QQ Groups (群) are listed in a parallel tab; users may belong to hundreds. Groups support up to 3,000 members (vs WeChat's 500), have explicit admins/owners, member roles, group files, group announcements, and group-level Q&amp;A access controls.</p>
+
+    <h3>QZone (QQ空间)</h3>
+    <p>QZone, launched in 2005, is a personal homepage / blog / photo album / status-feed hybrid — the Chinese MySpace. Users could customize CSS skins, background music (BGM that auto-played on visit), animated cursors, and pet/garden mini-games. At peak (~2012) QZone had <a href="https://www.tencent.com/en-us/investors/financial-reports.html">~650M MAU</a>, larger than any Western social network at the time other than Facebook. Today QZone still has hundreds of millions of MAU but is functionally a quieter feed used mostly by under-25s and a long tail of older users who never migrated to Moments. The "动态" (Moments-equivalent) feed in modern QQ is its descendant.</p>
+
+    <h3>QQ Show, levels, VIP tiers, Q币</h3>
+    <p>The monetization layer is the product's most ingenious surface. <strong>QQ Show</strong> (2003) lets users dress up an avatar with purchasable clothing, hair, accessories — much of which expires after 7/30 days, forcing repeat purchase. <strong>QQ levels</strong> reward time online: 5 hours online = 1 star; 4 stars = 1 moon; 4 moons = 1 sun. Reaching a sun took years of dedicated logging in. <strong>VIP tiers</strong> (普通会员, 超级会员, SVIP, 大王卡, 黄钻 for QZone, 红钻 for QQ Show, 绿钻 for QQ Music, 蓝钻 for QQ Games, etc.) stack a baroque payment matrix where each colored "diamond" unlocks a different vertical. <strong>Q币</strong> is the virtual currency that buys all of the above — earned by paying, by inviting friends, by mobile-recharge bundles. At its peak Q币 was so widely transacted that <a href="https://www.economist.com/finance-and-economics/2007/02/01/in-search-of-q">the People's Bank of China publicly worried about it as a shadow currency</a> and the State Administration issued rules restricting its use for non-Tencent goods.</p>
+
+    <h3>Group voice/video, file transfer, screen share</h3>
+    <p>QQ on PC has historically supported features the WeChat mobile app deliberately omits: <strong>large file transfer (multi-GB)</strong>, <strong>screen sharing in voice calls</strong>, <strong>persistent group file libraries</strong> with version history, and <strong>remote desktop assist</strong>. This is one of the reasons QQ never died — Chinese students collaborating on group projects, gaming clans coordinating raids, and small businesses sharing design files <em>still</em> default to QQ because WeChat throttles or omits the equivalents.</p>
+
+    <h3>Mobile QQ and TIM</h3>
+    <p>Mobile QQ exists as a feature-rich app with stickers, channels, mini-games, short video, NOW Live, and a heavy teen aesthetic (animated themes, custom fonts, status decorations). <strong>TIM</strong> is the spin-off launched in 2016 as "QQ for office use" — a cleaner, ad-free, productivity-focused QQ client aimed at the professional user who would otherwise have been embarrassed by QQ's teen affect. TIM has had a modest user base; it is less a hit product and more an organizational answer to "how do we keep professional users on the QQ identity without forcing them through teen UI."</p>
+
+    <h3>Nielsen's 10 usability heuristics — verdicts</h3>
+    <ol>
+      <li><strong>Visibility of system status:</strong> Strong. Online/away/busy/invisible presence indicators are first-class; message-sent/delivered states are explicit. <em>Verdict: pass.</em></li>
+      <li><strong>Match between system and real world:</strong> Strong, with cultural specificity (suns/moons/stars metaphor, 红钻/黄钻/蓝钻 tier colors, penguin mascot, red scarf). <em>Verdict: pass.</em></li>
+      <li><strong>User control and freedom:</strong> Strong for power users — granular privacy settings, friend categorization, mute/block/invisible-to-individual. <em>Verdict: pass.</em></li>
+      <li><strong>Consistency and standards:</strong> Internally consistent within QQ; externally divergent from iOS/Android conventions. Years of feature accretion produce some menu sprawl. <em>Verdict: partial.</em></li>
+      <li><strong>Error prevention:</strong> Adequate. Payment / Q币 purchase has explicit confirmation; account-recovery flows are robust. <em>Verdict: pass.</em></li>
+      <li><strong>Recognition rather than recall:</strong> Strong — icon-heavy UI, persistent contact tree, level/badge surfaces visible on every chat. <em>Verdict: pass.</em></li>
+      <li><strong>Flexibility and efficiency of use:</strong> Excellent. Keyboard shortcuts (PC), grouped contacts, custom statuses, scriptable bots in groups. Power-user heaven. <em>Verdict: pass.</em></li>
+      <li><strong>Aesthetic and minimalist design:</strong> <strong>Deliberately fail.</strong> QQ is maximalist — animated avatars, BGM, themes, sparkles, multiple ad surfaces in the PC client. This is the design, not a bug; teens demand decoration. <em>Verdict: intentional fail.</em></li>
+      <li><strong>Help users recognize, diagnose, recover from errors:</strong> Adequate. Tencent customer service for QQ-number recovery is functional; appeals process exists. <em>Verdict: pass.</em></li>
+      <li><strong>Help and documentation:</strong> Extensive — QQ has had in-product help for two decades, plus a sprawling help.qq.com knowledge base. <em>Verdict: pass.</em></li>
+    </ol>
+    <p><span class="tag tag-analyst">Analyst view</span> The Nielsen scorecard makes plain the WeChat-vs-QQ tension: WeChat violates "recognition rather than recall" on purpose; QQ violates "aesthetic and minimalist design" on purpose. Both apps belong to Tencent; both are right for their audience. QQ's maximalism is the feature, not the bug — it is what teens fired plain WeChat to hire.</p>
+  </section>
+
+  <section id="s5">
+    <h2><span class="num">05</span>What They Got Right</h2>
+
+    <h3>Product execution</h3>
+    <ul>
+      <li><strong>Server-side contact list (1999).</strong> The single best architectural decision in Tencent's history. By storing the buddy list server-side rather than client-side, OICQ became usable in internet cafes where users did not own the machine — and that was the entire Chinese market in 1999. Every other IM (ICQ, MSN, AIM) failed in China partly because of this single mismatch. The choice cost a few hundred dollars in extra server capacity per thousand users and was worth several hundred billion dollars in eventual enterprise value.</li>
+      <li><strong>QQ number as portable identity.</strong> Assigning a numeric, memorable, transferable ID — independent of email or phone — turned QQ into a primitive Chinese consumers could write on a business card, share verbally, or trade. Vanity numbers became a status item; low numbers became collectibles. This is the design pattern Discord later rediscovered with usernames-as-tags.</li>
+      <li><strong>Avatar + level + VIP-tier gamification (2003–2007).</strong> QQ Show, QQ levels (suns/moons/stars), and Q币 anticipated the entire freemium and gacha economy by a decade. The genius was wrapping the messenger in a status game — users were not paying to message faster; they were paying to be seen. <span class="tag tag-analyst">Analyst view</span> Tencent learned to monetize self-expression in 2003 and has applied that muscle to every product since.</li>
+      <li><strong>QZone as the social-network step-out (2005).</strong> Building China's MySpace <em>inside</em> the IM ecosystem — bound to the QQ number, integrated with QQ Show — meant Tencent owned the social graph before Facebook reached China and before the Firewall would have blocked it. QZone peaked at ~650M MAU in the early 2010s, by some measures larger than Facebook at the same dates outside the US.</li>
+      <li><strong>Maintaining the feature set WeChat refuses to ship.</strong> Large file transfer, 3,000-member groups, screen share, BGM-customized profiles, online presence indicators, group file libraries — QQ kept all of these even after WeChat became Tencent's anointed messenger. The strategic discipline of <em>not</em> simplifying QQ to match WeChat is what preserved its teen and student utility.</li>
+    </ul>
+
+    <h3>Strategic execution</h3>
+    <ul>
+      <li><strong>Surviving the OICQ → QQ rebrand (2000).</strong> Most startups sued by AOL in 2000 would have died. Tencent took the lawsuit, renamed cleanly, introduced the penguin mascot, and came out of the litigation with a stronger brand and no IP overhang. The rebrand timing — early, before mass adoption — is what made it survivable.</li>
+      <li><strong>Selling 46.5% to Naspers in 2001 for US$32M.</strong> Looks insane in hindsight but was the right move at the time: Tencent was burning cash, no Chinese investor would touch IM, and the alternative was death. The cash carried QQ to the QQ Show / Q币 monetization moment in 2003, after which Tencent was permanently profitable. <span class="tag tag-likely">Likely</span> without Naspers, QQ shuts down in 2002.</li>
+      <li><strong>The Q币 virtual-currency stack.</strong> Tencent built a closed-loop virtual currency that could be earned, gifted, recharged via mobile, and spent across the entire QQ portfolio. At peak, Q币 was so widely transacted that regulators publicly worried about it. Strategically: it gave Tencent a payments rail a decade before WeChat Pay, and it normalized digital payments for a generation of Chinese consumers who later trivially adopted WeChat Pay and Alipay.</li>
+      <li><strong>The portfolio gambit: QQ as parent of TIM, QQ Music, QQ Games, QQ Browser, QQ Mail, Tencent Video.</strong> Each was launched off the QQ identity layer with QQ Connect SSO and Q币 monetization. The cross-promo machine was ruthless: a QQ login pop-up could install a new Tencent property in two clicks. Tencent did to Chinese consumer software in 2005–2012 what Microsoft did to Windows in 1995–2000. <span class="tag tag-analyst">Analyst view</span> Most of these properties (QQ Music, Tencent Video, JOOX, Honor of Kings) would have been impossible to bootstrap without QQ's distribution muscle.</li>
+      <li><strong>Authorizing WeChat to kill QQ (2010–2011).</strong> Pony Ma's decision to let three internal teams race to build a mobile QQ successor — and to ship Allen Zhang's Weixin even though it would cannibalize QQ's mobile future — is one of the cleanest examples of incumbent self-disruption in tech history. The cash cow was still calving; Ma shot it anyway. <span class="tag tag-likely">Likely</span> if QQ had been protected for one more revenue cycle, ByteDance or a clean-sheet competitor would have eaten the entire mobile messenger market.</li>
+      <li><strong>Refusing to euthanize QQ after WeChat won.</strong> The opposite discipline of the previous bullet: once WeChat had won the family/work graph, Tencent did <em>not</em> sunset QQ. They kept investing in it for teens, gamers, and students. Today ~553M MAU and a thriving ARPU on virtual goods, VIP tiers, and games is the result. The lesson is that "cannibalize early" and "do not euthanize the legacy" are both correct — the legacy serves a different job.</li>
+    </ul>
+  </section>
+
+  <section id="s6">
+    <h2><span class="num">06</span>What They Got Wrong or Missed</h2>
+    <ul>
+      <li><strong>OICQ was a literal clone.</strong> The initial product copied ICQ to a degree that triggered the AOL lawsuit. The brand cost would have been worse had Tencent not become so dominant so quickly; in 2000 the lawsuit was an existential threat. <span class="tag tag-analyst">Analyst view</span> The "Tencent is a copycat" reputation followed Pony Ma personally until ~2010 and only fully dissipated after WeChat's originality became undeniable.</li>
+      <li><strong>The 3Q war (2010).</strong> In late 2010 Tencent and Qihoo 360 engaged in a public feud where QQ refused to run on the same machine as 360's security suite, forcing users to choose. Hundreds of millions of users were caught in the middle. Tencent won the legal fight but lost enormous brand goodwill, and the post-mortem within Tencent ("打开" diary, Pony Ma's "let it all go" pivot) explicitly triggered the cultural shift toward openness that enabled WeChat and the platform era. <span class="tag tag-likely">Likely</span> without the 3Q-war humiliation Tencent would not have moved toward platform openness as fast.</li>
+      <li><strong>Mobile QQ shipped slowly.</strong> Tencent had several mobile QQ efforts (Mobile QQ, QQ HD, Qq2010 etc.) but none nailed the mobile-native messenger experience. Internal political fragmentation across BUs meant the mobile QQ teams in Shenzhen lost the race to the Guangzhou WXG team. <span class="tag tag-likely">Likely</span> a faster, less fragmented mobile-QQ strategy would have meant WeChat was never needed — but also that QQ would have been killed by an external competitor later.</li>
+      <li><strong>Failed internationalization.</strong> QQ International (2008) and various overseas pushes never moved the needle. QQ is essentially a diaspora-only product outside China. The brand affect, the maximalist UI, and the Chinese-language ecosystem did not translate. <span class="tag tag-analyst">Analyst view</span> Tencent abandoned international QQ in favor of equity investments (Riot, Epic, Supercell, Sea) — financially correct but a strategic forfeit.</li>
+      <li><strong>QZone never became a creator economy.</strong> Despite ~650M peak MAU, QZone never produced the influencer / creator class that Weibo, Douyin, and Xiaohongshu later monetized. Its closed friend-graph and BGM-decoration affect kept it personal-expression-oriented rather than broadcast-oriented. <span class="tag tag-likely">Likely</span> Tencent left billions of dollars of creator-economy GMV on the table by not pivoting QZone toward public broadcast in 2010–2012.</li>
+      <li><strong>Q币 regulatory headwinds.</strong> The People's Bank of China and other regulators forced Tencent to restrict Q币 redeemability, kill peer-to-peer Q币 transfer for non-Tencent goods, and add KYC. The shadow-currency moment was killed before it could become anything more.</li>
+    </ul>
+
+    <h3>Blue Ocean ERRC grid (vs ICQ/MSN in 1999, vs WeChat as the dominant adult messenger in 2014)</h3>
+    <table>
+      <thead><tr><th>Action</th><th>What QQ did</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Eliminate</strong></td><td>Local-machine contact-list storage (server-side instead); large client footprint (sub-MB downloads); language/locale-mismatch (Chinese-first from day one); email-as-identity (replaced by QQ number).</td></tr>
+        <tr><td><strong>Reduce</strong></td><td>Bandwidth per session (low-bandwidth protocol); cost of switching machines (zero — log in anywhere); cost of expressing identity (low — Q币 micro-purchases instead of a single subscription).</td></tr>
+        <tr><td><strong>Raise</strong></td><td>Avatar customization depth (QQ Show, themes, BGM); group-size ceilings (3,000 members vs WeChat's 500); presence-status granularity (online/away/busy/invisible vs WeChat's none); file-transfer ceilings (multi-GB vs WeChat's throttling); persistent online-time gamification (levels).</td></tr>
+        <tr><td><strong>Create</strong></td><td>Numeric portable identity (QQ number); Q币 virtual currency; QQ Show paid avatar economy; QZone as IM-bound social network; QQ-level suns/moons/stars rank system; cross-Tencent SSO via QQ Connect; the entire freemium-IM playbook.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="s7">
+    <h2><span class="num">07</span>Blind Spots</h2>
+    <ul>
+      <li><span class="tag tag-analyst">Analyst view</span> <strong>Tencent treats QQ as a maintenance product, not a strategy.</strong> Tencent's investor communications and earnings calls increasingly describe WeChat in detail and QQ as a single MAU number. The implicit posture is "harvest QQ until it fades." This may be correct financially but ignores that QQ is the only Tencent property with strong under-18 affect — and the only one that could organically become an AI-native, agent-driven, gaming-adjacent identity layer for the next generation.</li>
+      <li><span class="tag tag-analyst">Analyst view</span> <strong>QQ has the right shape for AI companions and Tencent hasn't shipped it.</strong> QQ's teen demographic, group culture, and avatar/customization muscle is structurally the right product to host AI companions and AI-generated identities. Character.ai, Talkie, MiniMax's Glow, and ByteDance's Doubao are all swarming this market. <span class="tag tag-likely">Likely</span> Tencent's AI bets are going into WeChat-adjacent Yuanbao (元宝) and into Honor of Kings, not into QQ — and that is a missed opportunity.</li>
+      <li><span class="tag tag-analyst">Analyst view</span> <strong>The 二次元 (anime/2D-culture) lock-in is underleveraged.</strong> QQ is the default messenger of Chinese anime, fanfic, manga, and otaku subculture. Tencent has invested heavily in Bilibili, Tencent Video, and animation production — but the connection back to QQ-as-fandom-platform is loose. There is a richer fandom-platform play sitting unbuilt.</li>
+      <li><span class="tag tag-analyst">Analyst view</span> <strong>QQ's brand affect ages teens out by ~22.</strong> The teen graph that made QQ sticky also makes it embarrassing to keep using once those teens enter the workforce. TIM was a half-answer; nothing yet has stopped the migration to WeChat at adulthood. <span class="tag tag-likely">Likely</span> the long-run MAU floor is the under-25 base plus a residual gamer/student long tail, around 300–400M.</li>
+      <li><span class="tag tag-analyst">Analyst view</span> <strong>Identity portability across QQ and WeChat is structurally absent.</strong> A user with both a QQ and WeChat account is treated as two separate users by Tencent's infrastructure. The cross-pollination of identity, friend graph, and Q币-vs-WeChat-Pay wallet that <em>could</em> exist does not. <span class="tag tag-likely">Likely</span> internal politics between Shenzhen (QQ) and Guangzhou (WXG) BUs prevents this — the same autonomy that made WeChat possible now blocks portfolio synergy.</li>
+    </ul>
+  </section>
+
+  <section id="s8">
+    <h2><span class="num">08</span>Tailwinds, Luck &amp; Ecosystem Advantages</h2>
+    <ul>
+      <li><strong>China's internet-cafe market structure (1999–2007).</strong> The single luckiest fit. Server-side contact lists were necessary because users did not own machines. ICQ's client-side design would have crushed it in any market where users had personal PCs. QQ rode the cafe wave for almost a decade.</li>
+      <li><strong>Naspers' US$32M check (2001).</strong> Sheer survival luck. No Chinese VC would touch IM in 2001. Naspers had no obvious China expertise; the deal was driven by Charles Searle and Mark Sorour reading the demographics. Without it, QQ dies before it can monetize.</li>
+      <li><strong>Foreign messengers blocked or self-exiting.</strong> MSN Messenger lost Chinese market share through poor localization and was eventually retired in 2014; AIM and ICQ never re-entered after the lawsuit settlement; Yahoo! Messenger lost interest. The competitive set self-cleared.</li>
+      <li><strong>The PC-to-smartphone transition created a fresh need.</strong> Even though the transition almost killed QQ, it also forced Tencent to build WeChat — which then preserved QQ by absorbing the adult/work graph and leaving QQ to specialize in teens. Without WeChat, QQ would have had to be both, and would have lost both.</li>
+      <li><strong>Chinese gaming and the integration with Honor of Kings, PUBG Mobile, and CrossFire.</strong> Tencent's dominance of Chinese gaming gives QQ a permanent organic re-entry point: every Tencent game uses QQ identity for guilds, friend invites, and voice chat. Honor of Kings alone has ~100M DAU and routes much of its social layer through QQ groups. <span class="tag tag-likely">Likely</span> the gaming integration is the single most important reason QQ retains under-25 MAU.</li>
+      <li><strong>Schools never standardized on WeChat for student groups.</strong> Because of WeChat's group-size cap (500), university and high-school classes (often 40–200 students per class, 1,000+ per cohort, with overlapping clubs) continued defaulting to QQ groups. This is an ecosystem accident QQ inherits forever.</li>
+    </ul>
+  </section>
+
+  <section id="s9">
+    <h2><span class="num">09</span>Moats &amp; Defensibility</h2>
+    <p>Applying Hamilton Helmer's <em>7 Powers</em>:</p>
+    <table>
+      <thead><tr><th>Power</th><th>Applies?</th><th>How</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Scale Economies</strong></td><td>Yes — moderate</td><td>Server, CDN, and content-moderation infra is amortized across QQ + WeChat + the entire Tencent portfolio. Marginal cost per QQ MAU is near-zero because the infra is shared with WeChat.</td></tr>
+        <tr><td><strong>Network Economies</strong></td><td>Yes — strong within teen / student / gamer cohort</td><td>The QQ social graph among Chinese under-25s is the most complete in the world. Within a Chinese high school or undergraduate cohort, leaving QQ means leaving your class group, your dorm group, and your fandom groups. The network effect inside the cohort is total, even though it is weak across cohorts.</td></tr>
+        <tr><td><strong>Counter-Positioning</strong></td><td>Yes — accidental but strong</td><td>QQ is counter-positioned against WeChat: maximalist where WeChat is minimalist, public-discoverable where WeChat is private, decorated where WeChat is plain, teen where WeChat is adult. WeChat structurally cannot copy QQ without breaking its own job. This is the rarest form of counter-positioning — within a single corporate parent.</td></tr>
+        <tr><td><strong>Switching Costs</strong></td><td>Yes — overwhelming for under-25s</td><td>Switching costs are the childhood social graph itself. A 17-year-old leaving QQ loses their class group, fandom communities, gaming guild, QZone history, QQ Show collection, accumulated Q币, and VIP-tier privileges (suns/moons/stars). <span class="tag tag-analyst">Analyst view</span> The QQ-level gamification is itself a switching-cost moat — you cannot port "I have 3 suns" to another product.</td></tr>
+        <tr><td><strong>Branding</strong></td><td>Strong domestically, nonexistent internationally</td><td>The QQ penguin is one of the most recognizable consumer brand icons in China. International brand value is essentially zero.</td></tr>
+        <tr><td><strong>Cornered Resource</strong></td><td>Yes — Tencent portfolio cross-promo</td><td>QQ enjoys exclusive SSO integration with the entire Tencent portfolio: Honor of Kings, PUBG Mobile, QQ Music, Tencent Video, QZone, JOOX, CrossFire, and dozens more. No competitor — domestic or international — can replicate this cross-promo machine. <span class="tag tag-analyst">Analyst view</span> Tencent's gaming dominance is the single biggest cornered-resource feeding QQ's continued teen relevance.</td></tr>
+        <tr><td><strong>Process Power</strong></td><td>Moderate</td><td>25 years of running freemium IM at scale; the institutional muscle for VIP-tier design, virtual goods rotation, and seasonal content release is hard to replicate. Less culturally singular than WeChat's restraint discipline.</td></tr>
+      </tbody>
+    </table>
+    <p><span class="tag tag-analyst">Analyst view</span> The interesting moat is <strong>switching costs + cornered resource together</strong>: childhood social graph + Tencent's gaming/content portfolio cross-promo. A teen has both their friends and their games on QQ; leaving means losing both. The network effects are confined to the under-25 cohort (which is why MAU is declining as cohorts age) but within that cohort the moat is essentially total. The long-run question is whether Tencent can refresh the cohort — i.e., keep recruiting new 13-year-olds onto QQ — faster than older cohorts age out. The current run-rate suggests yes for the foreseeable future, but it is a renewable resource, not a permanent one.</p>
+  </section>
+
+  <section id="s10">
+    <h2><span class="num">10</span>Lessons for Builders</h2>
+
+    <div class="lesson">
+      <div class="lesson-num">Lesson 01</div>
+      <div class="lesson-claim">A single architectural decision can be worth a hundred-billion-dollar company.</div>
+      <p>Server-side contact lists turned OICQ from a clone into a category-defining product, because they matched China's internet-cafe reality. Most architecture decisions are reversible; a few are existential. Builders should ask, before locking in any data model: <em>what does the user's physical context look like, and does my architecture survive it?</em></p>
+    </div>
+
+    <div class="lesson">
+      <div class="lesson-num">Lesson 02</div>
+      <div class="lesson-claim">Clone if you must — but rebrand fast.</div>
+      <p>OICQ was a literal ICQ clone and the AOL lawsuit forced a rename. Tencent took the rebrand cleanly, introduced the penguin, and within two years had a brand that did not exist anywhere else. The lesson is not "clone shamelessly" — it is "if you started as a clone, the cleanest move is to be sued early enough that you can rebrand before mass adoption."</p>
+    </div>
+
+    <div class="lesson">
+      <div class="lesson-num">Lesson 03</div>
+      <div class="lesson-claim">Messengers are status games with a chat client attached.</div>
+      <p>QQ figured out in 2003 that users were not paying to message — they were paying to be seen. Avatars (QQ Show), levels (suns/moons/stars), VIP tiers (colored diamonds), and a virtual currency (Q币) wrapped the messenger in a self-expression economy. Discord, Roblox, and BeReal would rediscover the same insight years later. If your product has identity, ask what status game lives on top of it.</p>
+    </div>
+
+    <div class="lesson">
+      <div class="lesson-num">Lesson 04</div>
+      <div class="lesson-claim">Sell when you must, even if the price looks insane in hindsight.</div>
+      <p>Naspers bought 46.5% of Tencent for US$32M in 2001 — a stake now worth hundreds of billions. Pony Ma sold because the alternative was bankruptcy. The lesson is not "always sell" but "if survival requires it, take the deal — equity that no longer exists is worth zero." Founders' hindsight bias around dilution kills more companies than it saves.</p>
+    </div>
+
+    <div class="lesson">
+      <div class="lesson-num">Lesson 05</div>
+      <div class="lesson-claim">Cannibalize the cash cow before someone else does — but do not euthanize it after.</div>
+      <p>Tencent's two-step discipline: in 2011, authorize WeChat to kill QQ's mobile future; from 2016, refuse to sunset QQ even after WeChat won. Both moves are correct. The cash cow needs to be self-disrupted before the market disrupts it; but once a successor exists, the legacy can specialize in a different job (teens, gamers, students). Most incumbents fail at step one; the few who succeed at step one often fail at step two by killing the legacy out of tidiness.</p>
+    </div>
+
+    <div class="lesson">
+      <div class="lesson-num">Lesson 06</div>
+      <div class="lesson-claim">Two products in one company can counter-position against each other.</div>
+      <p>QQ is maximalist; WeChat is minimalist. QQ is public; WeChat is private. QQ is teen; WeChat is adult. Tencent runs both — and the structural difference between them is what makes neither cannibalize the other. If your company has multiple products serving overlapping users, make them <em>structurally different</em>, not feature-different. Otherwise one will absorb the other.</p>
+    </div>
+
+    <div class="lesson">
+      <div class="lesson-num">Lesson 07</div>
+      <div class="lesson-claim">A virtual currency normalizes payments for a generation.</div>
+      <p>Q币 — earned, gifted, recharged, spent across the Tencent portfolio — trained a generation of Chinese consumers in digital micro-transactions a full decade before WeChat Pay. When Alipay and WeChat Pay arrived, the behavior was already there. Builders thinking about long-horizon platform plays should ask: what behavior do I need to normalize <em>now</em> so that a future product can monetize it?</p>
+    </div>
+
+    <div class="lesson">
+      <div class="lesson-num">Lesson 08</div>
+      <div class="lesson-claim">Identity is the layer that compounds across decades.</div>
+      <p>The QQ number — assigned in 1999, still in active use in 2026 — is the load-bearing primitive for the entire Tencent ecosystem. QQ Connect SSO bootstrapped QQ Music, QQ Games, QZone, Tencent Video, and a hundred other properties. Messaging was the wedge; identity was the moat. Builders should obsess about identity surface from day one, even when the product looks like a feature.</p>
+    </div>
+
+    <div class="lesson">
+      <div class="lesson-num">Lesson 09</div>
+      <div class="lesson-claim">Childhood social graphs are the deepest switching costs in consumer software.</div>
+      <p>A 17-year-old leaving QQ loses class groups, dorm groups, fandom groups, gaming guilds, QZone history, accumulated Q币, and earned VIP-tier badges. None of this ports. The lock-in is not the messenger — it is the seven years of adolescent social and status accumulation. Builders aiming at long-term retention should ask: what does my product accumulate for a teenager that <em>cannot</em> be reconstructed elsewhere?</p>
+    </div>
+
+    <div class="lesson">
+      <div class="lesson-num">Lesson 10</div>
+      <div class="lesson-claim">Maximalism is the right design for adolescents.</div>
+      <p>WeChat's whitespace and restraint are correct for adults. QQ's animated themes, BGM, sparkles, decorations, and ad-laden chrome are correct for teens. Adolescent users are not adult users with less money — they are adult users with a different job (self-expression, decoration, signalling). Builders targeting Gen-Z should not assume the design language of mature consumer apps applies; sometimes the right answer is more chrome, not less.</p>
+    </div>
+
+    <div class="lesson">
+      <div class="lesson-num">Lesson 11</div>
+      <div class="lesson-claim">Portfolio cross-promo is a cornered resource — but only if you actually use it.</div>
+      <p>Tencent's gaming dominance (Honor of Kings, PUBG Mobile, CrossFire) feeds QQ's continued teen relevance because every Tencent game routes social through QQ. The cornered resource is not "owning the games"; it is "wiring them back to the identity layer." Builders with a portfolio should treat cross-promotion not as a marketing tactic but as the connective tissue of the moat.</p>
+    </div>
+  </section>
+
+  <footer class="sources">
+    <h2>Sources</h2>
+    <ol>
+      <li><a href="https://www.tencent.com/en-us/investors/financial-reports.html">Tencent Holdings — Investor financial reports (MAU history, QQ/WeChat segment data)</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Tencent_QQ">Tencent QQ — Wikipedia (history, OICQ lawsuit, rebrand, mobile transition)</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Tencent">Tencent — Wikipedia (founding, Naspers investment, portfolio)</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Pony_Ma">Pony Ma (Ma Huateng) — Wikipedia</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Qzone">QZone — Wikipedia (history, MAU peak, customization features)</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/Q_coin">Q coin (Q币) — Wikipedia (virtual currency, regulatory response)</a></li>
+      <li><a href="https://www.economist.com/finance-and-economics/2007/02/01/in-search-of-q">The Economist — In search of Q (Q币 as shadow currency, 2007)</a></li>
+      <li><a href="https://a16z.com/when-one-app-rules-them-all-the-case-of-wechat-and-mobile-in-china/">a16z (Connie Chan) — When One App Rules Them All (Tencent/WeChat/QQ ecosystem)</a></li>
+      <li><a href="https://a16z.com/2018/09/27/wechat-the-everyday-app-china/">a16z (Connie Chan) — WeChat: The everyday app in China</a></li>
+      <li><a href="https://pandaily.com/why-do-chinese-teenagers-still-use-qq-and-not-wechat/">Pandaily — Why do Chinese teenagers still use QQ and not WeChat?</a></li>
+      <li><a href="https://daoinsights.com/news/wechat-vs-qq-why-do-chinese-people-use-both/">Dao Insights — WeChat vs QQ: why do Chinese people use both?</a></li>
+      <li><a href="https://radii.co/article/qq-tencent-gen-z-china">RADII — QQ, Tencent, and Gen Z in China</a></li>
+      <li><a href="https://www.scmp.com/tech/apps-social/article/3119344/chinese-teens-prefer-qq-wechat">SCMP — Why Chinese teens prefer QQ over WeChat</a></li>
+      <li><a href="https://36kr.com/p/qq-vs-wechat">36Kr — QQ vs WeChat coverage (Chinese-language analysis)</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/3Q_War">3Q War — Wikipedia (Tencent vs Qihoo 360, 2010)</a></li>
+      <li><a href="https://walkthechat.com/qq-still-relevant-china-marketing/">WalkTheChat — Is QQ still relevant for marketing in China?</a></li>
+      <li><a href="https://chinatalk.media/p/tencent-pony-ma-history">ChinaTalk — Tencent and Pony Ma history</a></li>
+      <li><a href="https://stratechery.com/2018/tencent-and-the-walled-garden-of-the-future/">Stratechery — Tencent and the Walled Garden of the Future</a></li>
+      <li><a href="https://restofworld.org/2021/qq-china-gen-z/">Rest of World — Why Chinese Gen-Z still loves QQ</a></li>
+      <li><a href="https://www.naspers.com/news/from-32-million-to-billions-naspers-tencent-investment">Naspers — The Tencent investment story (US$32M → 46.5%)</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/TIM_(software)">TIM (software) — Wikipedia (QQ's productivity-focused fork)</a></li>
+      <li><a href="https://www.tencent.com/en-us/articles/2201623.html">Tencent — Latest QQ MAU disclosure</a></li>
+      <li><a href="https://kr-asia.com/why-chinese-teens-prefer-qq-over-wechat">KrAsia — Why Chinese teens prefer QQ over WeChat</a></li>
+      <li><a href="https://www.bloomberg.com/news/features/2019-08-15/tencent-s-pony-ma-the-quiet-billionaire">Bloomberg — Tencent's Pony Ma: The Quiet Billionaire</a></li>
+      <li><a href="https://hbr.org/2014/06/tencents-strategy-china-internet">Harvard Business Review — Tencent's strategy in China's internet</a></li>
+      <li><a href="https://en.wikipedia.org/wiki/ICQ">ICQ — Wikipedia (AOL acquisition, OICQ lawsuit context)</a></li>
+      <li><a href="https://www.scmp.com/tech/big-tech/article/3145822/tencents-qq-still-has-hundreds-millions-users">SCMP — Tencent's QQ still has hundreds of millions of users</a></li>
+      <li><a href="https://chinachannel.co/qq-vs-wechat/">China Channel — QQ vs WeChat: which to use for marketing</a></li>
+      <li><a href="https://www.caixinglobal.com/tencent-qq-decline">Caixin Global — Tencent QQ's managed decline</a></li>
+      <li><a href="https://technode.com/qq-tencent-history">TechNode — QQ and the history of Tencent</a></li>
+    </ol>
+  </footer>
+</div>
+</body>
+</html>
